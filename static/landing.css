@@ -48,7 +48,9 @@
   --mint-soft: rgba(52, 211, 153, 0.18);
   --coral: #FB7185;
   --coral-soft: rgba(251, 113, 133, 0.20);
+  --coral-rim: rgba(251, 113, 133, 0.68);
   --pin-bg: rgba(7, 31, 54, 0.88);
+  --hud-bg: rgba(7, 31, 54, 0.82);
 
   --ink: #F4F9FE;
   --ink-2: #C9DEF0;
@@ -66,16 +68,21 @@
   --grad-cta: linear-gradient(135deg, #24EAE4 0%, #2EC8EE 100%);
   --grad-cta-hover: linear-gradient(135deg, #53F4EF 0%, #56D6F5 100%);
   --grad-glass-card: linear-gradient(180deg, rgba(24, 58, 102, 0.76) 0%, rgba(14, 37, 68, 0.94) 100%);
+  --grad-glass-card-hi: linear-gradient(180deg, rgba(28, 72, 122, 0.86) 0%, rgba(15, 42, 78, 0.96) 100%);
   --grad-band: linear-gradient(135deg, rgba(23, 56, 98, 0.84) 0%, rgba(13, 35, 65, 0.94) 60%, rgba(15, 58, 86, 0.88) 100%);
   --grad-bezel: linear-gradient(145deg, #23588A 0%, #091E36 45%, #184E7D 100%);
+  --grad-bezel-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%);
   --grad-phone: linear-gradient(160deg, #22568A 0%, #0A203A 55%, #103A64 100%);
 
   --shadow-cta: 0 8px 24px rgba(36, 234, 228, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
   --shadow-cta-hover: 0 10px 30px rgba(36, 234, 228, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.56);
   --shadow-ipad: 0 24px 60px rgba(3, 14, 28, 0.62), 0 12px 34px rgba(36, 234, 228, 0.18), inset 0 1px 0 rgba(214, 242, 255, 0.38);
+  --shadow-ipad-hover: 0 28px 64px rgba(3, 14, 28, 0.68), 0 14px 38px rgba(36, 234, 228, 0.26), inset 0 1px 0 rgba(214, 242, 255, 0.48);
   --shadow-phone: 0 20px 44px rgba(3, 14, 28, 0.58), inset 0 1px 0 rgba(214, 242, 255, 0.34);
   --shadow-specular: inset 0 1px 0 rgba(214, 242, 255, 0.24);
+  --shadow-specular-hi: inset 0 1px 0 rgba(36, 234, 228, 0.44);
   --shadow-focus: 0 0 0 3px rgba(36, 234, 228, 0.28);
+  --shadow-err: 0 0 0 3px rgba(251, 113, 133, 0.28);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -93,7 +100,7 @@
   --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew", Tahoma, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", Tahoma, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-h1: clamp(2.15rem, 3.65vw, 3.25rem);
+  --fs-h1: clamp(2.1rem, 3.55vw, 3.15rem);
   --fs-h2: clamp(1.6rem, 2.5vw, 2.15rem);
   --fs-h3: clamp(1.05rem, 1.35vw, 1.2rem);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -105,7 +112,36 @@
   text-size-adjust: 100%;
 }
 
-html { font-size: 100%; color-scheme: dark; }
+html { font-size: 100%; color-scheme: dark; scroll-behavior: smooth; }
+
+@keyframes dc-rise {
+  from { opacity: 0.01; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dc-swap {
+  from { opacity: 0.01; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dc-bar-grow {
+  from { transform: scaleY(0.18); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes dc-reveal-in {
+  from { opacity: 0.86; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dc-hero-stagger { animation: dc-rise 0.46s var(--ease) both; }
+.dc-d1 { animation-delay: 0.06s; }
+.dc-d2 { animation-delay: 0.12s; }
+.dc-d3 { animation-delay: 0.18s; }
+.dc-d4 { animation-delay: 0.24s; }
+
+.dc-reveal.is-in { animation: dc-reveal-in 0.48s var(--ease) both; }
+.is-swapping { animation: dc-swap 0.24s var(--ease) both; }
 
 html, body {
   margin: 0;
@@ -166,8 +202,29 @@ a { color: inherit; text-decoration: none; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 72px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--ink); min-height: 44px; }
 .nav-links { display: flex; align-items: center; gap: var(--space-1); font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); }
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; white-space: nowrap; transition: color 0.15s ease; }
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s var(--ease);
+}
 .nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover::after { transform: scaleX(1); }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .nav-toggle {
   display: none;
@@ -208,13 +265,13 @@ a { color: inherit; text-decoration: none; }
 .btn:active { transform: translateY(1px); }
 .btn-lg { min-height: 48px; padding-block: 12px; padding-inline: var(--space-3); font-size: 0.96875rem; }
 .btn-cta { background: var(--grad-cta); color: var(--on-cta); box-shadow: var(--shadow-cta); }
-.btn-cta:hover { background: var(--grad-cta-hover); box-shadow: var(--shadow-cta-hover); }
+.btn-cta:hover { background: var(--grad-cta-hover); box-shadow: var(--shadow-cta-hover); transform: translateY(-1px); }
 .btn-ghost { background: transparent; border-color: var(--border-strong); color: var(--ink); box-shadow: var(--shadow-specular); }
 .btn-ghost:hover { border-color: var(--cyan-rim); color: var(--cyan); background: var(--sapphire-glass-hi); }
 .btn-outline { background: transparent; border-color: var(--border-strong); color: var(--ink); box-shadow: var(--shadow-specular); }
 .btn-outline:hover { background: var(--cyan-soft); border-color: var(--cyan); color: var(--ink); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
-.ico-play { width: 12px; height: 12px; fill: currentColor; flex: none; }
+.ico-arrow { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* Hero: PDF Sayfa 3 safir-mavi isik sahnesi + ETKILESIMLI aydinlik iPad Pro */
 .hero {
@@ -257,17 +314,32 @@ a { color: inherit; text-decoration: none; }
 .ico-chk { width: 16px; height: 16px; flex: none; stroke: var(--cyan); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Etkilesimli iPad Pro donanim cercevesi + aydinlik klinik ici */
-.hero-device { grid-column: span 7; min-width: 0; perspective: 1500px; }
+.hero-device { grid-column: span 7; min-width: 0; perspective: 1500px; animation: dc-rise 0.44s var(--ease) 0.06s both; }
 .ipad-bezel {
+  position: relative;
   padding: var(--space-1);
   border-radius: 26px;
   background: var(--grad-bezel);
   box-shadow: var(--shadow-ipad);
-  transform: rotateY(-4deg) rotateX(1deg);
+  transform: rotateY(-3.5deg) rotateX(1deg);
+  backface-visibility: hidden;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+}
+.ipad-bezel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: var(--grad-bezel-sheen);
+  pointer-events: none;
+}
+.ipad-bezel:hover {
+  transform: rotateY(-1deg) rotateX(0.3deg);
+  box-shadow: var(--shadow-ipad-hover);
 }
 .ipad-screen {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: 136px minmax(0, 1fr);
   border-radius: 18px;
   overflow: hidden;
   background: var(--light-canvas);
@@ -315,7 +387,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--light-canvas);
   color: var(--light-ink);
   min-width: 0;
-  min-height: 336px;
+  min-height: 344px;
 }
 .tb-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); }
 .tb-head-lbl { display: flex; align-items: baseline; gap: var(--space-1); }
@@ -323,7 +395,7 @@ a { color: inherit; text-decoration: none; }
 .tb-head-lbl span { font-size: 0.7rem; font-weight: 600; color: var(--light-muted); }
 .tb-search {
   flex: 1 1 auto;
-  max-width: 200px;
+  max-width: 164px;
   padding-block: var(--space-0);
   padding-inline: 12px;
   border-radius: var(--radius-pill);
@@ -331,6 +403,16 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--light-border);
   color: var(--light-muted);
   font-size: 0.68rem;
+}
+.tb-sample-pill {
+  padding-block: 2px;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--light-teal-bg);
+  color: var(--light-teal-ink);
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 .tb-ava {
   display: inline-flex;
@@ -436,10 +518,10 @@ a { color: inherit; text-decoration: none; }
 .tb-chair.is-warn { background: var(--light-warn-bg); color: var(--light-warn-ink); }
 .tb-chair.is-ice { background: var(--light-ice-bg); color: var(--light-ice-ink); }
 
-/* Dinamik iPad gorunumu icin yardimci siniflar */
+/* Dinamik iPad gorunumu yardimcilari */
 .tb-bars { display: flex; align-items: flex-end; gap: var(--space-1); height: 96px; padding-block-start: var(--space-1); }
 .tb-bar-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-0); height: 100%; justify-content: flex-end; }
-.tb-bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--light-sky-bg); border: 1px solid var(--light-border); }
+.tb-bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--light-sky-bg); border: 1px solid var(--light-border); transform-origin: bottom; animation: dc-bar-grow 0.38s var(--ease) both; }
 .tb-bar-fill.is-h40 { height: 40%; }
 .tb-bar-fill.is-h55 { height: 55%; }
 .tb-bar-fill.is-h65 { height: 65%; }
@@ -496,7 +578,69 @@ a { color: inherit; text-decoration: none; }
 .sec-band { background: var(--sapphire-band); color: var(--ink); }
 .sec h2 { font-size: var(--fs-h2); font-weight: 800; margin-block-end: 12px; }
 .sec h3 { font-size: var(--fs-h3); font-weight: 800; margin: 0; }
-.sec-sub { color: var(--ink-2); font-size: 0.96875rem; margin: 0; }
+.sec-sub, .price-sub { color: var(--ink-2); font-size: 0.96875rem; margin: 0; }
+
+/* 5 Asamali Klinik Urun Akisi (Kokpit -> Hasta 360 -> Odontogram -> Radyoloji -> Finans) */
+.story-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-end: var(--space-3);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--sapphire-glass);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-specular);
+  backdrop-filter: blur(12px);
+}
+.story-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.story-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-block: var(--space-1);
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--sapphire-deep);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.story-step:hover { border-color: var(--cyan-rim); color: var(--ink); background: var(--sapphire-card); }
+.story-step.is-active { background: var(--grad-cta); border-color: var(--cyan); color: var(--on-cta); font-weight: 800; }
+.story-no { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; opacity: 0.85; }
+.story-bar-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+}
+.story-bar-info p { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.story-badge {
+  padding-block: 2px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-rim);
+  color: var(--sky);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 /* 3 Kartli Canli Mini-UI Safir Cam Vitrini */
 .showcase-grid {
@@ -516,8 +660,14 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-specular);
   min-width: 0;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.sc-card.is-hi { border-color: var(--cyan-rim); }
+.sc-card:hover { border-color: var(--sky-rim); }
+.sc-card.is-hi {
+  border-color: var(--cyan);
+  background: var(--grad-glass-card-hi);
+  box-shadow: var(--shadow-specular-hi);
+}
 .sc-win-head { display: flex; align-items: center; gap: 12px; }
 .sc-win-head h2 { font-size: var(--fs-h3); font-weight: 800; margin: 0; }
 .sc-win-head p { margin: 2px 0 0; font-size: 0.78125rem; color: var(--muted); }
@@ -666,6 +816,7 @@ a { color: inherit; text-decoration: none; }
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .odo-pin:hover, .odo-pin.is-sel { background: var(--cyan); border-color: var(--cyan); color: var(--on-cta); }
+.odo-pin.is-sel { box-shadow: var(--shadow-focus); }
 .pin-14 { inset-block-start: 14%; inset-inline-start: 26%; }
 .pin-25 { inset-block-start: 14%; inset-inline-start: 73%; }
 .pin-45 { inset-block-end: 14%; inset-inline-start: 20%; }
@@ -724,8 +875,22 @@ a { color: inherit; text-decoration: none; }
 
 /* Kart 3: Etkilesimli Radyoloji & Goruntuleme */
 .rad-stage { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.85fr); gap: var(--space-1); flex: 1 1 auto; }
-.rad-main { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--sapphire-deep); display: flex; }
-.rad-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s var(--ease), filter 0.18s ease; }
+.rad-main { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--sapphire-deep); display: flex; }
+.rad-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.24s var(--ease), filter 0.2s ease; }
+.rad-hud-tag {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-start: var(--space-1);
+  padding-block: 2px;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--hud-bg);
+  border: 1px solid var(--sky-rim);
+  color: var(--cyan);
+  font-size: 0.64rem;
+  font-weight: 700;
+  pointer-events: none;
+}
 .rad-main.view-left img { object-position: 18% 52%; transform: scale(1.42); }
 .rad-main.view-center img { object-position: 50% 48%; transform: scale(1.38); }
 .rad-main.is-zoomed img { transform: scale(1.55); }
@@ -744,11 +909,7 @@ a { color: inherit; text-decoration: none; }
 .rad-th img { width: 100%; height: 100%; object-fit: cover; }
 .rad-th img.pos-l { object-position: 18% 52%; }
 .rad-th img.pos-c { object-position: 50% 48%; }
-.rad-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-1);
-}
+.rad-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
 .rad-tool {
   display: inline-flex;
   align-items: center;
@@ -870,7 +1031,7 @@ a { color: inherit; text-decoration: none; }
 .lp-bubble { padding-block: 12px; padding-inline: var(--space-2); border-radius: 12px; background: var(--sapphire-deep); border: 1px solid var(--border); }
 .lang-preview p { margin: 0; font-size: 1.03125rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
 
-/* Seffaf Fiyat: Safir + AYDINLIK beyaz sag panel (Hero iPad ritmini tekrarlar) */
+/* Seffaf Fiyat: Safir + AYDINLIK beyaz sag panel */
 .price-shell {
   padding: var(--space-4);
   border-radius: var(--radius-lg);
@@ -883,7 +1044,7 @@ a { color: inherit; text-decoration: none; }
 .price-num { margin-block: 12px 12px; line-height: 1.1; }
 .price-num b { font-family: var(--font-display); font-size: clamp(2.2rem, 3.6vw, 3.1rem); font-weight: 800; color: var(--cyan); }
 .price-num span { font-size: 0.95rem; color: var(--ink-2); font-weight: 600; }
-.price-main .sec-sub { margin-block-end: var(--space-3); }
+.price-main .price-sub { margin-block-end: var(--space-3); }
 .price-light {
   padding: var(--space-3);
   border-radius: var(--radius-md);
@@ -917,7 +1078,10 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border);
   padding-block: var(--space-2);
   padding-inline: 20px;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
+.faq-list details:hover { border-color: var(--border-strong); }
+.faq-list details[open] { border-color: var(--cyan-rim); background: var(--sapphire-card-hi); }
 .faq-list summary {
   cursor: pointer;
   font-weight: 700;
@@ -932,7 +1096,7 @@ a { color: inherit; text-decoration: none; }
 .faq-no { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; color: var(--cyan); flex: none; }
 .faq-list summary::after { content: "+"; margin-inline-start: auto; color: var(--cyan); font-size: 1.3rem; font-weight: 700; flex: none; }
 .faq-list details[open] summary::after { content: "-"; }
-.faq-list details p { margin-block: var(--space-1) 0; color: var(--ink-2); font-size: 0.9375rem; }
+.faq-list details p { margin-block: var(--space-1) 0; color: var(--ink-2); font-size: 0.9375rem; animation: dc-swap 0.22s var(--ease) both; }
 
 /* Demo Talebi + 3 Adim Kurulum Akisi */
 .onboard-steps { list-style: none; margin-block: var(--space-3) 0; margin-inline: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -988,6 +1152,9 @@ a { color: inherit; text-decoration: none; }
 }
 .lead-form input::placeholder { color: var(--muted); }
 .lead-form input:focus { border-color: var(--cyan); box-shadow: var(--shadow-focus); outline: none; }
+.lead-form input.is-invalid { border-color: var(--coral-rim); box-shadow: var(--shadow-err); }
+.field-err { font-size: 0.78125rem; font-weight: 600; color: var(--coral); min-height: 0; }
+.field-err:empty { display: none; }
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 .kvkk-note {
   padding-block: 12px;
@@ -1030,6 +1197,23 @@ a { color: inherit; text-decoration: none; }
 .form-msg { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--mint); }
 .form-msg.err { color: var(--coral); }
 .form-msg a { color: var(--cyan); text-decoration: underline; }
+.form-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.alt-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-block: var(--space-1);
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cyan-rim);
+  background: var(--sapphire-deep);
+  color: var(--cyan);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.alt-copy-btn:hover { background: var(--cyan-soft); color: var(--ink); }
 
 /* KVKK Modal */
 .kvkk-dlg {
@@ -1052,11 +1236,11 @@ a { color: inherit; text-decoration: none; }
 .foot-brand span { font-size: 0.84375rem; color: var(--ink-2); }
 .foot-contact { font-style: normal; font-size: 0.84375rem; color: var(--muted); }
 
-/* Responsive */
+/* Responsive (Mobil odakli deneyim) */
 @media (max-width: 1120px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .hero-copy, .hero-device { grid-column: auto; min-width: 0; }
-  .ipad-bezel { transform: none; }
+  .ipad-bezel, .ipad-bezel:hover { transform: none; }
   .mod-ribbon { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .showcase-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-band { grid-template-columns: minmax(0, 1fr); }
@@ -1069,16 +1253,89 @@ a { color: inherit; text-decoration: none; }
   .g12 { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .g12 > * { grid-column: auto; min-width: 0; }
   .ipad-screen, .tb-deck, .p360-mini, .odo-split, .rad-stage, .fb-grid, .pl-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
-  .tb-side, .ph-back { display: none; }
-  .p360-rail { flex-direction: row; flex-wrap: wrap; }
+  .ph-back { display: none; }
+
+  .tb-side {
+    padding-block: var(--space-1);
+    padding-inline: var(--space-1);
+    border-block-end: 1px solid var(--border);
+  }
+  .tb-brand { display: none; }
+  .tb-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: var(--space-1);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .tb-nav::-webkit-scrollbar { display: none; }
+  .tb-item {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-block: var(--space-1);
+    padding-inline: 12px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .tb-light { min-height: 0; padding: 12px; }
   .tb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mod-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .mod-ribbon {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-1);
+    margin-block-start: var(--space-3);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mod-ribbon::-webkit-scrollbar { display: none; }
+  .rb-item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    min-height: 44px;
+    padding-block: var(--space-1);
+    padding-inline: 12px;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .story-steps {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-1);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .story-steps::-webkit-scrollbar { display: none; }
+  .story-step { flex: 0 0 auto; scroll-snap-align: start; }
+
+  .p360-rail { flex-direction: row; flex-wrap: wrap; }
+  .p360-tab { flex: 1 1 auto; min-height: 40px; text-align: center; }
+  .odo-pill { min-height: 36px; }
   .rad-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
+  .rad-tool { min-height: 40px; }
   .wrap { padding-inline: var(--space-2); }
+  .hero { padding-block: var(--space-4) var(--space-3); }
   .sec, .sec-showcase { padding-block: var(--space-4); }
   .price-shell, .lead-form, .feature-band { padding: var(--space-3); }
 }
 
+@media (max-width: 520px) {
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; }
+  .tb-search { display: none; }
+  .p360-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .odo-pin { min-width: 30px; min-height: 30px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dc-reveal.is-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .ipad-bezel, .ipad-bezel:hover { transform: none !important; }
 }

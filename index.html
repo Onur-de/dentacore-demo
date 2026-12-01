@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="dc-static-demo" content="1">
 <title>DentaCore: Diş klinikleri için randevu, hasta kaydı ve mesaj yönetimi</title>
-<meta name="description" content="Diş klinikleri için kendi sunucunuzda çalışan yazılım: randevu ve bekleme listesi, dijital anamnez, WhatsApp ve Instagram mesajları, kasa ve stok.">
+<meta name="description" content="Diş klinikleri için kendi sunucunuzda çalışan yazılım: randevu ve bekleme listesi, dijital anamnez, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar.">
 <link rel="canonical" href="https://dentacore.com.tr/">
 <link rel="alternate" hreflang="x-default" href="https://dentacore.com.tr/">
 <link rel="alternate" hreflang="tr" href="https://dentacore.com.tr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onur-de.github.io/dentacore-demo/">
 <meta property="og:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
-<meta property="og:description" content="Randevu, dijital anamnez, 16 dilde hasta mesajları, kasa ve stok. Kendi sunucunuzda çalışır.">
+<meta property="og:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa, stok ve laboratuvar. Kendi sunucunuzda çalışır.">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
-<meta name="twitter:description" content="Randevu, dijital anamnez, 16 dilde hasta mesajları, kasa ve stok.">
+<meta name="twitter:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa ve stok.">
 <meta name="twitter:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="theme-color" content="#071F36">
 <link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
@@ -26,6 +27,7 @@
 html, body { overflow-x: clip; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 button:active, a:active { transform: translateY(1px); }</style>
+<link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="./static/landing.css">
 <script type="application/ld+json">
 {
@@ -52,7 +54,7 @@ button:active, a:active { transform: translateY(1px); }</style>
       "operatingSystem": "Web, Linux (Docker)",
       "inLanguage": ["tr","en","de","ar","ru","fr","nl","es","it","fa","az","uk","bg","ro","el","he"],
       "publisher": { "@id": "https://dentacore.com.tr/#organization" },
-      "description": "Randevu ve bekleme listesi, dijital anamnez, 16 dilde WhatsApp ve Instagram mesajları, kasa ve stok yönetimi.",
+      "description": "Randevu ve bekleme listesi, Hasta 360°, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar yönetimi.",
       "offers": {
         "@type": "Offer",
         "priceCurrency": "TRY",
@@ -146,17 +148,17 @@ button:active, a:active { transform: translateY(1px); }</style>
 </header>
 
 <main id="icerik">
-  <section class="hero">
+  <section class="hero" id="kokpit">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">Kendi sunucunuzda · 16 dil</p>
-        <h1>Diş Klinikleri İçin <span class="h1-accent">Akıllı Tek Çözüm</span></h1>
-        <p class="lead">Hasta yönetimi, odontogram, takvim, mesaj, finans ve stok tek platformda.</p>
-        <div class="hero-cta">
-          <a class="btn btn-cta btn-lg" href="./app.html">Canlı Demoyu İncele <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7.5 4.5L5 12.5z"/></svg></a>
-          <a class="btn btn-outline btn-lg" href="#moduller">Özellikleri Keşfet</a>
+        <p class="hero-eyebrow dc-hero-stagger">Kendi sunucunuzda, 16 dil</p>
+        <h1 class="dc-hero-stagger dc-d1">Diş Klinikleri İçin <span class="h1-accent">Tek Klinik İşletim Sistemi</span></h1>
+        <p class="lead dc-hero-stagger dc-d2">Randevu, Hasta 360°, odontogram, radyoloji, finans, stok ve mesajlar.</p>
+        <div class="hero-cta dc-hero-stagger dc-d3">
+          <a class="btn btn-cta btn-lg" href="./app.html">Canlı Demoyu İncele <svg class="ico-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+          <a class="btn btn-outline btn-lg" href="#demo">Demo Talep Et</a>
         </div>
-        <ul class="hero-checks">
+        <ul class="hero-checks dc-hero-stagger dc-d4">
           <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Kendi Sunucunuzda</li>
           <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>16 Dil + RTL</li>
           <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>KVKK &amp; 2FA</li>
@@ -176,39 +178,41 @@ button:active, a:active { transform: translateY(1px); }</style>
                 <button type="button" class="tb-item" data-ipad-tab="randevular" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Randevular</button>
                 <button type="button" class="tb-item" data-ipad-tab="klinik" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg>Odontogram</button>
                 <button type="button" class="tb-item" data-ipad-tab="finans" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>Finans</button>
+                <button type="button" class="tb-item" data-ipad-tab="stoklab" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Stok &amp; Lab</button>
                 <button type="button" class="tb-item" data-ipad-tab="mesajlar" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Mesajlar</button>
               </div>
             </div>
 
             <div class="tb-light" id="ipad-body" aria-live="polite">
               <div class="tb-top">
-                <div class="tb-head-lbl"><b id="ipad-title">Kokpit</b><span id="ipad-sub">Bugün</span></div>
-                <div class="tb-search" aria-hidden="true">Ara (hasta, randevu)</div>
-                <div class="tb-ava" aria-hidden="true">DC</div>
+                <div class="tb-head-lbl"><b id="ipad-title">Kokpit</b><span id="ipad-sub">Örnek</span></div>
+                <div class="tb-search" aria-hidden="true">Ctrl+K</div>
+                <span class="tb-sample-pill">Önizleme</span>
+                <div class="tb-ava" aria-hidden="true">DA</div>
               </div>
 
               <div class="tb-kpis" id="ipad-kpis">
                 <div class="tb-kpi">
                   <span class="tb-kico is-sky" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16"/></svg></span>
-                  <div><b>28</b><span>Randevu</span><small class="is-up">+12%</small></div>
+                  <div><b>28</b><span>Randevu</span><small class="is-up">Örnek</small></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-ok" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span>
-                  <div><b>24</b><span>Tamamlanan</span><small class="is-up">+8%</small></div>
+                  <div><b>24</b><span>Tamam</span><small class="is-up">Onaylı</small></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-warn" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-                  <div><b>4</b><span>Bekleyen</span><small class="is-warn">-25%</small></div>
+                  <div><b>4</b><span>Bekleyen</span><small class="is-warn">Liste</small></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-teal" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6"/></svg></span>
-                  <div><b>₺146.750</b><span>Günlük Ciro</span><small class="is-up">+18%</small></div>
+                  <div><b>₺39.000</b><span>Tahsilat</span><small class="is-up">Kasa</small></div>
                 </div>
               </div>
 
               <div class="tb-deck" id="ipad-deck">
                 <div class="tb-card tb-appts">
-                  <div class="tb-ch">Günün Randevuları</div>
+                  <div class="tb-ch">Randevular</div>
                   <div class="tb-row"><span class="tb-tm">09:00</span><span class="tb-av is-sky">AD</span><div class="tb-who"><b>Ayşe Demir</b><span>Kontrol</span></div><span class="tb-ok" aria-hidden="true"><svg class="tb-chk" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span></div>
                   <div class="tb-row"><span class="tb-tm">09:45</span><span class="tb-av is-teal">MY</span><div class="tb-who"><b>Mehmet Yılmaz</b><span>Dolgu</span></div><span class="tb-ok" aria-hidden="true"><svg class="tb-chk" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span></div>
                   <div class="tb-row"><span class="tb-tm">10:30</span><span class="tb-av is-warn">EK</span><div class="tb-who"><b>Elif Kara</b><span>Kanal</span></div><span class="tb-ok" aria-hidden="true"><svg class="tb-chk" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span></div>
@@ -216,12 +220,12 @@ button:active, a:active { transform: translateY(1px); }</style>
                 </div>
 
                 <div class="tb-card tb-chairs-wrap">
-                  <div class="tb-ch">Koltuk Durumu</div>
+                  <div class="tb-ch">Koltuklar</div>
                   <div class="tb-chairs">
-                    <div class="tb-chair is-teal"><b>Koltuk 1</b><span>Tedavi</span></div>
-                    <div class="tb-chair is-sky"><b>Koltuk 2</b><span>Boş</span></div>
-                    <div class="tb-chair is-warn"><b>Koltuk 3</b><span>Hazır</span></div>
-                    <div class="tb-chair is-ice"><b>Koltuk 4</b><span>Tedavi</span></div>
+                    <div class="tb-chair is-teal"><b>K1</b><span>Tedavi</span></div>
+                    <div class="tb-chair is-sky"><b>K2</b><span>Boş</span></div>
+                    <div class="tb-chair is-warn"><b>K3</b><span>Hazır</span></div>
+                    <div class="tb-chair is-ice"><b>K4</b><span>Tedavi</span></div>
                   </div>
                 </div>
               </div>
@@ -233,29 +237,43 @@ button:active, a:active { transform: translateY(1px); }</style>
 
     <div class="wrap">
       <div class="mod-ribbon" role="list" aria-label="Klinik modülleri">
-        <a class="rb-item is-focus" href="#ipad-stage" data-card="sc-p360" data-ipad="randevular" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Randevu</span></a>
-        <a class="rb-item" href="#sc-p360" data-card="sc-p360" data-ipad="kokpit" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><span>Hasta 360</span></a>
-        <a class="rb-item" href="#sc-odo" data-card="sc-odo" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg><span>Odontogram</span></a>
-        <a class="rb-item" href="#sc-rad" data-card="sc-rad" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>Radyoloji</span></a>
-        <a class="rb-item" href="#sc-odo" data-card="sc-odo" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6M9 3h6v4H9zM5 7h14v14H5zM9 12h6M9 16h4"/></svg><span>Tedavi</span></a>
-        <a class="rb-item" href="#fiyat" data-card="sc-p360" data-ipad="finans" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><span>Finans</span></a>
-        <a class="rb-item" href="#moduller" data-card="sc-rad" data-ipad="kokpit" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Stok</span></a>
-        <a class="rb-item" href="#moduller" data-card="sc-odo" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Lab</span></a>
-        <a class="rb-item" href="#diller" data-card="sc-p360" data-ipad="mesajlar" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Mesajlar</span></a>
-        <a class="rb-item" href="#guvenlik" data-card="sc-rad" data-ipad="kokpit" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg><span>Şubeler</span></a>
+        <a class="rb-item is-focus" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="kokpit" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Kokpit</span></a>
+        <a class="rb-item" href="#sc-p360" data-story="hasta360" data-card="sc-p360" data-ipad="randevular" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><span>Hasta 360°</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="randevular" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Randevu</span></a>
+        <a class="rb-item" href="#sc-odo" data-story="odontogram" data-card="sc-odo" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg><span>Odontogram</span></a>
+        <a class="rb-item" href="#sc-rad" data-story="radyoloji" data-card="sc-rad" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>Radyoloji</span></a>
+        <a class="rb-item" href="#sc-p360" data-story="finans" data-card="sc-p360" data-ipad="finans" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><span>Finans</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="finans" data-card="sc-p360" data-ipad="stoklab" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Stok</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="odontogram" data-card="sc-odo" data-ipad="stoklab" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Lab</span></a>
+        <a class="rb-item" href="#diller" data-story="hasta360" data-card="sc-p360" data-ipad="mesajlar" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Mesajlar</span></a>
+        <a class="rb-item" href="#guvenlik" data-story="kokpit" data-card="sc-rad" data-ipad="mesajlar" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg><span>Yapay Zekâ</span></a>
       </div>
     </div>
   </section>
 
   <section class="sec sec-showcase" id="moduller" aria-label="Klinik modül önizlemeleri">
     <div class="wrap">
+      <div class="story-rail dc-reveal" id="akis">
+        <div class="story-steps" role="group" aria-label="Klinik akış adımları">
+          <button type="button" class="story-step" data-story="kokpit" aria-pressed="false"><span class="story-no">01</span><span>Kokpit</span></button>
+          <button type="button" class="story-step" data-story="hasta360" aria-pressed="false"><span class="story-no">02</span><span>Hasta 360°</span></button>
+          <button type="button" class="story-step is-active" data-story="odontogram" aria-pressed="true"><span class="story-no">03</span><span>Odontogram</span></button>
+          <button type="button" class="story-step" data-story="radyoloji" aria-pressed="false"><span class="story-no">04</span><span>Radyoloji</span></button>
+          <button type="button" class="story-step" data-story="finans" aria-pressed="false"><span class="story-no">05</span><span>Finans</span></button>
+        </div>
+        <div class="story-bar-info">
+          <p id="story-caption" aria-live="polite">Örnek akış: Dişe tıklayıp işlemleri inceleyin.</p>
+          <span class="story-badge">Örnek kayıt</span>
+        </div>
+      </div>
+
       <div class="showcase-grid">
-        <article class="sc-card sc-p360" id="sc-p360">
+        <article class="sc-card sc-p360 dc-reveal" id="sc-p360">
           <div class="sc-win-head">
             <span class="sc-win-ico" aria-hidden="true">360°</span>
             <div>
               <h2>Hasta 360°</h2>
-              <p>Tüm Hasta Bilgileri Tek Ekranda</p>
+              <p>Tek ekranda özet</p>
             </div>
           </div>
           <div class="p360-mini">
@@ -270,7 +288,7 @@ button:active, a:active { transform: translateY(1px); }</style>
                 <span class="p360-av" aria-hidden="true">AD</span>
                 <div>
                   <b>Ayşe Demir</b>
-                  <div class="p360-tags"><span class="m-pill is-ok">Aktif</span><span class="m-pill is-alert">Alerji: Var</span></div>
+                  <div class="p360-tags"><span class="m-pill is-ok">Aktif</span><span class="m-pill is-alert">Alerji</span></div>
                 </div>
               </div>
               <div class="p360-stats">
@@ -280,7 +298,7 @@ button:active, a:active { transform: translateY(1px); }</style>
                 <div><span>Bakiye</span><b>₺2.750</b></div>
               </div>
               <div class="p360-tl">
-                <span class="p360-tl-lbl">Tedavi Zaman Çizelgesi</span>
+                <span class="p360-tl-lbl">Akış</span>
                 <div class="p360-steps">
                   <div class="p360-step is-done"><i></i><span>Dolgu</span></div>
                   <div class="p360-step is-done"><i></i><span>Kanal</span></div>
@@ -292,32 +310,32 @@ button:active, a:active { transform: translateY(1px); }</style>
           </div>
         </article>
 
-        <article class="sc-card sc-odo is-hi" id="sc-odo">
+        <article class="sc-card sc-odo is-hi dc-reveal" id="sc-odo">
           <div class="sc-win-head">
             <span class="sc-win-ico is-cyan" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg></span>
             <div>
               <h2>Akıllı Odontogram</h2>
-              <p>Dişe Tıklayıp İşlem Geçmişini İnceleyin</p>
+              <p>FDI şema</p>
             </div>
           </div>
           <div class="odo-split">
             <div class="odo-arch-box">
-              <img src="./static/landing-odontogram.webp" alt="3D anatomik diş şeması önizlemesi" width="1080" height="518" loading="lazy">
+              <img src="./static/landing-odontogram.webp" alt="3D anatomik diş şeması önizlemesi" width="1080" height="518" loading="lazy" decoding="async">
               <button type="button" class="odo-pin pin-14" data-tooth="14" aria-label="Diş 14: Zirkonyum Kuron" aria-pressed="false">14</button>
               <button type="button" class="odo-pin pin-25" data-tooth="25" aria-label="Diş 25: Kanal Tedavisi" aria-pressed="false">25</button>
               <button type="button" class="odo-pin pin-45 is-sel" data-tooth="45" aria-label="Diş 45: Titanyum İmplant" aria-pressed="true">45</button>
               <button type="button" class="odo-pin pin-36" data-tooth="36" aria-label="Diş 36: Planlı Restorasyon" aria-pressed="false">36</button>
             </div>
-            <div class="odo-insp" aria-live="polite">
+            <div class="odo-insp" id="odo-insp" aria-live="polite">
               <div class="odo-insp-head">
                 <b id="odo-insp-tooth">Diş 45</b>
                 <span class="m-pill is-cyan" id="odo-insp-badge">İmplant</span>
               </div>
-              <span class="odo-insp-sub">Kayıtlı İşlemler</span>
+              <span class="odo-insp-sub">İşlemler</span>
               <ul class="odo-insp-list" id="odo-insp-list">
                 <li>Titanyum İmplant</li>
-                <li>Zirkonyum Üst Yapı</li>
-                <li>Kontrol Tamamlandı</li>
+                <li>Zirkonyum Üst</li>
+                <li>Kontrol Tamam</li>
               </ul>
             </div>
           </div>
@@ -329,22 +347,23 @@ button:active, a:active { transform: translateY(1px); }</style>
           </div>
         </article>
 
-        <article class="sc-card sc-rad" id="sc-rad">
+        <article class="sc-card sc-rad dc-reveal" id="sc-rad">
           <div class="sc-win-head">
             <span class="sc-win-ico is-sky" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg></span>
             <div>
-              <h2>Radyoloji &amp; Görüntüleme</h2>
-              <p>Panoramik ve Kesit İnceleyici</p>
+              <h2>Radyoloji</h2>
+              <p>Panoramik inceleyici</p>
             </div>
           </div>
           <div class="rad-stage">
             <div class="rad-main" id="rad-viewport">
-              <img id="rad-main-img" src="./static/landing-panoramic.webp" alt="Panoramik diş röntgeni önizlemesi" width="960" height="540" loading="lazy">
+              <img id="rad-main-img" src="./static/landing-panoramic.webp" alt="Panoramik diş röntgeni önizlemesi" width="960" height="540" loading="lazy" decoding="async">
+              <span class="rad-hud-tag" id="rad-hud" aria-live="polite">Tam 1.0x</span>
             </div>
             <div class="rad-thumbs" role="group" aria-label="Röntgen kesit seçimi">
-              <button type="button" class="rad-th is-on" data-rad-view="full" aria-label="Tam panoramik görünüm" aria-pressed="true"><img src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy"></button>
-              <button type="button" class="rad-th" data-rad-view="left" aria-label="Sol azı yakınlaştırma" aria-pressed="false"><img class="pos-l" src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy"></button>
-              <button type="button" class="rad-th" data-rad-view="center" aria-label="Ön ark yakınlaştırma" aria-pressed="false"><img class="pos-c" src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy"></button>
+              <button type="button" class="rad-th is-on" data-rad-view="full" aria-label="Tam panoramik görünüm" aria-pressed="true"><img src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></button>
+              <button type="button" class="rad-th" data-rad-view="left" aria-label="Sol azı yakınlaştırma" aria-pressed="false"><img class="pos-l" src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></button>
+              <button type="button" class="rad-th" data-rad-view="center" aria-label="Ön ark yakınlaştırma" aria-pressed="false"><img class="pos-c" src="./static/landing-panoramic.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></button>
             </div>
           </div>
           <div class="rad-bar" role="group" aria-label="Görüntüleme araçları">
@@ -355,28 +374,28 @@ button:active, a:active { transform: translateY(1px); }</style>
         </article>
       </div>
 
-      <div class="feature-band" id="guvenlik">
+      <div class="feature-band dc-reveal" id="guvenlik">
         <div class="fb-left">
           <div class="fb-title">
             <span class="fb-accent" aria-hidden="true"></span>
-            <h2>DentaCore ile Tam Kontrol</h2>
+            <h2>Mimari ve Güvenlik</h2>
           </div>
           <div class="fb-grid">
             <div class="fb-item">
               <span class="fb-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v5H4zM4 13h16v5H4z"/></svg></span>
-              <div><strong>Kendi Sunucunuzda</strong><span>Docker ile tam sahiplik.</span></div>
+              <div><strong>Kendi Sunucunuzda</strong><span>Docker kurulumu.</span></div>
+            </div>
+            <div class="fb-item">
+              <span class="fb-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+              <div><strong>Stok ve Lab</strong><span>Kritik stok, protez.</span></div>
             </div>
             <div class="fb-item">
               <span class="fb-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg></span>
-              <div><strong>Güvenlik</strong><span>2FA, Passkey, SHA-256.</span></div>
-            </div>
-            <div class="fb-item">
-              <span class="fb-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-              <div><strong>Her Cihazda</strong><span>Web, tablet, mobil uyum.</span></div>
+              <div><strong>Güvenli YZ</strong><span>Teşhis koymaz.</span></div>
             </div>
             <div class="fb-item">
               <span class="fb-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg></span>
-              <div><strong>Çoklu Şube</strong><span>Ayrık şube verisi.</span></div>
+              <div><strong>2FA ve Şubeler</strong><span>Passkey, SHA-256.</span></div>
             </div>
           </div>
         </div>
@@ -393,7 +412,7 @@ button:active, a:active { transform: translateY(1px); }</style>
           <div class="iphone ph-front">
             <div class="ph-bar"></div>
             <div class="ph-ui">
-              <div class="ph-head"><b>Randevular</b><span>Bugün</span></div>
+              <div class="ph-head"><b>Randevular</b><span>Örnek</span></div>
               <div class="ph-row"><span class="ph-tm">09:00</span><div><b>Ayşe Demir</b><span>Kontrol</span></div></div>
               <div class="ph-row"><span class="ph-tm">09:45</span><div><b>Mehmet Yılmaz</b><span>Dolgu</span></div></div>
               <div class="ph-row"><span class="ph-tm">10:30</span><div><b>Elif Kara</b><span>Kanal</span></div></div>
@@ -405,10 +424,10 @@ button:active, a:active { transform: translateY(1px); }</style>
   </section>
 
   <section class="sec" id="zincir" aria-labelledby="zincir-h">
-    <div class="wrap g12">
+    <div class="wrap g12 dc-reveal">
       <div class="s-5">
         <h2 id="zincir-h">16 dil ve RTL</h2>
-        <p class="sec-sub">WhatsApp ve Instagram 16 dilde; Arapça, Farsça ve İbranice RTL çalışır.</p>
+        <p class="sec-sub">WhatsApp ve Instagram 16 dilde, RTL destekli.</p>
       </div>
       <div class="s-7 lang-wrap" id="diller">
         <div class="lang-chips" id="lang-chips" role="group" aria-label="16 desteklenen dil">
@@ -431,10 +450,10 @@ button:active, a:active { transform: translateY(1px); }</style>
         </div>
         <div class="lang-preview" id="lang-preview" dir="ltr" lang="tr" role="region" aria-live="polite" aria-label="Seçilen dilde karşılama mesajı">
           <div class="lp-head">
-            <span class="lp-meta">WhatsApp · <strong id="lp-code">TR</strong></span>
+            <span class="lp-meta">WhatsApp <strong id="lp-code">TR</strong></span>
             <span class="lp-tag">Otomatik Karşılama</span>
           </div>
-          <div class="lp-bubble">
+          <div class="lp-bubble" id="lp-bubble">
             <p id="lp-text">Merhaba, randevu, adres veya çalışma saatleri için yazabilirsiniz.</p>
           </div>
         </div>
@@ -444,18 +463,18 @@ button:active, a:active { transform: translateY(1px); }</style>
 
   <section class="sec sec-band" id="fiyat" aria-labelledby="fiyat-h">
     <div class="wrap">
-      <div class="price-shell g12">
+      <div class="price-shell g12 dc-reveal">
         <div class="s-5 price-main">
           <h2 id="fiyat-h">Fiyat</h2>
           <p class="price-num"><b>3.500 TL</b> <span>+ KDV / ay</span></p>
-          <p class="sec-sub">Tek paket, sınırsız kullanıcı, tüm modüller.</p>
-          <a class="btn btn-cta btn-lg" href="#demo">Demo İste</a>
+          <p class="price-sub">Tek paket, sınırsız kullanıcı, kurulum dahil.</p>
+          <a class="btn btn-cta btn-lg" href="#demo">Demo Talep Et</a>
         </div>
         <div class="s-7 price-light">
           <div class="pl-grid">
             <div class="pl-item">
               <span class="pl-ico is-teal" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v5H4zM4 13h16v5H4z"/></svg></span>
-              <div><strong>Kendi sunucunuzda</strong><span>Docker ile tam sahiplik.</span></div>
+              <div><strong>Kendi sunucunuzda</strong><span>Docker kurulumu.</span></div>
             </div>
             <div class="pl-item">
               <span class="pl-ico is-sky" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></span>
@@ -476,7 +495,7 @@ button:active, a:active { transform: translateY(1px); }</style>
   </section>
 
   <section class="sec" id="sss" aria-labelledby="sss-h">
-    <div class="wrap g12">
+    <div class="wrap g12 dc-reveal">
       <div class="s-4">
         <h2 id="sss-h">Sık sorulan sorular</h2>
       </div>
@@ -498,22 +517,24 @@ button:active, a:active { transform: translateY(1px); }</style>
   </section>
 
   <section class="sec sec-band" id="demo" aria-labelledby="demo-h">
-    <div class="wrap g12">
+    <div class="wrap g12 dc-reveal">
       <div class="s-5">
         <h2 id="demo-h">Demo talebi</h2>
         <p class="sec-sub">Hasta verisi istenmez; rıza öncesi izleme çalışmaz.</p>
         <ol class="onboard-steps">
-          <li><span>01</span><div><strong>Talep</strong><small>Koltuk sayısı ve iletişim.</small></div></li>
+          <li><span>01</span><div><strong>Talep</strong><small>Koltuk ve iletişim.</small></div></li>
           <li><span>02</span><div><strong>Canlı sunum</strong><small>Kliniğe özel akış.</small></div></li>
-          <li><span>03</span><div><strong>Kurulum</strong><small>Kendi sunucunuzda Docker.</small></div></li>
+          <li><span>03</span><div><strong>Kurulum</strong><small>Sunucunuzda Docker.</small></div></li>
         </ol>
       </div>
       <form id="lead" class="lead-form s-7" novalidate>
         <label for="f-clinic">Klinik adı
-          <input id="f-clinic" name="clinic" required minlength="2" maxlength="120" autocomplete="organization" placeholder="Özel Örnek Diş Polikliniği">
+          <input id="f-clinic" name="clinic" required minlength="2" maxlength="120" autocomplete="organization" aria-describedby="err-clinic" placeholder="Özel Örnek Diş Polikliniği">
+          <span class="field-err" id="err-clinic" role="alert"></span>
         </label>
         <label for="f-contact">Telefon veya e-posta
-          <input id="f-contact" name="contact" required minlength="5" maxlength="120" placeholder="05xx xxx xx xx veya e-posta">
+          <input id="f-contact" name="contact" required minlength="5" maxlength="120" aria-describedby="err-contact" placeholder="05xx xxx xx xx veya e-posta">
+          <span class="field-err" id="err-contact" role="alert"></span>
         </label>
         <div class="two-col">
           <label for="f-city">Şehir
@@ -540,9 +561,9 @@ button:active, a:active { transform: translateY(1px); }</style>
           <span><strong class="kvkk-opt">(İsteğe bağlı)</strong> Yurt dışı mesajlaşma aktarımı.</span>
         </label>
         <label class="hp" aria-hidden="true">Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-cta btn-lg" id="lead-submit" type="submit">Talebi gönder</button>
+        <button class="btn btn-cta btn-lg" id="lead-submit" type="submit">Demo Talebi Gönder</button>
         <p class="form-msg" id="lead-msg" role="status" aria-live="polite"></p>
-        <p class="form-msg" id="lead-alt" hidden></p>
+        <p class="form-msg form-alt" id="lead-alt" hidden></p>
       </form>
     </div>
   </section>

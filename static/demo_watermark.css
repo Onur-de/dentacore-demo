@@ -1,10 +1,11 @@
 /* DentaCore Static Demo Watermark (0 inline style, Strict-CSP & high-contrast uyumlu) */
 :root {
-  --dc-demo-bg: #0A2540;
-  --dc-demo-fg: #F5F9FA;
-  --dc-demo-accent: #0B5E56;
-  --dc-demo-accent-fg: #F5F9FA;
-  --dc-demo-link: #7CE8DC;
+  --dc-demo-bg: #05182C;
+  --dc-demo-fg: #E6F2FC;
+  --dc-demo-accent: #145374;
+  --dc-demo-accent-fg: #F4F9FE;
+  --dc-demo-border: rgba(36, 234, 228, 0.34);
+  --dc-demo-link: #53F4EF;
   --dc-demo-font: "Inter", system-ui, -apple-system, sans-serif;
 }
 html, body {
@@ -19,30 +20,38 @@ html, body {
   padding: var(--space-1, 8px) var(--space-2, 16px);
   background: var(--dc-demo-bg);
   color: var(--dc-demo-fg);
-  border-bottom: 2px solid var(--dc-demo-accent);
+  border-bottom: 1px solid var(--dc-demo-border);
   font-family: var(--dc-demo-font);
   font-size: 0.8125rem;
   line-height: 1.4;
+  text-align: center;
 }
 .dc-demo-pill {
   display: inline-flex;
   align-items: center;
   padding: 2px var(--space-1, 8px);
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--dc-demo-accent);
   color: var(--dc-demo-accent-fg);
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 .dc-demo-link {
   color: var(--dc-demo-link);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .dc-demo-link:focus-visible {
   outline: 2px solid var(--dc-demo-link);
   outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .dc-demo-bar {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    gap: 6px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .dc-demo-bar, .dc-demo-link { transition: none; }
