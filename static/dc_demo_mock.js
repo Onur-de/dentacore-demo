@@ -1,1 +1,676 @@
-(()=>{"use strict";try{localStorage.setItem("dc_has_session","1")}catch{}try{/\/app\.html$/i.test(window.location.pathname)&&!window.location.hash.startsWith("#/")&&history.replaceState(null,"","#/overview")}catch{}try{"serviceWorker"in navigator&&navigator.serviceWorker&&Object.defineProperty(navigator.serviceWorker,"register",{configurable:!0,value:()=>Promise.resolve({scope:"./",unregister:()=>Promise.resolve(!0)})})}catch{}const f=window.fetch.bind(window),_=i=>String(i).padStart(2,"0"),c=new Date,p=`${c.getFullYear()}-${_(c.getMonth()+1)}-${_(c.getDate())}`,d=(i,l,s=0)=>new Date(c.getFullYear(),c.getMonth(),c.getDate()+i,l,s,0,0).toISOString(),h=i=>{const l=new Date(c.getFullYear(),c.getMonth(),c.getDate()+i);return`${_(l.getDate())}.${_(l.getMonth()+1)}`},e={nextId:200,user:{id:1,clinic_id:1,email:"demo@klinik.example",full_name:"Dt. Ahmet Y\u0131lmaz (Demo)",role:"owner",totp_enabled:!0,is_hq:!0},staff:[{id:1,email:"demo@klinik.example",full_name:"Dt. Ahmet Y\u0131lmaz",role:"owner",job_title:"Ba\u015Fhekim",share_pct:50,totp_enabled:!0,active:!0,whatsapp:!0},{id:2,email:"hekim@klinik.example",full_name:"Dt. Selin Karahan",role:"doctor",job_title:"Endodonti Uzman\u0131",share_pct:40,totp_enabled:!0,active:!0,whatsapp:!0},{id:3,email:"sekreter@klinik.example",full_name:"Merve Ayd\u0131n",role:"secretary",job_title:"Hasta Koordinat\xF6r\xFC",share_pct:0,totp_enabled:!1,active:!0,whatsapp:!1}],patients:[{id:1,name:"Ay\u015Fe Demir",display_name:"Ay\u015Fe Demir",birth_date:"1988-04-14",lang:"tr",channel:"wa",active:!0,phone:"+90 5** *** 01 11",balance:4500,red_flag:!0,created_at:d(-40,10),last_appt:d(0,10)},{id:2,name:"Mehmet Kaya",display_name:"Mehmet Kaya",birth_date:"1979-09-22",lang:"tr",channel:"wa",active:!0,phone:"+90 5** *** 01 12",balance:0,red_flag:!1,created_at:d(-25,11),last_appt:d(0,11)},{id:3,name:"Zeynep Arslan",display_name:"Zeynep Arslan",birth_date:"1994-02-08",lang:"tr",channel:"ig",active:!0,phone:"+90 5** *** 01 13",balance:12e3,red_flag:!1,created_at:d(-14,14),last_appt:d(0,13)},{id:4,name:"Oliver Bennett",display_name:"Oliver Bennett",birth_date:"1983-11-30",lang:"en",channel:"wa",active:!0,phone:"+44 7*** *** 412",balance:18500,red_flag:!1,created_at:d(-7,15),last_appt:d(0,15)},{id:5,name:"Elif \xC7elik",display_name:"Elif \xC7elik",birth_date:"1991-06-19",lang:"tr",channel:"wa",active:!0,phone:"+90 5** *** 01 15",balance:0,red_flag:!1,created_at:d(-3,9),last_appt:d(0,16)},{id:6,name:"Burak \u015Eahin",display_name:"Burak \u015Eahin",birth_date:"1986-01-27",lang:"de",channel:"ig",active:!0,phone:"+49 17* *** 881",balance:3200,red_flag:!1,created_at:d(-1,16),last_appt:d(1,10)}],appointments:[{id:101,starts_at:d(-6,10,0),duration_min:30,treatment:"Kontrol",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:1,patient:"Ay\u015Fe Demir",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:102,starts_at:d(-6,14,0),duration_min:45,treatment:"Dolgu",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:2,patient:"Mehmet Kaya",doctor:"Dt. Selin Karahan",red_flag:!1},{id:103,starts_at:d(-5,10,0),duration_min:45,treatment:"Kanal",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:3,patient:"Zeynep Arslan",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:104,starts_at:d(-5,11,30),duration_min:30,treatment:"Temizlik",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:5,patient:"Elif \u00C7elik",doctor:"Dt. Selin Karahan",red_flag:!1},{id:105,starts_at:d(-5,15,0),duration_min:60,treatment:"\u0130mplant",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"ig",patient_id:6,patient:"Burak \u015Eahin",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:106,starts_at:d(-4,9,30),duration_min:30,treatment:"Kontrol",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:1,patient:"Ay\u015Fe Demir",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:107,starts_at:d(-4,13,0),duration_min:45,treatment:"Zirkonyum",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:3,patient:"Zeynep Arslan",doctor:"Dt. Selin Karahan",red_flag:!1},{id:108,starts_at:d(-4,16,0),duration_min:45,treatment:"Dolgu",chair:"3",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:2,patient:"Mehmet Kaya",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:109,starts_at:d(-3,10,0),duration_min:30,treatment:"Muayene",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:4,patient:"Oliver Bennett",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:110,starts_at:d(-3,11,0),duration_min:45,treatment:"Temizlik",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"ig",patient_id:5,patient:"Elif \u00C7elik",doctor:"Dt. Selin Karahan",red_flag:!1},{id:111,starts_at:d(-3,14,30),duration_min:60,treatment:"Kanal",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:2,patient:"Mehmet Kaya",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:112,starts_at:d(-3,16,30),duration_min:30,treatment:"Kontrol",chair:"3",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:6,patient:"Burak \u015Eahin",doctor:"Dt. Selin Karahan",red_flag:!1},{id:113,starts_at:d(-2,9,30),duration_min:45,treatment:"Dolgu",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:1,patient:"Ay\u015Fe Demir",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:114,starts_at:d(-2,11,0),duration_min:30,treatment:"Temizlik",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:5,patient:"Elif \u00C7elik",doctor:"Dt. Selin Karahan",red_flag:!1},{id:115,starts_at:d(-2,13,30),duration_min:45,treatment:"Prova",chair:"3",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"ig",patient_id:3,patient:"Zeynep Arslan",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:116,starts_at:d(-2,15,30),duration_min:60,treatment:"\u0130mplant",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:4,patient:"Oliver Bennett",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:117,starts_at:d(-1,9,0),duration_min:45,treatment:"Kanal",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:2,patient:"Mehmet Kaya",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:118,starts_at:d(-1,10,30),duration_min:30,treatment:"Kontrol",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:1,patient:"Ay\u015Fe Demir",doctor:"Dt. Selin Karahan",red_flag:!1},{id:119,starts_at:d(-1,12,0),duration_min:45,treatment:"Dolgu",chair:"3",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"ig",patient_id:6,patient:"Burak \u015Eahin",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:120,starts_at:d(-1,14,30),duration_min:45,treatment:"Zirkonyum",chair:"1",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"wa",patient_id:3,patient:"Zeynep Arslan",doctor:"Dt. Selin Karahan",red_flag:!1},{id:121,starts_at:d(-1,16,0),duration_min:30,treatment:"Temizlik",chair:"2",status:"done",fsm_state:"COMPLETED",seat_readiness:"READY",source:"panel",patient_id:5,patient:"Elif \u00C7elik",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:11,starts_at:d(0,10,0),duration_min:45,treatment:"\u0130mplant \xDCst Yap\u0131 Kontrol",chair:"1",status:"confirmed",fsm_state:"CONFIRMED",seat_readiness:"READY",source:"wa",patient_id:1,patient:"Ay\u015Fe Demir",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!0},{id:12,starts_at:d(0,11,0),duration_min:60,treatment:"Kanal Tedavisi (2. Seans)",chair:"2",status:"confirmed",fsm_state:"IN_CHAIR",seat_readiness:"IN_USE",source:"panel",patient_id:2,patient:"Mehmet Kaya",doctor:"Dt. Selin Karahan",red_flag:!1},{id:13,starts_at:d(0,13,30),duration_min:45,treatment:"Zirkonyum Prova",chair:"1",status:"confirmed",fsm_state:"CONFIRMED",seat_readiness:"READY",source:"ig",patient_id:3,patient:"Zeynep Arslan",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:14,starts_at:d(0,15,0),duration_min:60,treatment:"All-on-4 Consultation (EN)",chair:"2",status:"booked",fsm_state:"REQUESTED",seat_readiness:"NOT_READY",source:"wa",patient_id:4,patient:"Oliver Bennett",doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:!1},{id:15,starts_at:d(0,16,30),duration_min:30,treatment:"Di\u015F Ta\u015F\u0131 Temizli\u011Fi",chair:"3",status:"confirmed",fsm_state:"CONFIRMED",seat_readiness:"NOT_READY",source:"panel",patient_id:5,patient:"Elif \xC7elik",doctor:"Dt. Selin Karahan",red_flag:!1},{id:16,starts_at:d(1,10,0),duration_min:45,treatment:"Estetik Kompozit Dolgu",chair:"1",status:"confirmed",fsm_state:"CONFIRMED",seat_readiness:"NOT_READY",source:"ig",patient_id:6,patient:"Burak \u015Eahin",doctor:"Dt. Selin Karahan",red_flag:!1}],odontogram:{1:[{id:501,tooth_fdi:35,surface:"FULL",status:"implant",procedure:"Titanyum \u0130mplant",note:"Straumann BLX osteointegrasyon tamam",created_at:d(-40,11)},{id:502,tooth_fdi:36,surface:"O",status:"planned",procedure:"Kompozit Dolgu",note:"Kontrol sonras\u0131 planland\u0131",created_at:d(-2,10)},{id:511,tooth_fdi:18,surface:"FULL",status:"missing",procedure:"Eksik Di\u015F",note:"\u00C7ekim sonras\u0131",created_at:d(-90,10)},{id:512,tooth_fdi:16,surface:"M",status:"treated",procedure:"Kompozit Dolgu",note:"MOD restorasyon",created_at:d(-30,10)},{id:513,tooth_fdi:16,surface:"O",status:"treated",procedure:"Kompozit Dolgu",note:"MOD restorasyon",created_at:d(-30,10)},{id:514,tooth_fdi:16,surface:"D",status:"treated",procedure:"Kompozit Dolgu",note:"MOD restorasyon",created_at:d(-30,10)},{id:515,tooth_fdi:14,surface:"FULL",status:"crown",procedure:"Zirkonyum Kuron",note:"Renk A1 tam kaplama",created_at:d(-24,14)},{id:516,tooth_fdi:21,surface:"M",status:"treated",procedure:"Estetik Dolgu",note:"Anterior kompozit",created_at:d(-18,11)},{id:517,tooth_fdi:25,surface:"FULL",status:"root_canal",procedure:"Kanal Tedavisi",note:"Endodontik dolum tamam",created_at:d(-14,15)},{id:518,tooth_fdi:26,surface:"O",status:"caries",procedure:"\u00C7\u00FCr\u00FCk Tespit",note:"Okl\u00FCzal kavitasyon",created_at:d(-3,9)},{id:519,tooth_fdi:46,surface:"D",status:"treated",procedure:"Kompozit Dolgu",note:"DO dolgu",created_at:d(-12,13)},{id:520,tooth_fdi:46,surface:"O",status:"treated",procedure:"Kompozit Dolgu",note:"DO dolgu",created_at:d(-12,13)},{id:521,tooth_fdi:47,surface:"FULL",status:"healthy",procedure:"Sa\u011Fl\u0131kl\u0131 Kontrol",note:"Sorunsuz",created_at:d(-1,10)}],2:[{id:503,tooth_fdi:46,surface:"M",status:"treated",procedure:"Kanal Tedavisi",note:"K\xF6k kanal dolumu tamam",created_at:d(-10,12)}],3:[{id:504,tooth_fdi:11,surface:"FULL",status:"planned",procedure:"Zirkonyum Kron",note:"Renk A1 se\xE7ildi",created_at:d(-5,14)}]},perio:{1:[{id:601,exam_date:p,tooth_fdi:36,pd_mb:2,pd_b:2,pd_db:3,pd_ml:2,pd_l:2,pd_dl:2,bop:!1,plaque:!1,mobility:0,furcation:0,mean_pd:2.2,max_pd:3,bop_pct:0,plaque_pct:8,doctor_name:"Dt. Ahmet Y\u0131lmaz",doctor_approved:!0,note:"Sa\u011Fl\u0131kl\u0131 peri-implant doku"}]},medicalAlerts:{1:{primary_pinned:!0,summary_state:"PRESENT",summary_label_tr:"UYARI VAR (Penisilin Alerjisi)",has_conflict:!1,expired_count:0,alerts:[{id:701,kind:"allergy",severity:"HIGH",label:"Penisilin Alerjisi",note:"Amoksisilin re\xE7ete edilmez",verified_at:d(-40,10)}]}},messages:{1:[{id:801,direction:"in",body:"Merhaba, bug\xFCnk\xFC 10:00 implant kontrol\xFCm\xFC onayl\u0131yorum.",layer:null,intent:"confirm",created_at:d(0,8,15)},{id:802,direction:"out",body:"Randevunuz onayland\u0131. Klini\u011Fimizde g\xF6r\xFC\u015Fmek \xFCzere sa\u011Fl\u0131kl\u0131 g\xFCnler dileriz.",layer:"L1-kural",intent:"randevu_onay",created_at:d(0,8,15)}],4:[{id:803,direction:"in",body:"Hi, is my 15:00 consultation confirmed?",layer:null,intent:"appointment_check",created_at:d(0,9,40)},{id:804,direction:"out",body:"Hello! Your consultation at 15:00 today is confirmed. We look forward to welcoming you.",layer:"L2-sablon",intent:"randevu_onay",created_at:d(0,9,40)}],3:[{id:805,direction:"in",body:"Zirkonyum provam i\xE7in saat 13:30 uygun mu?",layer:null,intent:"randevu",created_at:d(0,10,10)},{id:806,direction:"out",body:"Evet, 13:30 randevunuz koltuk 1 i\xE7in haz\u0131rd\u0131r.",layer:"L1-kural",intent:"randevu_onay",created_at:d(0,10,10)}]},alerts:[{id:901,severity:"WARN",kind:"postop",title:"Post-op 24 sa kontrol\xFC",detail:"Ay\u015Fe Demir \u2014 hafif hassasiyet bildirimi (a\u011Fr\u0131: 4/10)",patient_id:1,created_at:d(0,9,0),acked:!1}],waitlist:[{id:951,patient_id:6,patient:"Burak \u015Eahin",treatment:"Estetik Dolgu",priority_score:88,status:"waiting",created_at:d(-1,11)}],templates:[{id:1,name:"appointment_reminder",category:"UTILITY",lang:"tr",status:"APPROVED",body:"Say\u0131n hastam\u0131z, {{1}} tarihli saat {{2}} randevunuzu hat\u0131rlat\u0131r\u0131z."},{id:2,name:"postop_2h",category:"UTILITY",lang:"tr",status:"APPROVED",body:"Ge\xE7mi\u015F olsun. {{1}} sonras\u0131 ilk 2 saat durumunuzu payla\u015Fabilirsiniz."},{id:3,name:"plan_followup",category:"UTILITY",lang:"tr",status:"APPROVED",body:"Klini\u011Fimizde olu\u015Fturulan tedavi plan\u0131n\u0131z hakk\u0131nda bilgi almak isterseniz yazabilirsiniz."}],inventory:[{id:1001,name:"Titanyum \u0130mplant 4.0\xD710mm",sku:"IMP-4010",unit:"adet",qty:14,min_qty:5,unit_cost_kurus:42e4,lot_no:"LOT-2026-A4",expiry_date:"2028-06-30",category:"\u0130mplant"},{id:1002,name:"Nanohibrit Kompozit A2",sku:"KMP-A2",unit:"\u015F\u0131r\u0131nga",qty:3,min_qty:5,unit_cost_kurus:85e3,lot_no:"LOT-2026-K9",expiry_date:"2027-03-15",category:"Dolgu"},{id:1003,name:"Steril Nitril Eldiven (M)",sku:"ELD-M",unit:"kutu",qty:28,min_qty:10,unit_cost_kurus:14500,lot_no:"LOT-2026-E1",expiry_date:"2028-12-31",category:"Sarf"}],labOrders:[{id:1101,patient_id:3,patient:"Zeynep Arslan",lab_name:"Anadolu Dental Lab",work_type:"Zirkonyum 3 \xDCye Kron",status:"IN_PROGRESS",sent_date:p,due_date:p,cost_kurus:48e4,tooth_fdi:"11-12-13"},{id:1102,patient_id:1,patient:"Ay\u015Fe Demir",lab_name:"Anadolu Dental Lab",work_type:"\u0130mplant Abutment",status:"DELIVERED",sent_date:p,due_date:p,cost_kurus:32e4,tooth_fdi:"36"}],implants:[{id:1201,patient_id:1,patient:"Ay\u015Fe Demir",tooth_fdi:36,brand:"Straumann",model:"BLX 4.0\xD710",lot_no:"LOT-2026-A4",serial_no:"SN-99104",placed_at:p}],payments:[{id:1301,patient_id:1,patient:"Ay\u015Fe Demir",amount:18500,method:"POS",note:"\u0130mplant 1. taksit",created_at:d(0,10,30)},{id:1302,patient_id:2,patient:"Mehmet Kaya",amount:6500,method:"CASH",note:"Kanal tedavisi",created_at:d(0,11,45)},{id:1303,patient_id:3,patient:"Zeynep Arslan",amount:14e3,method:"IBAN",note:"Zirkonyum \xF6n \xF6deme",created_at:d(-1,15,0)}],closings:[{id:1401,period_date:p,cash_kurus:65e4,pos_kurus:185e4,iban_kurus:14e5,status:"OPEN",closed_by:"Dt. Ahmet Y\u0131lmaz"}],unknownClasses:[],capTokens:[],audit:[{id:2001,ts:d(0,9,55),actor:"demo@klinik.example",action:"appointment.confirm",target:"appointment:11",meta:'{"channel":"wa"}',hash:"8a4f2c19e0"},{id:2002,ts:d(0,10,30),actor:"demo@klinik.example",action:"payment.record",target:"patient:1",meta:'{"method":"POS","amount_try":18500}',hash:"3b7d9e41c2"},{id:2003,ts:d(0,11,10),actor:"hekim@klinik.example",action:"odontogram.update",target:"patient:2",meta:'{"tooth":46}',hash:"9f1a6b88d4"}],settings:{id:1,name:"\xD6rnek Di\u015F Poliklini\u011Fi (Demo)",legal_name:"\xD6rnek A\u011F\u0131z ve Di\u015F Sa\u011Fl\u0131\u011F\u0131 Ltd.",slug:"ornek-demo",city:"\u0130stanbul",address:"\xD6rnek Cad. No:10 (Demo)",phone:"+90 216 555 01 01",chairs:3,work_minutes:600,wa_phone_id:"DEMO_DRY_RUN",ig_handle:"@ornek_demo",google_review_url:"",autopilot_name:"DentaCore Asistan"}},r=(i,l=200)=>new Response(JSON.stringify(i),{status:l,headers:{"Content-Type":"application/json; charset=utf-8"}}),g=i=>{if(!i||!i.body)return{};try{return typeof i.body=="string"?JSON.parse(i.body):{}}catch{return{}}};function y(i,l,s){if(i==="/auth/me")return r({csrf:"demo-csrf-token",user:e.user,scope:"full",clinic:e.settings.name,clinic_id:1,home_clinic_id:1,idle_seconds:3600});if(i==="/auth/login")return r({ok:!0,csrf:"demo-csrf-token",scope:"full",user:e.user});if(i==="/auth/logout"||i==="/auth/sessions/revoke-all")return r({ok:!0,demo_note:"Demo oturumu yenilendi"});if(i==="/auth/totp/setup")return r({secret:"DEMO-ONLY-TOTP",otpauth_uri:"otpauth://totp/DentaCore:demo",recovery_codes:["DEMO-0001","DEMO-0002"]});if(i==="/auth/totp/enable")return r({ok:!0});if(i==="/lead"||i==="/api/campaigns/track")return r({ok:!0,status:"DEMO_PREVIEW",message:"Demo modunda \xF6nizleme kaydedildi."});if(i==="/app/api/overview"){const t=e.appointments.filter(a=>a.starts_at.slice(0,10)===p),n=t.filter(a=>a.status==="confirmed").length;return r({today:{appointments:t.length,confirmed:n,occupancy:Math.min(95,t.length*14)},attendance_30d:{done:142,noshow:4,noshow_rate:2.7},tokens_30d:{replies:318,llm_free_pct:84,tokens:12400},counts:{alerts:e.alerts.filter(a=>!a.acked).length,waitlist:e.waitlist.length,refills:1,low_stock:e.inventory.filter(a=>a.qty<=a.min_qty).length,postop_alarms:1},finance:{month_paid:e.payments.reduce((a,u)=>a+u.amount,0),month_billed:57200,receivable:18200},month:{paid_try:e.payments.reduce((a,u)=>a+u.amount,0),billed_try:57200,receivable_try:18200},series:Array.from({length:14},(a,u)=>({day:h(u-13),msgs:14+u*5%19,appts:5+u*3%7}))})}if(i==="/api/v1/chairs/readiness")return r({day:p,items:e.appointments.filter(t=>t.starts_at.slice(0,10)===p).map(t=>({id:t.id,chair:t.chair,patient_id:t.patient_id,patient_name:t.patient,starts_at:t.starts_at,fsm_state:t.fsm_state,seat_readiness:t.seat_readiness}))});let o=i.match(/^\/api\/v1\/appointments\/(\d+)\/seat-readiness$/);if(o&&l==="POST"){const t=e.appointments.find(n=>n.id===Number(o[1]));return t&&s.seat_readiness&&(t.seat_readiness=s.seat_readiness),r({ok:!0,id:Number(o[1]),seat_readiness:t?t.seat_readiness:"READY"})}if(i==="/api/v1/outbox/unknown-classes")return r({items:e.unknownClasses,open_count:e.unknownClasses.length});if(i==="/api/v1/outbox/drain-status")return r({pending:0,processing:0,dead:0,ok:!0});if(i==="/api/v1/patients/search"&&l==="POST"){const t=String(s.q||"").trim().toLowerCase(),n=e.patients.filter(a=>!t||a.name.toLowerCase().includes(t)||a.phone.includes(t)).map(a=>({id:a.id,display_name:a.name,birth_date:a.birth_date||"",active:a.active}));return r({query_normalized:t,tokens:t?[t]:[],limit:25,working_set_exempt:!1,items:n})}if(i==="/app/api/patients"&&l==="GET")return r(e.patients);if(i==="/app/api/patients"&&l==="POST"){const n={id:++e.nextId,name:s.name||"Yeni Demo Hasta",display_name:s.name||"Yeni Demo Hasta",birth_date:s.birth_date||"",lang:s.lang||"tr",channel:"wa",active:!0,phone:"+90 5** *** 09 99",balance:0,red_flag:!1,created_at:new Date().toISOString(),last_appt:null};return e.patients.unshift(n),r(n)}if(o=i.match(/^\/app\/api\/patients\/(\d+)$/),o&&l==="GET"){const t=Number(o[1]),n=e.patients.find(a=>a.id===t)||e.patients[0];return r({...n,alias_patient_ids:[n.id],finance_summary:{balance:n.balance||0},appointments:e.appointments.filter(a=>a.patient_id===n.id),payments:e.payments.filter(a=>a.patient_id===n.id),anamnesis:[{id:1,created_at:d(-10,10),summary:"Genel anamnez formu dolduruldu (Demo)"}],consents:[{id:1,kind:"iletisim",status:"ACTIVE",created_at:d(-10,10)}],media_files:[],anamnesis_links:{},charges:[]})}if(o=i.match(/^\/app\/api\/patients\/(\d+)\/odontogram$/),o){const t=Number(o[1]),n=e.odontogram[t]||(e.odontogram[t]=[]);if(l==="POST"){const a={id:++e.nextId,tooth_fdi:Number(s.tooth_fdi||11),surface:s.surface||"O",status:s.status||"planned",procedure:s.procedure||"Kontrol",note:s.note||"",created_at:new Date().toISOString()};return n.unshift(a),r(a)}return r({patient_id:t,clinic_id:1,records:n,summary:{total_records:n.length,treated_count:n.filter(a=>["treated","crown","root_canal","implant"].includes(a.status)).length,planned_count:n.filter(a=>["planned","caries"].includes(a.status)).length}})}if(o=i.match(/^\/app\/api\/patients\/(\d+)\/odontogram\/(\d+)$/),o){const t=Number(o[1]),n=Number(o[2]),a=e.odontogram[t]||[];if(l==="PATCH"){const u=a.find(m=>m.id===n);return u&&s.status&&(u.status=s.status),r(u||{ok:!0})}if(l==="DELETE")return e.odontogram[t]=a.filter(u=>u.id!==n),r({ok:!0})}if(o=i.match(/^\/app\/api\/patients\/(\d+)\/periodontal$/),o){const t=Number(o[1]),n=e.perio[t]||(e.perio[t]=[]);if(l==="POST"){const a={id:++e.nextId,exam_date:p,mean_pd:2.4,max_pd:3,bop_pct:6,plaque_pct:12,doctor_name:e.user.full_name,doctor_approved:!!s.doctor_approved,...s};return n.unshift(a),r(a)}return r({exams:n,comparison_with_previous:null})}if(o=i.match(/^\/app\/api\/patients\/(\d+)\/medical-alerts$/),o){const t=Number(o[1]);if(l==="POST"){const n=e.medicalAlerts[t]||{primary_pinned:!0,summary_state:"PRESENT",summary_label_tr:"UYARI VAR",has_conflict:!1,expired_count:0,alerts:[]};return n.alerts.push({id:++e.nextId,...s,verified_at:new Date().toISOString()}),e.medicalAlerts[t]=n,r(n)}return r(e.medicalAlerts[t]||{primary_pinned:!0,summary_state:"NONE_REPORTED",summary_label_tr:"B\u0130LD\u0130R\u0130LEN UYARI YOK",has_conflict:!1,expired_count:0,alerts:[]})}if(o=i.match(/^\/api\/v1\/patients\/(\d+)\/ledger$/),o){const t=Number(o[1]),n=e.payments.filter(u=>u.patient_id===t),a=n.reduce((u,m)=>u+Math.round(m.amount*100),0);return r({patient_id:t,alias_patient_ids:[t],entries:n.map(u=>({id:u.id,entry_type:"PAYMENT",amount_kurus:Math.round(u.amount*100),payment_channel:u.method,entry_date:p,note:u.note})),total_charged_kurus:a+Math.round(((e.patients.find(m=>m.id===t)||{}).balance||0)*100),net_charge_kurus:a+Math.round(((e.patients.find(m=>m.id===t)||{}).balance||0)*100),total_collected_kurus:a,balance_kurus:Math.round(((e.patients.find(m=>m.id===t)||{}).balance||0)*100),by_channel:{CASH:0,POS:a,IBAN:0}})}if(o=i.match(/^\/app\/api\/patients\/(\d+)\/(installments|treatment-consents)$/),o)return r(l==="POST"?{id:++e.nextId,ok:!0,status:"CREATED"}:[]);if(i==="/app/api/appointments"&&l==="GET")return r(e.appointments);if(i==="/app/api/appointments"&&l==="POST"){const t=e.patients.find(a=>a.id===Number(s.patient_id))||e.patients[0],n={id:++e.nextId,starts_at:s.starts_at||d(0,17,0),duration_min:Number(s.duration_min||30),treatment:s.treatment||"Kontrol",chair:String(s.chair||"1"),status:"confirmed",fsm_state:"CONFIRMED",seat_readiness:"NOT_READY",source:"panel",patient_id:t.id,patient:t.name,doctor:"Dt. Ahmet Y\u0131lmaz",red_flag:t.red_flag};return e.appointments.push(n),r(n)}if(o=i.match(/^\/app\/api\/appointments\/(\d+)\/status$/),o&&l==="POST"){const t=e.appointments.find(n=>n.id===Number(o[1]));return t&&s.status&&(t.status=s.status),r({ok:!0})}if(i==="/app/api/conversations")return r(e.patients.map(t=>{const n=e.messages[t.id]||[],a=n[n.length-1];return{id:t.id,display_name:t.name,channel:t.channel,lang:t.lang,last_at:a?a.created_at:null,last_layer:a?a.layer:null,last_intent:a?a.intent:null,last_delivery_status:a?"SENT":null,last_delivery_error:null,msg_count:n.length,last_body:a?a.body:null,last_dir:a?a.direction:null}}));if(o=i.match(/^\/app\/api\/conversations\/(\d+)\/messages$/),o)return r(e.messages[Number(o[1])]||[]);if(o=i.match(/^\/app\/api\/conversations\/(\d+)\/send$/),o&&l==="POST"){const t=Number(o[1]),n=e.messages[t]||(e.messages[t]=[]),a={id:++e.nextId,direction:"out",body:s.text||"",layer:"demo-manuel",intent:"manual",created_at:new Date().toISOString()};return n.push(a),r({ok:!0,dry_run:!0,message:a})}if(i==="/app/api/alerts")return r(e.alerts);if(o=i.match(/^\/app\/api\/alerts\/(\d+)\/ack$/),o&&l==="POST"){const t=e.alerts.find(n=>n.id===Number(o[1]));return t&&(t.acked=!0),r({ok:!0})}if(i==="/app/api/waitlist")return r(e.waitlist);if(i==="/app/api/templates")return r(e.templates);if(i==="/app/api/kasa"){const t=e.payments.reduce((n,a)=>n+a.amount,0);return r({billed:57200,paid:t,receivable:Math.max(0,57200-t),methods:[{method:"POS",total:18500,count:1},{method:"IBAN",total:14e3,count:1},{method:"CASH",total:6500,count:1}],entries:e.payments,shares:[{full_name:"Dt. Ahmet Y\u0131lmaz",share_pct:50,billed:32500,share_try:16250},{full_name:"Dt. Selin Karahan",share_pct:40,billed:24700,share_try:9880}]})}if(i==="/app/api/payments"&&l==="POST"){const t=e.patients.find(a=>a.id===Number(s.patient_id))||e.patients[0],n={id:++e.nextId,patient_id:t.id,patient:t.name,amount:Number(s.amount||0),method:s.method||"POS",note:s.note||"Demo tahsilat",created_at:new Date().toISOString()};return e.payments.unshift(n),r(n)}if(i==="/app/api/kasa/closings"){if(l==="POST"){const t={id:++e.nextId,period_date:p,cash_kurus:65e4,pos_kurus:185e4,iban_kurus:14e5,status:"CLOSED",closed_by:e.user.full_name};return e.closings.unshift(t),r(t)}return r(e.closings)}if(i==="/app/api/inventory"){if(l==="POST"){const t={id:++e.nextId,...s,qty:Number(s.qty||1),min_qty:Number(s.min_qty||1)};return e.inventory.unshift(t),r(t)}return r(e.inventory)}if(o=i.match(/^\/app\/api\/inventory\/(\d+)\/move$/),o&&l==="POST"){const t=e.inventory.find(n=>n.id===Number(o[1]));return t&&(t.qty=Math.max(0,t.qty+Number(s.delta||0))),r(t||{ok:!0})}if(i==="/app/api/lab-orders"){if(l==="POST"){const t=e.patients.find(a=>a.id===Number(s.patient_id))||e.patients[0],n={id:++e.nextId,patient_id:t.id,patient:t.name,lab_name:s.lab_name||"Demo Lab",work_type:s.work_type||"Kron",status:"ORDERED",sent_date:p,due_date:p,cost_kurus:3e5};return e.labOrders.unshift(n),r(n)}return r(e.labOrders)}if(o=i.match(/^\/app\/api\/lab-orders\/(\d+)$/),o&&l==="PATCH"){const t=e.labOrders.find(n=>n.id===Number(o[1]));return t&&s.status&&(t.status=s.status),r(t||{ok:!0})}if(i==="/app/api/implants"){if(l==="POST"){const t={id:++e.nextId,...s,placed_at:p};return e.implants.unshift(t),r(t)}return r({uts_live_connected:!1,uts_honesty_notice_tr:"Demo modunda \xDCTS canl\u0131 ba\u011Flant\u0131s\u0131 kapal\u0131d\u0131r; kay\u0131tlar \xF6rnek lot/seri pasaportunu g\xF6sterir.",items:e.implants})}if(i==="/app/api/staff")return r(e.staff);if(i==="/app/api/audit")return r(e.audit);if(i==="/app/api/settings")return l==="POST"&&Object.assign(e.settings,s),r(e.settings);if(i==="/api/v1/morning-huddle")return r({day:p,query_count:1,chair_utilization_pct:70,active_appointments:5,confirmed_appointments:4,dr3_alert_patients_today:1,open_obligations:1,delayed_labs:0,skt_expiring_60d:1,open_satisfaction:0});if(i==="/api/v1/ai/governance/status")return r({mode:"draft_shadow",shadow_days_completed:7,gate_passed:!0,clinician_board_signed:!1,can_exit_7d_shadow_to_autonomous:!1});if(i==="/api/v1/capability-tokens"){if(l==="POST"){const t={id:`demo-cap-${++e.nextId}`,patient_id:s.patient_id||1,purpose:s.purpose||"anamnesis",status:"ACTIVE",created_at:new Date().toISOString()};return e.capTokens.unshift(t),r(t)}return r({items:e.capTokens})}return null}window.fetch=async function(l,s){try{const o=typeof l=="string"?l:l&&l.url?l.url:"",n=new URL(o,window.location.href).pathname;if(n.startsWith("/auth/")||n.startsWith("/app/api/")||n.startsWith("/api/")||n==="/lead"){const a=String(s&&s.method||l&&l.method||"GET").toUpperCase(),u=y(n,a,g(s));return u||r({ok:!0,items:[]})}}catch{}return f(l,s)}})();
+(() => {
+  "use strict";
+  try { localStorage.setItem("dc_has_session", "1"); } catch (_e) {}
+  try {
+    if (/\/app\.html$/i.test(window.location.pathname) && !window.location.hash.startsWith("#/")) {
+      history.replaceState(null, "", "#/overview");
+    }
+  } catch (_e) {}
+  try {
+    if ("serviceWorker" in navigator && navigator.serviceWorker) {
+      Object.defineProperty(navigator.serviceWorker, "register", {
+        configurable: true,
+        value: () => Promise.resolve({ scope: "./", unregister: () => Promise.resolve(true) }),
+      });
+    }
+  } catch (_e) {}
+
+  const origFetch = window.fetch.bind(window);
+  const pad = (n) => String(n).padStart(2, "0");
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const isoDay = (dayOff, hr, min = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOff, hr, min, 0, 0).toISOString();
+  const shortD = (dayOff) => {
+    const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOff);
+    return `${pad(dt.getDate())}.${pad(dt.getMonth() + 1)}`;
+  };
+
+  const DB = {
+    nextId: 300,
+    user: {
+      id: 1,
+      clinic_id: 1,
+      email: "onur.demir@dentacore.example",
+      full_name: "Dr. Onur Demir",
+      job_title: "Klinik Yöneticisi",
+      role: "owner",
+      totp_enabled: true,
+      is_hq: true,
+    },
+    staff: [
+      { id: 1, email: "onur.demir@dentacore.example", full_name: "Dr. Onur Demir", role: "owner", job_title: "Klinik Yöneticisi", share_pct: 50, totp_enabled: true, active: true, whatsapp: true },
+      { id: 2, email: "ayse.polat@dentacore.example", full_name: "Dr. Ayşe Polat", role: "doctor", job_title: "Restoratif Uzmanı", share_pct: 40, totp_enabled: true, active: true, whatsapp: true },
+      { id: 3, email: "burak.yildiz@dentacore.example", full_name: "Dt. Burak Yıldız", role: "doctor", job_title: "Cerrahi & İmplantoloji", share_pct: 40, totp_enabled: true, active: true, whatsapp: true },
+    ],
+    patients: [
+      {
+        id: 1,
+        patient_code: "H-1024",
+        name: "Ayşe Yılmaz",
+        display_name: "Ayşe Yılmaz",
+        age: 34,
+        birth_date: "1992-04-14",
+        lang: "tr",
+        channel: "wa",
+        active: true,
+        phone: "+90 532 468 71 90",
+        email: "ayse.yilmaz@gmail.com",
+        city: "Bursa, Nilüfer",
+        balance: 4500,
+        red_flag: true,
+        medical_conditions: ["Hipertansiyon", "Diyabet (Tip 2)"],
+        treatment_plans: [
+          { title: "Kanal Tedavisi", tooth: "Diş 36", progress: 60, status: "Devam Ediyor (%60)", kind: "tooth" },
+          { title: "İmplant", tooth: "Diş 46", progress: 0, status: "Planlandı", due: "Planlandı (15 Ara 2026)", kind: "implant" },
+        ],
+        created_at: isoDay(-40, 10),
+        last_appt: isoDay(0, 9, 30),
+      },
+      {
+        id: 2,
+        patient_code: "H-1025",
+        name: "Mehmet Kaya",
+        display_name: "Mehmet Kaya",
+        age: 45,
+        birth_date: "1981-09-22",
+        lang: "tr",
+        channel: "wa",
+        active: true,
+        phone: "+90 533 214 66 12",
+        email: "mehmet.kaya@example.com",
+        city: "Bursa, Osmangazi",
+        balance: 8200,
+        red_flag: false,
+        medical_conditions: ["Kan Sulandırıcı"],
+        treatment_plans: [
+          { title: "İmplant Konsültasyonu", tooth: "Diş 46", progress: 40, status: "Devam Ediyor (%40)", kind: "implant" },
+        ],
+        created_at: isoDay(-25, 11),
+        last_appt: isoDay(0, 10, 30),
+      },
+      {
+        id: 3,
+        patient_code: "H-1026",
+        name: "Elif Demir",
+        display_name: "Elif Demir",
+        age: 29,
+        birth_date: "1997-02-08",
+        lang: "tr",
+        channel: "ig",
+        active: true,
+        phone: "+90 542 819 33 45",
+        email: "elif.demir@example.com",
+        city: "Bursa, Nilüfer",
+        balance: 0,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [
+          { title: "Kompozit Dolgu", tooth: "Diş 16, 26", progress: 80, status: "Devam Ediyor (%80)", kind: "tooth" },
+        ],
+        created_at: isoDay(-14, 14),
+        last_appt: isoDay(0, 11, 30),
+      },
+      {
+        id: 4,
+        patient_code: "H-1027",
+        name: "Can Arslan",
+        display_name: "Can Arslan",
+        age: 38,
+        birth_date: "1988-11-30",
+        lang: "tr",
+        channel: "wa",
+        active: true,
+        phone: "+90 535 771 20 88",
+        email: "can.arslan@example.com",
+        city: "Bursa, Mudanya",
+        balance: 0,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [
+          { title: "Diş Taşı Temizliği", tooth: "Tüm Ark", progress: 100, status: "Tamamlandı (%100)", kind: "tooth" },
+        ],
+        created_at: isoDay(-10, 15),
+        last_appt: isoDay(0, 12, 30),
+      },
+      {
+        id: 5,
+        patient_code: "H-1028",
+        name: "Zeynep Kara",
+        display_name: "Zeynep Kara",
+        age: 31,
+        birth_date: "1995-06-19",
+        lang: "tr",
+        channel: "wa",
+        active: true,
+        phone: "+90 530 412 90 15",
+        email: "zeynep.kara@example.com",
+        city: "Bursa, Nilüfer",
+        balance: 12000,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [
+          { title: "Zirkonyum Kuron Hazırlığı", tooth: "Diş 14", progress: 40, status: "Devam Ediyor (%40)", kind: "tooth" },
+        ],
+        created_at: isoDay(-7, 9),
+        last_appt: isoDay(0, 14, 30),
+      },
+      {
+        id: 6,
+        patient_code: "H-1029",
+        name: "Ahmet Koç",
+        display_name: "Ahmet Koç",
+        age: 42,
+        birth_date: "1984-01-27",
+        lang: "tr",
+        channel: "ig",
+        active: true,
+        phone: "+90 536 903 44 18",
+        email: "ahmet.koc@example.com",
+        city: "Bursa, Yıldırım",
+        balance: 1800,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [
+          { title: "20 Yaş Diş Çekimi", tooth: "Diş 38", progress: 0, status: "Planlandı", due: "Bugün 15:30", kind: "tooth" },
+        ],
+        created_at: isoDay(-3, 16),
+        last_appt: isoDay(0, 15, 30),
+      },
+      {
+        id: 7,
+        patient_code: "H-1030",
+        name: "Deniz Arslan",
+        display_name: "Deniz Arslan",
+        age: 27,
+        birth_date: "1999-08-12",
+        lang: "tr",
+        channel: "wa",
+        active: true,
+        phone: "+90 538 610 19 04",
+        email: "deniz.arslan@example.com",
+        city: "Bursa, Nilüfer",
+        balance: 0,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [
+          { title: "6 Aylık Kontrol", tooth: "Genel", progress: 0, status: "Planlandı", due: "Bugün 16:30", kind: "tooth" },
+        ],
+        created_at: isoDay(-1, 14),
+        last_appt: isoDay(0, 16, 30),
+      },
+    ],
+    appointments: [
+      { id: 11, starts_at: isoDay(0, 9, 30), duration_min: 45, treatment: "Kanal Tedavisi", chair: "1", status: "in_chair", display_status: "Devam Ediyor", fsm_state: "IN_CHAIR", seat_readiness: "IN_USE", source: "wa", patient_id: 1, patient: "Ayşe Yılmaz", doctor: "Dr. Onur Demir", red_flag: true },
+      { id: 12, starts_at: isoDay(0, 10, 30), duration_min: 45, treatment: "İmplant Konsültasyonu", chair: "2", status: "arrived", display_status: "Beklemede", fsm_state: "ARRIVED", seat_readiness: "NOT_READY", source: "panel", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dr. Onur Demir", red_flag: false },
+      { id: 13, starts_at: isoDay(0, 11, 30), duration_min: 45, treatment: "Dolgu (2 Diş)", chair: "1", status: "confirmed", display_status: "Hazır", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "ig", patient_id: 3, patient: "Elif Demir", doctor: "Dr. Ayşe Polat", red_flag: false },
+      { id: 14, starts_at: isoDay(0, 12, 30), duration_min: 30, treatment: "Diş Taşı Temizliği", chair: "3", status: "done", display_status: "Tamamlandı", fsm_state: "COMPLETED", seat_readiness: "READY", source: "wa", patient_id: 4, patient: "Can Arslan", doctor: "Dt. Burak Yıldız", red_flag: false },
+      { id: 15, starts_at: isoDay(0, 14, 30), duration_min: 45, treatment: "Kuron Hazırlığı", chair: "2", status: "confirmed", display_status: "Planlandı", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: 5, patient: "Zeynep Kara", doctor: "Dr. Onur Demir", red_flag: false },
+      { id: 16, starts_at: isoDay(0, 15, 30), duration_min: 30, treatment: "Çekim", chair: "3", status: "booked", display_status: "Planlandı", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "wa", patient_id: 6, patient: "Ahmet Koç", doctor: "Dt. Burak Yıldız", red_flag: false },
+      { id: 17, starts_at: isoDay(0, 16, 30), duration_min: 30, treatment: "Kontrol", chair: "1", status: "booked", display_status: "Planlandı", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: 7, patient: "Deniz Arslan", doctor: "Dr. Ayşe Polat", red_flag: false },
+      { id: 18, starts_at: isoDay(1, 10, 0), duration_min: 45, treatment: "İmplant Kontrol", chair: "2", status: "confirmed", display_status: "Planlandı", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "wa", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dr. Onur Demir", red_flag: false },
+    ],
+    odontogram: {
+      1: [
+        { id: 501, tooth_fdi: 46, surface: "FULL", status: "implant", procedure: "Titanyum İmplant", note: "Straumann BLX planlandı", created_at: isoDay(-20, 11) },
+        { id: 502, tooth_fdi: 36, surface: "FULL", status: "root_canal", procedure: "Kanal Tedavisi", note: "2. seans devam ediyor (%60)", created_at: isoDay(-4, 10) },
+        { id: 503, tooth_fdi: 16, surface: "O", status: "treated", procedure: "Kompozit Dolgu", note: "Oklüzal dolgu tamam", created_at: isoDay(-30, 10) },
+        { id: 504, tooth_fdi: 26, surface: "O", status: "treated", procedure: "Kompozit Dolgu", note: "Kompozit restorasyon", created_at: isoDay(-24, 14) },
+        { id: 505, tooth_fdi: 24, surface: "M", status: "planned", procedure: "Estetik Dolgu", note: "Kontrol sonrası planlandı", created_at: isoDay(-2, 10) },
+      ],
+      2: [
+        { id: 511, tooth_fdi: 46, surface: "FULL", status: "implant", procedure: "İmplant Planı", note: "CBCT değerlendirildi", created_at: isoDay(-10, 12) },
+      ],
+      3: [
+        { id: 512, tooth_fdi: 16, surface: "O", status: "treated", procedure: "Kompozit Dolgu", note: "A2 kompozit", created_at: isoDay(-5, 14) },
+        { id: 513, tooth_fdi: 26, surface: "O", status: "planned", procedure: "Kompozit Dolgu", note: "Bugün planlı", created_at: isoDay(-1, 10) },
+      ],
+    },
+    perio: {
+      1: [{ id: 601, exam_date: todayStr, tooth_fdi: 36, pd_mb: 2, pd_b: 2, pd_db: 3, pd_ml: 2, pd_l: 2, pd_dl: 2, bop: false, plaque: false, mobility: 0, furcation: 0, mean_pd: 2.2, max_pd: 3, bop_pct: 0, plaque_pct: 8, doctor_name: "Dr. Onur Demir", doctor_approved: true, note: "Sağlıklı peri-implant doku" }],
+    },
+    medicalAlerts: {
+      1: {
+        primary_pinned: true,
+        summary_state: "PRESENT",
+        summary_label_tr: "UYARI VAR (Penisilin Alerjisi)",
+        has_conflict: false,
+        expired_count: 0,
+        alerts: [
+          { id: 701, kind: "allergy", severity: "HIGH", alert_state: "PRESENT", verification_status: "confirmed", substance_code: "PENICILLIN", substance_label: "Penisilin Alerjisi", label: "Penisilin Alerjisi", note: "Amoksisilin reçete edilmez", verified_at: isoDay(-40, 10) },
+        ],
+      },
+    },
+    messages: {
+      1: [
+        { id: 801, direction: "in", body: "Merhaba, bugünkü 09:30 kanal tedavisi randevumu onaylıyorum.", layer: null, intent: "confirm", created_at: isoDay(0, 8, 15) },
+        { id: 802, direction: "out", body: "Randevunuz onaylandı. Kliniğimizde görüşmek üzere sağlıklı günler dileriz.", layer: "L1-kural", intent: "randevu_onay", created_at: isoDay(0, 8, 16) },
+      ],
+      2: [
+        { id: 803, direction: "in", body: "İmplant konsültasyonu için 10 dakika gecikebilirim.", layer: null, intent: "delay", created_at: isoDay(0, 10, 15) },
+      ],
+      5: [
+        { id: 805, direction: "in", body: "Kuron hazırlığı için 14:30 uygun mudur?", layer: null, intent: "randevu", created_at: isoDay(0, 10, 40) },
+        { id: 806, direction: "out", body: "Evet, 14:30 randevunuz Koltuk 2 için hazırdır.", layer: "L1-kural", intent: "randevu_onay", created_at: isoDay(0, 10, 41) },
+      ],
+    },
+    alerts: [
+      { id: 901, severity: "HIGH", kind: "allergy", title: "Alerji Uyarısı", detail: "Ayşe Yılmaz – Penisilin", time_ago: "10 dk önce", patient_id: 1, created_at: isoDay(0, 9, 20), acked: false },
+      { id: 902, severity: "WARN", kind: "delay", title: "Geciken Randevu", detail: "Mehmet Kaya (10:30)", time_ago: "15 dk önce", patient_id: 2, created_at: isoDay(0, 10, 15), acked: false },
+      { id: 903, severity: "INFO", kind: "lab", title: "Laboratuvar", detail: "3 adet iş emri teslim bekliyor", time_ago: "28 dk önce", patient_id: 5, created_at: isoDay(0, 9, 5), acked: false },
+    ],
+    waitlist: [
+      { id: 951, patient_id: 1, patient: "Ayşe Yılmaz", treatment: "Kanal Tedavisi", wait_min: 10, display_status: "Bekliyor", status: "waiting", priority_score: 95, created_at: isoDay(0, 9, 10) },
+      { id: 952, patient_id: 2, patient: "Mehmet Kaya", treatment: "İmplant Kontrol", wait_min: 18, display_status: "Bekliyor", status: "waiting", priority_score: 90, created_at: isoDay(0, 9, 2) },
+      { id: 953, patient_id: 3, patient: "Elif Demir", treatment: "Dolgu", wait_min: 25, display_status: "Çağrılacak", status: "calling", priority_score: 88, created_at: isoDay(0, 8, 55) },
+      { id: 954, patient_id: 4, patient: "Can Arslan", treatment: "Diş Taşı Temizliği", wait_min: 32, display_status: "Bekliyor", status: "waiting", priority_score: 82, created_at: isoDay(0, 8, 48) },
+      { id: 955, patient_id: 5, patient: "Zeynep Kara", treatment: "Kontrol", wait_min: 40, display_status: "Bekliyor", status: "waiting", priority_score: 78, created_at: isoDay(0, 8, 40) },
+    ],
+    templates: [
+      { id: 1, name: "appointment_reminder", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Sayın hastamız, {{1}} tarihli saat {{2}} randevunuzu hatırlatırız." },
+      { id: 2, name: "postop_2h", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Geçmiş olsun. {{1}} sonrası ilk 2 saat durumunuzu paylaşabilirsiniz." },
+      { id: 3, name: "plan_followup", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Kliniğimizde oluşturulan tedavi planınız hakkında bilgi almak isterseniz yazabilirsiniz." },
+    ],
+    inventory: [
+      { id: 1001, name: "Titanyum İmplant 4.0×10mm", sku: "IMP-4010", unit: "adet", qty: 14, min_qty: 5, unit_cost_kurus: 420000, lot_no: "LOT-2026-A4", expiry_date: "2028-06-30", category: "İmplant" },
+      { id: 1002, name: "Nanohibrit Kompozit A2", sku: "KMP-A2", unit: "şırınga", qty: 3, min_qty: 5, unit_cost_kurus: 85000, lot_no: "LOT-2026-K9", expiry_date: "2027-03-15", category: "Dolgu" },
+      { id: 1003, name: "Steril Nitril Eldiven (M)", sku: "ELD-M", unit: "kutu", qty: 28, min_qty: 10, unit_cost_kurus: 14500, lot_no: "LOT-2026-E1", expiry_date: "2028-12-31", category: "Sarf" },
+    ],
+    labOrders: [
+      { id: 1101, patient_id: 5, patient: "Zeynep Kara", lab_name: "Anadolu Dental Lab", work_type: "Zirkonyum 3 Üye Kron", status: "IN_PROGRESS", sent_date: todayStr, due_date: todayStr, cost_kurus: 480000, tooth_fdi: "14-15-16" },
+      { id: 1102, patient_id: 1, patient: "Ayşe Yılmaz", lab_name: "Anadolu Dental Lab", work_type: "İmplant Abutment", status: "IN_PROGRESS", sent_date: todayStr, due_date: todayStr, cost_kurus: 320000, tooth_fdi: "46" },
+      { id: 1103, patient_id: 2, patient: "Mehmet Kaya", lab_name: "Anadolu Dental Lab", work_type: "Cerrahi Rehber Plak", status: "IN_PROGRESS", sent_date: todayStr, due_date: todayStr, cost_kurus: 240000, tooth_fdi: "46" },
+    ],
+    implants: [
+      { id: 1201, patient_id: 1, patient: "Ayşe Yılmaz", tooth_fdi: 46, brand: "Straumann", model: "BLX 4.0×10", lot_no: "LOT-2026-A4", serial_no: "SN-99104", placed_at: todayStr },
+    ],
+    payments: [
+      { id: 1301, patient_id: 1, patient: "Ayşe Yılmaz", amount: 52500, method: "POS", note: "Kanal & İmplant ön ödeme", created_at: isoDay(0, 10, 30) },
+      { id: 1302, patient_id: 2, patient: "Mehmet Kaya", amount: 48000, method: "IBAN", note: "İmplant 1. taksit", created_at: isoDay(0, 11, 15) },
+      { id: 1303, patient_id: 5, patient: "Zeynep Kara", amount: 32000, method: "CASH", note: "Zirkonyum kuron", created_at: isoDay(0, 11, 45) },
+    ],
+    closings: [
+      { id: 1401, period_date: todayStr, cash_kurus: 3200000, pos_kurus: 5250000, iban_kurus: 4800000, status: "OPEN", closed_by: "Dr. Onur Demir" },
+    ],
+    unknownClasses: [],
+    capTokens: [],
+    audit: [
+      { id: 2001, ts: isoDay(0, 9, 25), actor: "onur.demir@dentacore.example", action: "appointment.confirm", target: "appointment:11", meta: '{"channel":"wa"}', hash: "8a4f2c19e0" },
+      { id: 2002, ts: isoDay(0, 10, 30), actor: "onur.demir@dentacore.example", action: "payment.record", target: "patient:1", meta: '{"method":"POS","amount_try":52500}', hash: "3b7d9e41c2" },
+      { id: 2003, ts: isoDay(0, 11, 10), actor: "ayse.polat@dentacore.example", action: "odontogram.update", target: "patient:1", meta: '{"tooth":36}', hash: "9f1a6b88d4" },
+    ],
+    settings: {
+      id: 1,
+      name: "DentaCore Klinik",
+      legal_name: "DentaCore Ağız ve Diş Sağlığı Polikliniği",
+      slug: "dentacore-merkez",
+      city: "Bursa",
+      address: "Nilüfer, Bursa (Merkez Şube)",
+      phone: "+90 224 555 01 01",
+      chairs: 5,
+      work_minutes: 600,
+      wa_phone_id: "DEMO_DRY_RUN",
+      ig_handle: "@dentacore_klinik",
+      google_review_url: "",
+      autopilot_name: "DentaCore Asistan",
+    },
+  };
+
+  const jsonRes = (data, status = 200) => new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+  const parseBody = (init) => {
+    if (!init || !init.body) return {};
+    try { return typeof init.body === "string" ? JSON.parse(init.body) : {}; } catch (_e) { return {}; }
+  };
+
+  function routeMock(path, method, body, query) {
+    if (path === "/auth/me") {
+      return jsonRes({ csrf: "demo-csrf-token", user: DB.user, scope: "full", clinic: DB.settings.name, clinic_id: 1, home_clinic_id: 1, idle_seconds: 3600 });
+    }
+    if (path === "/auth/login") return jsonRes({ ok: true, csrf: "demo-csrf-token", scope: "full", user: DB.user });
+    if (path === "/auth/logout" || path === "/auth/sessions/revoke-all") return jsonRes({ ok: true, demo_note: "Demo oturumu yenilendi" });
+    if (path === "/auth/totp/setup") return jsonRes({ secret: "DEMO-ONLY-TOTP", otpauth_uri: "otpauth://totp/DentaCore:demo", recovery_codes: ["DEMO-0001", "DEMO-0002"] });
+    if (path === "/auth/totp/enable") return jsonRes({ ok: true });
+    if (path === "/lead" || path === "/api/campaigns/track") return jsonRes({ ok: true, status: "DEMO_PREVIEW", message: "Demo modunda önizleme kaydedildi." });
+
+    if (path === "/app/api/overview") {
+      const paidTotal = DB.payments.reduce((acc, p) => acc + p.amount, 0);
+      return jsonRes({
+        today: { appointments: 28, capacity: 36, confirmed: 24, occupancy: 78, revenue_try: paidTotal },
+        attendance_30d: { done: 142, noshow: 4, noshow_rate: 2.7 },
+        tokens_30d: { replies: 318, llm_free_pct: 84, tokens: 12400 },
+        counts: {
+          active_patients: 1248,
+          active_treatments: 186,
+          alerts: DB.alerts.filter((a) => !a.acked).length,
+          waitlist: DB.waitlist.length,
+          unread_messages: 3,
+          lab_pending: DB.labOrders.filter((l) => l.status !== "DELIVERED").length,
+          refills: 1,
+          low_stock: DB.inventory.filter((x) => x.qty <= x.min_qty).length,
+          postop_alarms: 1,
+        },
+        finance: { month_paid: paidTotal, month_billed: 168000, receivable: 35500 },
+        month: { paid_try: paidTotal, billed_try: 168000, receivable_try: 35500 },
+        series: Array.from({ length: 14 }, (_v, idx) => ({ day: shortD(idx - 13), msgs: 14 + (idx * 5) % 19, appts: 18 + (idx * 3) % 12 })),
+      });
+    }
+
+    if (path === "/api/v1/chairs/readiness") {
+      return jsonRes({
+        day: todayStr,
+        items: DB.appointments.filter((a) => a.starts_at.slice(0, 10) === todayStr).map((a) => ({
+          id: a.id,
+          chair: a.chair,
+          patient_id: a.patient_id,
+          patient_name: a.patient,
+          starts_at: a.starts_at,
+          fsm_state: a.fsm_state,
+          seat_readiness: a.seat_readiness,
+        })),
+      });
+    }
+
+    let m = path.match(/^\/api\/v1\/appointments\/(\d+)\/seat-readiness$/);
+    if (m && method === "POST") {
+      const a = DB.appointments.find((x) => x.id === Number(m[1]));
+      if (a && body.seat_readiness) a.seat_readiness = body.seat_readiness;
+      return jsonRes({ ok: true, id: Number(m[1]), appointment: { seat_readiness: a ? a.seat_readiness : "READY" } });
+    }
+    if (path === "/api/v1/outbox/unknown-classes") return jsonRes({ items: DB.unknownClasses, open_count: DB.unknownClasses.length });
+    if (path === "/api/v1/outbox/drain-status") return jsonRes({ pending: 0, processing: 0, dead: 0, ok: true });
+
+    if (path === "/api/v1/patients/search" && method === "POST") {
+      const q = String(body.q || "").trim().toLowerCase();
+      const hits = DB.patients
+        .filter((x) => !q || x.name.toLowerCase().includes(q) || x.phone.includes(q) || (x.patient_code || "").toLowerCase().includes(q))
+        .map((x) => ({ id: x.id, display_name: x.name, birth_date: x.birth_date || "", active: x.active }));
+      return jsonRes({ query_normalized: q, tokens: q ? [q] : [], limit: 25, working_set_exempt: false, items: hits });
+    }
+    if (path === "/app/api/patients" && method === "GET") return jsonRes(DB.patients);
+    if (path === "/app/api/patients" && method === "POST") {
+      const np = {
+        id: ++DB.nextId,
+        patient_code: `H-${1000 + DB.nextId}`,
+        name: body.name || "Yeni Hasta",
+        display_name: body.name || "Yeni Hasta",
+        age: 30,
+        birth_date: body.birth_date || "1996-01-01",
+        lang: body.lang || "tr",
+        channel: "wa",
+        active: true,
+        phone: body.phone || "+90 532 000 00 00",
+        email: "yeni.hasta@example.com",
+        city: "Bursa, Nilüfer",
+        balance: 0,
+        red_flag: false,
+        medical_conditions: [],
+        treatment_plans: [],
+        created_at: new Date().toISOString(),
+        last_appt: null,
+      };
+      DB.patients.unshift(np);
+      return jsonRes(np);
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)$/);
+    if (m && method === "GET") {
+      const pid = Number(m[1]);
+      const p = DB.patients.find((x) => x.id === pid) || DB.patients[0];
+      return jsonRes({
+        ...p,
+        alias_patient_ids: [p.id],
+        finance_summary: { balance: p.balance || 0 },
+        appointments: DB.appointments.filter((a) => a.patient_id === p.id),
+        payments: DB.payments.filter((pay) => pay.patient_id === p.id),
+        anamnesis: [{ id: 1, created_at: isoDay(-10, 10), summary: "Genel anamnez formu dolduruldu" }],
+        consents: [{ id: 1, kind: "KVKK & Tedavi Onamı", status: "ACTIVE", created_at: isoDay(-10, 10) }],
+        media_files: [{ id: 1, kind: "panoramic", title: "Panoramik Röntgen (2026)" }],
+        anamnesis_links: {},
+        charges: [],
+      });
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)\/odontogram$/);
+    if (m) {
+      const pid = Number(m[1]);
+      const arr = DB.odontogram[pid] || (DB.odontogram[pid] = []);
+      if (method === "POST") {
+        const rec = { id: ++DB.nextId, tooth_fdi: Number(body.tooth_fdi || 11), surface: body.surface || "O", status: body.status || "planned", procedure: body.procedure_name || body.procedure || "Kontrol", note: body.note || "", created_at: new Date().toISOString() };
+        arr.unshift(rec);
+        return jsonRes(rec);
+      }
+      return jsonRes({
+        patient_id: pid,
+        clinic_id: 1,
+        records: arr,
+        summary: {
+          total_records: arr.length,
+          treated_count: arr.filter((x) => ["treated", "crown", "root_canal", "implant"].includes(x.status)).length,
+          planned_count: arr.filter((x) => ["planned", "caries"].includes(x.status)).length,
+        },
+      });
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)\/odontogram\/(\d+)$/);
+    if (m) {
+      const pid = Number(m[1]);
+      const rid = Number(m[2]);
+      const arr = DB.odontogram[pid] || [];
+      if (method === "PATCH") {
+        const hit = arr.find((x) => x.id === rid);
+        if (hit && body.status) hit.status = body.status;
+        return jsonRes(hit || { ok: true });
+      }
+      if (method === "DELETE") {
+        DB.odontogram[pid] = arr.filter((x) => x.id !== rid);
+        return jsonRes({ ok: true });
+      }
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)\/periodontal$/);
+    if (m) {
+      const pid = Number(m[1]);
+      const arr = DB.perio[pid] || (DB.perio[pid] = []);
+      if (method === "POST") {
+        const rec = { id: ++DB.nextId, exam_date: todayStr, mean_pd: 2.3, max_pd: 3, bop_pct: 5, plaque_pct: 10, doctor_name: DB.user.full_name, doctor_approved: Boolean(body.doctor_approved), ...body };
+        arr.unshift(rec);
+        return jsonRes(rec);
+      }
+      return jsonRes({ exams: arr, comparison_with_previous: null });
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)\/medical-alerts$/);
+    if (m) {
+      const pid = Number(m[1]);
+      if (method === "POST") {
+        const box = DB.medicalAlerts[pid] || { primary_pinned: true, summary_state: "PRESENT", summary_label_tr: "UYARI VAR", has_conflict: false, expired_count: 0, alerts: [] };
+        box.alerts.push({ id: ++DB.nextId, ...body, verified_at: new Date().toISOString() });
+        DB.medicalAlerts[pid] = box;
+        return jsonRes(box);
+      }
+      return jsonRes(DB.medicalAlerts[pid] || { primary_pinned: true, summary_state: "NONE", summary_label_tr: "BİLDİRİLEN UYARI YOK", has_conflict: false, expired_count: 0, alerts: [] });
+    }
+
+    m = path.match(/^\/api\/v1\/patients\/(\d+)\/ledger$/);
+    if (m) {
+      const pid = Number(m[1]);
+      const pays = DB.payments.filter((x) => x.patient_id === pid);
+      const col = pays.reduce((acc, x) => acc + Math.round(x.amount * 100), 0);
+      const bal = Math.round(((DB.patients.find((x) => x.id === pid) || {}).balance || 0) * 100);
+      return jsonRes({
+        patient_id: pid,
+        alias_patient_ids: [pid],
+        entries: pays.map((x) => ({ id: x.id, entry_type: "COLLECTION", amount_kurus: Math.round(x.amount * 100), payment_channel: x.method, entry_date: todayStr, note: x.note })),
+        total_charged_kurus: col + bal,
+        net_charge_kurus: col + bal,
+        total_collected_kurus: col,
+        balance_kurus: bal,
+        by_channel: { CASH: 0, POS: col, IBAN: 0 },
+      });
+    }
+
+    m = path.match(/^\/app\/api\/patients\/(\d+)\/(installments|treatment-consents)$/);
+    if (m) return jsonRes(method === "POST" ? { id: ++DB.nextId, ok: true, status: "CREATED" } : []);
+
+    if (path === "/app/api/appointments" && method === "GET") {
+      if (query && (query.get("start") || query.get("end"))) {
+        const sMs = query.get("start") ? Date.parse(query.get("start")) : -Infinity;
+        const eMs = query.get("end") ? Date.parse(query.get("end")) : Infinity;
+        return jsonRes(DB.appointments.filter((a) => {
+          const t = Date.parse(a.starts_at);
+          return Number.isFinite(t) && t >= sMs && t < eMs;
+        }));
+      }
+      return jsonRes(DB.appointments);
+    }
+    if (path === "/app/api/appointments" && method === "POST") {
+      const p = DB.patients.find((x) => x.id === Number(body.patient_id)) || DB.patients[0];
+      const na = { id: ++DB.nextId, starts_at: body.starts_at || isoDay(0, 17, 0), duration_min: Number(body.duration_min || 30), treatment: body.treatment || "Kontrol", chair: String(body.chair || "1"), status: "confirmed", display_status: "Planlandı", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: p.id, patient: p.name, doctor: "Dr. Onur Demir", red_flag: p.red_flag };
+      DB.appointments.push(na);
+      return jsonRes(na);
+    }
+
+    m = path.match(/^\/app\/api\/appointments\/(\d+)\/status$/);
+    if (m && method === "POST") {
+      const a = DB.appointments.find((x) => x.id === Number(m[1]));
+      if (a && body.status) a.status = body.status;
+      return jsonRes({ ok: true });
+    }
+
+    if (path === "/app/api/conversations") {
+      return jsonRes(DB.patients.map((p) => {
+        const list = DB.messages[p.id] || [];
+        const last = list[list.length - 1];
+        return { id: p.id, display_name: p.name, channel: p.channel, lang: p.lang, last_at: last ? last.created_at : null, last_layer: last ? last.layer : null, last_intent: last ? last.intent : null, last_delivery_status: last ? "SENT" : null, last_delivery_error: null, msg_count: list.length, last_body: last ? last.body : null, last_dir: last ? last.direction : null };
+      }));
+    }
+    m = path.match(/^\/app\/api\/conversations\/(\d+)\/messages$/);
+    if (m) return jsonRes(DB.messages[Number(m[1])] || []);
+    m = path.match(/^\/app\/api\/conversations\/(\d+)\/send$/);
+    if (m && method === "POST") {
+      const pid = Number(m[1]);
+      const list = DB.messages[pid] || (DB.messages[pid] = []);
+      const nm = { id: ++DB.nextId, direction: "out", body: body.text || "", layer: "demo-manuel", intent: "manual", created_at: new Date().toISOString() };
+      list.push(nm);
+      return jsonRes({ ok: true, dry_run: true, message: nm });
+    }
+
+    if (path === "/app/api/alerts") return jsonRes(DB.alerts);
+    m = path.match(/^\/app\/api\/alerts\/(\d+)\/ack$/);
+    if (m && method === "POST") {
+      const al = DB.alerts.find((x) => x.id === Number(m[1]));
+      if (al) al.acked = true;
+      return jsonRes({ ok: true });
+    }
+    if (path === "/app/api/waitlist") return jsonRes(DB.waitlist);
+    if (path === "/app/api/templates") return jsonRes(DB.templates);
+
+    if (path === "/app/api/kasa") {
+      const paid = DB.payments.reduce((acc, x) => acc + x.amount, 0);
+      return jsonRes({
+        billed: 168000,
+        paid,
+        receivable: Math.max(0, 168000 - paid),
+        methods: [
+          { method: "POS", total: 52500, count: 1 },
+          { method: "IBAN", total: 48000, count: 1 },
+          { method: "CASH", total: 32000, count: 1 },
+        ],
+        entries: DB.payments,
+        shares: [
+          { full_name: "Dr. Onur Demir", share_pct: 50, billed: 92000, share_try: 46000 },
+          { full_name: "Dr. Ayşe Polat", share_pct: 40, billed: 44000, share_try: 17600 },
+          { full_name: "Dt. Burak Yıldız", share_pct: 40, billed: 32000, share_try: 12800 },
+        ],
+      });
+    }
+    if (path === "/app/api/payments" && method === "POST") {
+      const p = DB.patients.find((x) => x.id === Number(body.patient_id)) || DB.patients[0];
+      const np = { id: ++DB.nextId, patient_id: p.id, patient: p.name, amount: Number(body.amount || 0), method: body.method || "POS", note: body.note || "Tahsilat", created_at: new Date().toISOString() };
+      DB.payments.unshift(np);
+      return jsonRes(np);
+    }
+    if (path === "/app/api/kasa/closings") {
+      if (method === "POST") {
+        const nc = { id: ++DB.nextId, period_date: todayStr, cash_kurus: 3200000, pos_kurus: 5250000, iban_kurus: 4800000, status: "CLOSED", closed_by: DB.user.full_name };
+        DB.closings.unshift(nc);
+        return jsonRes(nc);
+      }
+      return jsonRes(DB.closings);
+    }
+
+    if (path === "/app/api/inventory") {
+      if (method === "POST") {
+        const ni = { id: ++DB.nextId, ...body, qty: Number(body.qty || 1), min_qty: Number(body.min_qty || 1) };
+        DB.inventory.unshift(ni);
+        return jsonRes(ni);
+      }
+      return jsonRes(DB.inventory);
+    }
+    m = path.match(/^\/app\/api\/inventory\/(\d+)\/move$/);
+    if (m && method === "POST") {
+      const it = DB.inventory.find((x) => x.id === Number(m[1]));
+      if (it) it.qty = Math.max(0, it.qty + Number(body.delta || 0));
+      return jsonRes(it || { ok: true });
+    }
+
+    if (path === "/app/api/lab-orders") {
+      if (method === "POST") {
+        const p = DB.patients.find((x) => x.id === Number(body.patient_id)) || DB.patients[0];
+        const nl = { id: ++DB.nextId, patient_id: p.id, patient: p.name, lab_name: body.lab_name || "Anadolu Dental Lab", work_type: body.work_type || "Zirkonyum Kron", status: "ORDERED", sent_date: todayStr, due_date: todayStr, cost_kurus: 300000 };
+        DB.labOrders.unshift(nl);
+        return jsonRes(nl);
+      }
+      return jsonRes(DB.labOrders);
+    }
+    m = path.match(/^\/app\/api\/lab-orders\/(\d+)$/);
+    if (m && method === "PATCH") {
+      const l = DB.labOrders.find((x) => x.id === Number(m[1]));
+      if (l && body.status) l.status = body.status;
+      return jsonRes(l || { ok: true });
+    }
+
+    if (path === "/app/api/implants") {
+      if (method === "POST") {
+        const ni = { id: ++DB.nextId, ...body, placed_at: todayStr };
+        DB.implants.unshift(ni);
+        return jsonRes(ni);
+      }
+      return jsonRes({ uts_live_connected: false, uts_honesty_notice_tr: "Demo modunda ÜTS canlı bağlantısı kapalıdır; kayıtlar örnek lot/seri pasaportunu gösterir.", items: DB.implants });
+    }
+
+    if (path === "/app/api/staff") return jsonRes(DB.staff);
+    if (path === "/app/api/audit") return jsonRes(DB.audit);
+    if (path === "/app/api/settings") {
+      if (method === "POST") Object.assign(DB.settings, body);
+      return jsonRes(DB.settings);
+    }
+    if (path === "/api/v1/morning-huddle") return jsonRes({ day: todayStr, query_count: 1, chair_utilization_pct: 78, active_appointments: 28, confirmed_appointments: 24, dr3_alert_patients_today: 1, open_obligations: 1, delayed_labs: 3, skt_expiring_60d: 1, open_satisfaction: 0 });
+    if (path === "/api/v1/ai/governance/status") return jsonRes({ mode: "draft_shadow", shadow_days_completed: 7, gate_passed: true, clinician_board_signed: false, can_exit_7d_shadow_to_autonomous: false });
+    if (path === "/api/v1/capability-tokens") {
+      if (method === "POST") {
+        const nt = { id: `demo-cap-${++DB.nextId}`, patient_id: body.patient_id || 1, purpose: body.purpose || "anamnesis", status: "ACTIVE", created_at: new Date().toISOString() };
+        DB.capTokens.unshift(nt);
+        return jsonRes(nt);
+      }
+      return jsonRes({ items: DB.capTokens });
+    }
+    return null;
+  }
+
+  window.fetch = async function (input, init) {
+    try {
+      const rawUrl = typeof input === "string" ? input : (input && input.url ? input.url : "");
+      const parsedUrl = new URL(rawUrl, window.location.href);
+      const p = parsedUrl.pathname;
+      if (p.startsWith("/auth/") || p.startsWith("/app/api/") || p.startsWith("/api/") || p === "/lead") {
+        const m = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+        const res = routeMock(p, m, parseBody(init), parsedUrl.searchParams);
+        return res || jsonRes({ ok: true, items: [] });
+      }
+    } catch (_e) {}
+    return origFetch(input, init);
+  };
+})();
