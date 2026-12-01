@@ -67,7 +67,145 @@
     });
   }
 
-  // 8 modüllü şerit etkileşimi
+  // Yardimci guvenli DOM uretici (0 innerHTML, 0 inline style, Strict-CSP)
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  };
+
+  // Etkilesimli Hero iPad Pro sekme motoru
+  const ipadTitle = $("ipad-title");
+  const ipadSub = $("ipad-sub");
+  const ipadDeck = $("ipad-deck");
+  const ipadTabs = Array.from(document.querySelectorAll("[data-ipad-tab]"));
+  const initialDeckHtml = ipadDeck ? Array.from(ipadDeck.children).map((c) => c.cloneNode(true)) : [];
+
+  function renderIpadTab(key) {
+    if (!ipadDeck || !ipadTitle || !ipadSub) return;
+    ipadTabs.forEach((b) => {
+      const on = b.dataset.ipadTab === key;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (key === "kokpit") {
+      ipadTitle.textContent = "Kokpit";
+      ipadSub.textContent = "Bugün";
+      ipadDeck.replaceChildren(...initialDeckHtml.map((n) => n.cloneNode(true)));
+      return;
+    }
+    if (key === "randevular") {
+      ipadTitle.textContent = "Randevular";
+      ipadSub.textContent = "3 Koltuk · Bugün";
+      const left = el("div", "tb-card tb-appts");
+      left.appendChild(el("div", "tb-ch", "Koltuk Zaman Çizelgesi"));
+      [
+        ["09:00", "AD", "is-sky", "Ayşe Demir", "Koltuk 1 · İmplant Kontrol"],
+        ["10:00", "MY", "is-teal", "Mehmet Yılmaz", "Koltuk 2 · Kompozit Dolgu"],
+        ["11:30", "EK", "is-warn", "Elif Kara", "Koltuk 3 · Kanal 2. Seans"],
+      ].forEach(([tm, av, tone, nm, sub]) => {
+        const r = el("div", "tb-row");
+        r.append(el("span", "tb-tm", tm), el("span", "tb-av " + tone, av));
+        const w = el("div", "tb-who");
+        w.append(el("b", "", nm), el("span", "", sub));
+        r.appendChild(w);
+        left.appendChild(r);
+      });
+      const right = el("div", "tb-card");
+      right.appendChild(el("div", "tb-ch", "Bekleme Listesi"));
+      const grid = el("div", "tb-chairs");
+      [["Boş Slot", "14:00 · K2", "is-sky"], ["Otomatik Teklif", "3 Hasta", "is-teal"], ["Onay Oranı", "%94", "is-ice"], ["Gelmeme", "%2.7", "is-warn"]].forEach(([a, b, t]) => {
+        const c = el("div", "tb-chair " + t);
+        c.append(el("b", "", a), el("span", "", b));
+        grid.appendChild(c);
+      });
+      right.appendChild(grid);
+      ipadDeck.replaceChildren(left, right);
+      return;
+    }
+    if (key === "klinik") {
+      ipadTitle.textContent = "Odontogram";
+      ipadSub.textContent = "Ayşe Demir · FDI";
+      const left = el("div", "tb-card tb-appts");
+      left.appendChild(el("div", "tb-ch", "Aktif Diş Kayıtları"));
+      [
+        ["Diş 45", "45", "is-teal", "Titanyum İmplant", "Tamamlandı"],
+        ["Diş 14", "14", "is-sky", "Zirkonyum Kuron", "Renk A1"],
+        ["Diş 25", "25", "is-warn", "Kanal Tedavisi", "Endodonti"],
+      ].forEach(([tm, av, tone, nm, sub]) => {
+        const r = el("div", "tb-row");
+        r.append(el("span", "tb-av " + tone, av));
+        const w = el("div", "tb-who");
+        w.append(el("b", "", tm + " · " + nm), el("span", "", sub));
+        r.appendChild(w);
+        left.appendChild(r);
+      });
+      const right = el("div", "tb-card");
+      right.appendChild(el("div", "tb-ch", "Periodontal (6 Nokta)"));
+      const grid = el("div", "tb-chairs");
+      [["Ort. PD", "2.2 mm", "is-teal"], ["Maks. Cep", "3.0 mm", "is-sky"], ["Kanama", "%0", "is-ice"], ["Plak", "%8", "is-warn"]].forEach(([a, b, t]) => {
+        const c = el("div", "tb-chair " + t);
+        c.append(el("b", "", b), el("span", "", a));
+        grid.appendChild(c);
+      });
+      right.appendChild(grid);
+      ipadDeck.replaceChildren(left, right);
+      return;
+    }
+    if (key === "finans") {
+      ipadTitle.textContent = "Finans & Kasa";
+      ipadSub.textContent = "Son 7 Gün";
+      const left = el("div", "tb-card");
+      left.appendChild(el("div", "tb-ch", "Haftalık Tahsilat Trendi"));
+      const bars = el("div", "tb-bars");
+      [["Pzt", "is-h40"], ["Sal", "is-h55"], ["Çar", "is-h65"], ["Per", "is-h75"], ["Cum", "is-h85"], ["Cmt", "is-peak"]].forEach(([d, h]) => {
+        const col = el("div", "tb-bar-col");
+        col.append(el("div", "tb-bar-fill " + h), el("span", "", d));
+        bars.appendChild(col);
+      });
+      left.appendChild(bars);
+      const right = el("div", "tb-card");
+      right.appendChild(el("div", "tb-ch", "Ödeme Dağılımı"));
+      const grid = el("div", "tb-chairs");
+      [["POS", "₺84.200", "is-teal"], ["IBAN", "₺42.550", "is-sky"], ["Nakit", "₺20.000", "is-ice"], ["Hekim Payı", "Otomatik", "is-warn"]].forEach(([a, b, t]) => {
+        const c = el("div", "tb-chair " + t);
+        c.append(el("b", "", b), el("span", "", a));
+        grid.appendChild(c);
+      });
+      right.appendChild(grid);
+      ipadDeck.replaceChildren(left, right);
+      return;
+    }
+    if (key === "mesajlar") {
+      ipadTitle.textContent = "Mesajlar";
+      ipadSub.textContent = "WhatsApp · 16 Dil";
+      const left = el("div", "tb-card tb-appts");
+      left.appendChild(el("div", "tb-ch", "Son Konuşmalar"));
+      [
+        ["08:15", "AD", "is-teal", "Ayşe Demir", "WhatsApp · TR"],
+        ["09:40", "OB", "is-sky", "Oliver Bennett", "WhatsApp · EN"],
+        ["10:10", "ZA", "is-warn", "Zeynep Arslan", "Instagram · TR"],
+      ].forEach(([tm, av, tone, nm, sub]) => {
+        const r = el("div", "tb-row");
+        r.append(el("span", "tb-tm", tm), el("span", "tb-av " + tone, av));
+        const w = el("div", "tb-who");
+        w.append(el("b", "", nm), el("span", "", sub));
+        r.appendChild(w);
+        left.appendChild(r);
+      });
+      const right = el("div", "tb-card");
+      right.appendChild(el("div", "tb-ch", "Ayşe Demir · WhatsApp"));
+      right.append(
+        el("div", "tb-chat-b", "Bugünkü 10:00 implant kontrolümü onaylıyorum."),
+        el("div", "tb-chat-b is-out", "Randevunuz onaylandı. Koltuk 1 hazırdır.")
+      );
+      ipadDeck.replaceChildren(left, right);
+    }
+  }
+  ipadTabs.forEach((b) => b.addEventListener("click", () => renderIpadTab(b.dataset.ipadTab)));
+
+  // 10 modüllü şerit etkileşimi (hem kartı hem üst iPad görünümünü günceller)
   const rbItems = Array.from(document.querySelectorAll(".rb-item"));
   const scCards = Array.from(document.querySelectorAll(".sc-card"));
   rbItems.forEach((item) => {
@@ -76,6 +214,123 @@
       const targetId = item.dataset.card;
       if (targetId && scCards.length) {
         scCards.forEach((c) => c.classList.toggle("is-hi", c.id === targetId));
+      }
+      if (item.dataset.ipad) renderIpadTab(item.dataset.ipad);
+    });
+  });
+
+  // Etkileşimli Hasta 360 sekmeleri
+  const p360Body = $("p360-body");
+  const p360Tabs = Array.from(document.querySelectorAll("[data-p360]"));
+  const p360Initial = p360Body ? Array.from(p360Body.children).map((c) => c.cloneNode(true)) : [];
+  p360Tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!p360Body) return;
+      const k = btn.dataset.p360;
+      p360Tabs.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (k === "genel") {
+        p360Body.replaceChildren(...p360Initial.map((n) => n.cloneNode(true)));
+        return;
+      }
+      if (k === "tedavi") {
+        const list = el("div", "p360-list");
+        [["Diş 45 · Titanyum İmplant", "Tamamlandı"], ["Diş 14 · Zirkonyum Kuron", "Tamamlandı"], ["Diş 25 · Kanal Tedavisi", "Tamamlandı"], ["Diş 36 · Kompozit Dolgu", "Planlı"]].forEach(([a, b]) => {
+          const row = el("div", "p360-li");
+          row.append(el("b", "", a), el("span", "", b));
+          list.appendChild(row);
+        });
+        p360Body.replaceChildren(list);
+        return;
+      }
+      if (k === "radyoloji") {
+        const box = el("div", "p360-xray");
+        const im = document.createElement("img");
+        im.src = document.querySelector("#rad-main-img")?.getAttribute("src") || "/static/landing-panoramic.webp";
+        im.alt = "Ayşe Demir panoramik röntgen";
+        box.appendChild(im);
+        const cap = el("div", "p360-li");
+        cap.append(el("b", "", "Panoramik OPG"), el("span", "", "28 Kas"));
+        p360Body.replaceChildren(box, cap);
+        return;
+      }
+      if (k === "finans") {
+        const list = el("div", "p360-list");
+        [["Toplam Hizmet", "₺23.000"], ["Ödenen (POS)", "₺20.250"], ["Kalan Bakiye", "₺2.750"], ["Sonraki Vade", "15 Ara"]].forEach(([a, b]) => {
+          const row = el("div", "p360-li");
+          row.append(el("b", "", a), el("span", "", b));
+          list.appendChild(row);
+        });
+        p360Body.replaceChildren(list);
+      }
+    });
+  });
+
+  // Etkileşimli 3D Odontogram diş seçici (pinler + alt çipler senkron)
+  const TOOTH_DATA = {
+    "14": { title: "Diş 14", badge: "Kuron", items: ["Zirkonyum Kuron (A1)", "Ölçü ve Prova", "Simantasyon Tamam"] },
+    "25": { title: "Diş 25", badge: "Kanal", items: ["Kök Kanal Dolumu", "Apex Kontrol Röntgeni", "Kompozit Üst Dolgu"] },
+    "45": { title: "Diş 45", badge: "İmplant", items: ["Titanyum İmplant", "Zirkonyum Üst Yapı", "Kontrol Tamamlandı"] },
+    "36": { title: "Diş 36", badge: "Planlı", items: ["Oklüzal Kompozit Dolgu", "Onam Belgesi Bekliyor", "Randevu: 10 Ara"] },
+  };
+  const odoBtns = Array.from(document.querySelectorAll("[data-tooth]"));
+  const odoToothEl = $("odo-insp-tooth");
+  const odoBadgeEl = $("odo-insp-badge");
+  const odoListEl = $("odo-insp-list");
+  odoBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fdi = btn.dataset.tooth;
+      const d = TOOTH_DATA[fdi];
+      if (!d || !odoToothEl || !odoBadgeEl || !odoListEl) return;
+      odoBtns.forEach((b) => {
+        const on = b.dataset.tooth === fdi;
+        b.classList.toggle("is-sel", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      odoToothEl.textContent = d.title;
+      odoBadgeEl.textContent = d.badge;
+      odoListEl.replaceChildren(...d.items.map((txt) => el("li", "", txt)));
+    });
+  });
+
+  // Etkileşimli Radyoloji kesit & zoom/kontrast kontrolleri
+  const radVp = $("rad-viewport");
+  const radThumbs = Array.from(document.querySelectorAll("[data-rad-view]"));
+  const radTools = Array.from(document.querySelectorAll("[data-rad-tool]"));
+  radThumbs.forEach((th) => {
+    th.addEventListener("click", () => {
+      if (!radVp) return;
+      const v = th.dataset.radView;
+      radThumbs.forEach((x) => {
+        const on = x === th;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      radVp.classList.remove("view-left", "view-center");
+      if (v === "left") radVp.classList.add("view-left");
+      if (v === "center") radVp.classList.add("view-center");
+    });
+  });
+  radTools.forEach((t) => {
+    t.addEventListener("click", () => {
+      if (!radVp) return;
+      const act = t.dataset.radTool;
+      if (act === "zoom") {
+        const on = radVp.classList.toggle("is-zoomed");
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      } else if (act === "contrast") {
+        const on = radVp.classList.toggle("is-contrast");
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      } else if (act === "reset") {
+        radVp.classList.remove("is-zoomed", "is-contrast", "view-left", "view-center");
+        radTools.forEach((x) => { if (x.hasAttribute("aria-pressed")) x.setAttribute("aria-pressed", "false"); });
+        radThumbs.forEach((x, i) => {
+          x.classList.toggle("is-on", i === 0);
+          x.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        });
       }
     });
   });
