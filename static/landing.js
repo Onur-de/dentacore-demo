@@ -67,6 +67,19 @@
     });
   }
 
+  // 8 modüllü şerit etkileşimi
+  const rbItems = Array.from(document.querySelectorAll(".rb-item"));
+  const scCards = Array.from(document.querySelectorAll(".sc-card"));
+  rbItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      rbItems.forEach((x) => x.classList.toggle("is-focus", x === item));
+      const targetId = item.dataset.card;
+      if (targetId && scCards.length) {
+        scCards.forEach((c) => c.classList.toggle("is-hi", c.id === targetId));
+      }
+    });
+  });
+
   // KVKK tam aydınlatma metni diyaloğu (P2-11)
   const kvkkOpen = $("kvkk-open-btn");
   const kvkkDlg = $("kvkk-dialog");
