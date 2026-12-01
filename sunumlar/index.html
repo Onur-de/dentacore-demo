@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DentaCore için 6 yerleşim mimarisi ve 20 özgün estetik dünyada hazırlanmış, 13 sekmenin tamamı etkileşimli tasarım sunumu vitrini.">
+  <title>DentaCore · 20 Etkileşimli Tasarım Sunumu Vitrini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Hallmark sloplint target: DentaCore 20 Tasarim Sunumu Ana Vitrini */
+    :root {
+      --g-bg: #071426; --g-card: #0D1E35; --g-hero-a: #0D223D; --g-hero-b: #09172B;
+      --g-ink: #F2F7FD; --g-ink-hi: #F8FBFF; --g-muted: #B4CCE4; --g-soft: #9BB4CE;
+      --g-cyan: #22D3EE; --g-mint: #5EEAD4; --g-sky: #7DD3FC; --g-teal: #087A72; --g-teal-hi: #14B8A6; --g-on-teal: #041A23;
+      --g-btn: #0E213A; --g-line: rgba(130,192,240,0.18); --g-line-hi: rgba(130,192,240,0.26);
+      --g-glass: rgba(255,255,255,0.06); --g-mint-bg: rgba(31,214,208,0.14);
+      --f-body: 'Inter', system-ui, sans-serif; --f-disp: 'Instrument Serif', Georgia, serif; --f-mono: 'IBM Plex Mono', monospace;
+      --c01-bg:#F3F5FA;--c01-br:#E3E9F0;--c01-nav:#102135;--c01-ni:#E8F0F8;--c01-ac:#088179;--c01-ac2:#2563EB;--c01-sf:#FAFBFD;--c01-ok:#166534;--c01-as:#E2F7F6;
+      --c02-bg:#FAF8F5;--c02-br:#E6E0D7;--c02-nav:#18342F;--c02-ni:#F6F3EC;--c02-ac:#18342F;--c02-ac2:#B5603E;--c02-sf:#FCFDFD;--c02-ok:#1F5747;--c02-as:#E6F0EC;
+      --c03-bg:#F7F8FA;--c03-br:#E4E7EE;--c03-nav:#111318;--c03-ni:#F3F5F8;--c03-ac:#0A756C;--c03-ac2:#4338CA;--c03-sf:#FCFDFE;--c03-ok:#166534;--c03-as:#E6F8F6;
+      --c04-bg:#080D18;--c04-br:rgba(148,184,230,0.16);--c04-nav:#060A13;--c04-ni:#F0F5FC;--c04-ac:#22D3EE;--c04-ac2:#38BDF8;--c04-sf:#101829;--c04-ok:#6EE7B7;--c04-as:rgba(34,211,238,0.15);
+      --c05-bg:#EBF2F8;--c05-br:rgba(180,204,228,0.65);--c05-nav:rgba(255,255,255,0.86);--c05-ni:#0C1A2B;--c05-ac:#0071E3;--c05-ac2:#0EA5A0;--c05-sf:rgba(255,255,255,0.88);--c05-ok:#15803D;--c05-as:#E1F0FF;
+      --c06-bg:#F8F7F4;--c06-br:#D5D3CC;--c06-nav:#14171A;--c06-ni:#F8F7F4;--c06-ac:#14171A;--c06-ac2:#D9381E;--c06-sf:#FCFDFD;--c06-ok:#156840;--c06-as:#EAE9E3;
+      --c07-bg:#F6F9FC;--c07-br:#E3EAF2;--c07-nav:#FCFDFD;--c07-ni:#0A2540;--c07-ac:#008773;--c07-ac2:#0A2540;--c07-sf:#FCFDFD;--c07-ok:#15803D;--c07-as:#E1F8F3;
+      --c08-bg:#F7F5F0;--c08-br:#E3DDD2;--c08-nav:#FDFCFA;--c08-ni:#232625;--c08-ac:#496958;--c08-ac2:#A67C52;--c08-sf:#FDFCFA;--c08-ok:#2E5440;--c08-as:#E7F0EA;
+      --c09-bg:#F2F6FB;--c09-br:#D7E3F0;--c09-nav:#0F263D;--c09-ni:#F2F7FC;--c09-ac:#08756B;--c09-ac2:#0369A1;--c09-sf:#FCFEFF;--c09-ok:#15803D;--c09-as:#DFF7F4;
+      --c10-bg:#071426;--c10-br:rgba(130,192,240,0.18);--c10-nav:#050F1E;--c10-ni:#F4F8FD;--c10-ac:#D4AF6A;--c10-ac2:#22D3EE;--c10-sf:#0E2038;--c10-ok:#6EE7B7;--c10-as:rgba(212,175,106,0.16);
+      --c11-bg:#F1F5F9;--c11-br:#D8E2EC;--c11-nav:#0F172A;--c11-ni:#F8FAFC;--c11-ac:#0284C7;--c11-ac2:#059669;--c11-sf:#FCFDFD;--c11-ok:#166534;--c11-as:#E0F2FE;
+      --c12-bg:#F4F8FD;--c12-br:#D7E5F5;--c12-nav:#10375C;--c12-ni:#F4F9FE;--c12-ac:#0070C9;--c12-ac2:#0D9488;--c12-sf:#FCFDFD;--c12-ok:#166534;--c12-as:#E1F0FF;
+      --c13-bg:#ECEAE3;--c13-br:#CFCBC0;--c13-nav:#1C1D1F;--c13-ni:#F4F3EE;--c13-ac:#1E6F5C;--c13-ac2:#D94E0F;--c13-sf:#F7F6F2;--c13-ok:#155243;--c13-as:#DFEFEA;
+      --c14-bg:#F4F7F5;--c14-br:#DAE3DD;--c14-nav:#1C312B;--c14-ni:#F1F6F3;--c14-ac:#2B7A6B;--c14-ac2:#B87A4B;--c14-sf:#FCFDFC;--c14-ok:#17633C;--c14-as:#E1F2EE;
+      --c15-bg:#0A1110;--c15-br:rgba(110,231,183,0.16);--c15-nav:#070D0C;--c15-ni:#ECFDF5;--c15-ac:#10B981;--c15-ac2:#FB7185;--c15-sf:#111D1B;--c15-ok:#6EE7B7;--c15-as:rgba(16,185,129,0.18);
+      --c16-bg:#F9F8FC;--c16-br:#E5E2F0;--c16-nav:#FCFDFD;--c16-ni:#1C2434;--c16-ac:#0D9488;--c16-ac2:#EA580C;--c16-sf:#FCFDFD;--c16-ok:#15803D;--c16-as:#E0F7F4;
+      --c17-bg:#F8F5F0;--c17-br:#DFD7CA;--c17-nav:#1C1917;--c17-ni:#F8F5F0;--c17-ac:#26594E;--c17-ac2:#8C5835;--c17-sf:#FFFEFB;--c17-ok:#1D4A41;--c17-as:#E4F0ED;
+      --c18-bg:#F6F7FB;--c18-br:#DFE3F0;--c18-nav:#13172A;--c18-ni:#F2F4FC;--c18-ac:#0B8A81;--c18-ac2:#4338CA;--c18-sf:#FCFDFD;--c18-ok:#15803D;--c18-as:#E0F7F5;
+      --c19-bg:#FAFAFA;--c19-br:#D9D9D9;--c19-nav:#0E1012;--c19-ni:#FAFAFA;--c19-ac:#0E1012;--c19-ac2:#0E1012;--c19-sf:#FCFDFD;--c19-ok:#137333;--c19-as:#EBECEE;
+      --c20-bg:#F0F4F8;--c20-br:#D2DCE7;--c20-nav:#0D1B2A;--c20-ni:#F0F5FA;--c20-ac:#00897B;--c20-ac2:#DC2626;--c20-sf:#FCFDFD;--c20-ok:#166534;--c20-as:#DFF5F2;
+    }
+    .c-01 { --p-bg: var(--c01-bg); --p-br: var(--c01-br); --p-nav: var(--c01-nav); --p-ni: var(--c01-ni); --p-ac: var(--c01-ac); --p-ac2: var(--c01-ac2); --p-sf: var(--c01-sf); --p-ok: var(--c01-ok); --p-as: var(--c01-as); }
+    .c-02 { --p-bg: var(--c02-bg); --p-br: var(--c02-br); --p-nav: var(--c02-nav); --p-ni: var(--c02-ni); --p-ac: var(--c02-ac); --p-ac2: var(--c02-ac2); --p-sf: var(--c02-sf); --p-ok: var(--c02-ok); --p-as: var(--c02-as); }
+    .c-03 { --p-bg: var(--c03-bg); --p-br: var(--c03-br); --p-nav: var(--c03-nav); --p-ni: var(--c03-ni); --p-ac: var(--c03-ac); --p-ac2: var(--c03-ac2); --p-sf: var(--c03-sf); --p-ok: var(--c03-ok); --p-as: var(--c03-as); }
+    .c-04 { --p-bg: var(--c04-bg); --p-br: var(--c04-br); --p-nav: var(--c04-nav); --p-ni: var(--c04-ni); --p-ac: var(--c04-ac); --p-ac2: var(--c04-ac2); --p-sf: var(--c04-sf); --p-ok: var(--c04-ok); --p-as: var(--c04-as); }
+    .c-05 { --p-bg: var(--c05-bg); --p-br: var(--c05-br); --p-nav: var(--c05-nav); --p-ni: var(--c05-ni); --p-ac: var(--c05-ac); --p-ac2: var(--c05-ac2); --p-sf: var(--c05-sf); --p-ok: var(--c05-ok); --p-as: var(--c05-as); }
+    .c-06 { --p-bg: var(--c06-bg); --p-br: var(--c06-br); --p-nav: var(--c06-nav); --p-ni: var(--c06-ni); --p-ac: var(--c06-ac); --p-ac2: var(--c06-ac2); --p-sf: var(--c06-sf); --p-ok: var(--c06-ok); --p-as: var(--c06-as); }
+    .c-07 { --p-bg: var(--c07-bg); --p-br: var(--c07-br); --p-nav: var(--c07-nav); --p-ni: var(--c07-ni); --p-ac: var(--c07-ac); --p-ac2: var(--c07-ac2); --p-sf: var(--c07-sf); --p-ok: var(--c07-ok); --p-as: var(--c07-as); }
+    .c-08 { --p-bg: var(--c08-bg); --p-br: var(--c08-br); --p-nav: var(--c08-nav); --p-ni: var(--c08-ni); --p-ac: var(--c08-ac); --p-ac2: var(--c08-ac2); --p-sf: var(--c08-sf); --p-ok: var(--c08-ok); --p-as: var(--c08-as); }
+    .c-09 { --p-bg: var(--c09-bg); --p-br: var(--c09-br); --p-nav: var(--c09-nav); --p-ni: var(--c09-ni); --p-ac: var(--c09-ac); --p-ac2: var(--c09-ac2); --p-sf: var(--c09-sf); --p-ok: var(--c09-ok); --p-as: var(--c09-as); }
+    .c-10 { --p-bg: var(--c10-bg); --p-br: var(--c10-br); --p-nav: var(--c10-nav); --p-ni: var(--c10-ni); --p-ac: var(--c10-ac); --p-ac2: var(--c10-ac2); --p-sf: var(--c10-sf); --p-ok: var(--c10-ok); --p-as: var(--c10-as); }
+    .c-11 { --p-bg: var(--c11-bg); --p-br: var(--c11-br); --p-nav: var(--c11-nav); --p-ni: var(--c11-ni); --p-ac: var(--c11-ac); --p-ac2: var(--c11-ac2); --p-sf: var(--c11-sf); --p-ok: var(--c11-ok); --p-as: var(--c11-as); }
+    .c-12 { --p-bg: var(--c12-bg); --p-br: var(--c12-br); --p-nav: var(--c12-nav); --p-ni: var(--c12-ni); --p-ac: var(--c12-ac); --p-ac2: var(--c12-ac2); --p-sf: var(--c12-sf); --p-ok: var(--c12-ok); --p-as: var(--c12-as); }
+    .c-13 { --p-bg: var(--c13-bg); --p-br: var(--c13-br); --p-nav: var(--c13-nav); --p-ni: var(--c13-ni); --p-ac: var(--c13-ac); --p-ac2: var(--c13-ac2); --p-sf: var(--c13-sf); --p-ok: var(--c13-ok); --p-as: var(--c13-as); }
+    .c-14 { --p-bg: var(--c14-bg); --p-br: var(--c14-br); --p-nav: var(--c14-nav); --p-ni: var(--c14-ni); --p-ac: var(--c14-ac); --p-ac2: var(--c14-ac2); --p-sf: var(--c14-sf); --p-ok: var(--c14-ok); --p-as: var(--c14-as); }
+    .c-15 { --p-bg: var(--c15-bg); --p-br: var(--c15-br); --p-nav: var(--c15-nav); --p-ni: var(--c15-ni); --p-ac: var(--c15-ac); --p-ac2: var(--c15-ac2); --p-sf: var(--c15-sf); --p-ok: var(--c15-ok); --p-as: var(--c15-as); }
+    .c-16 { --p-bg: var(--c16-bg); --p-br: var(--c16-br); --p-nav: var(--c16-nav); --p-ni: var(--c16-ni); --p-ac: var(--c16-ac); --p-ac2: var(--c16-ac2); --p-sf: var(--c16-sf); --p-ok: var(--c16-ok); --p-as: var(--c16-as); }
+    .c-17 { --p-bg: var(--c17-bg); --p-br: var(--c17-br); --p-nav: var(--c17-nav); --p-ni: var(--c17-ni); --p-ac: var(--c17-ac); --p-ac2: var(--c17-ac2); --p-sf: var(--c17-sf); --p-ok: var(--c17-ok); --p-as: var(--c17-as); }
+    .c-18 { --p-bg: var(--c18-bg); --p-br: var(--c18-br); --p-nav: var(--c18-nav); --p-ni: var(--c18-ni); --p-ac: var(--c18-ac); --p-ac2: var(--c18-ac2); --p-sf: var(--c18-sf); --p-ok: var(--c18-ok); --p-as: var(--c18-as); }
+    .c-19 { --p-bg: var(--c19-bg); --p-br: var(--c19-br); --p-nav: var(--c19-nav); --p-ni: var(--c19-ni); --p-ac: var(--c19-ac); --p-ac2: var(--c19-ac2); --p-sf: var(--c19-sf); --p-ok: var(--c19-ok); --p-as: var(--c19-as); }
+    .c-20 { --p-bg: var(--c20-bg); --p-br: var(--c20-br); --p-nav: var(--c20-nav); --p-ni: var(--c20-ni); --p-ac: var(--c20-ac); --p-ac2: var(--c20-ac2); --p-sf: var(--c20-sf); --p-ok: var(--c20-ok); --p-as: var(--c20-as); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; background: var(--g-bg); color: var(--g-ink); font-family: var(--f-body); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--g-cyan); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    .wrap { max-width: 1420px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 20px; background: linear-gradient(135deg, var(--g-hero-a) 0%, var(--g-hero-b) 100%); border: 1px solid var(--g-line-hi); margin-bottom: 24px; color: var(--g-ink); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 8px; background: var(--g-mint-bg); color: var(--g-mint); font-size: 12px; font-weight: 700; width: fit-content; }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-size: clamp(2.1rem, 4.2vw, 3.4rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; color: var(--g-ink-hi); text-wrap: balance; }
+    .hero p { margin: 0; max-width: 68ch; color: var(--g-muted); font-size: 15px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .h-stat { padding: 8px 16px; border-radius: 10px; background: var(--g-glass); border: 1px solid var(--g-line); font-size: 13px; color: var(--g-ink); }
+    .h-stat strong { color: var(--g-mint); font-family: var(--f-mono); margin-inline-end: 8px; }
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .f-btn { min-height: 40px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--g-line-hi); background: var(--g-btn); color: var(--g-muted); font-weight: 650; font-size: 13px; cursor: pointer; }
+    .f-btn.on, .f-btn:hover { background: var(--g-teal); border-color: var(--g-teal-hi); color: var(--g-ink-hi); }
+    .f-btn:active { transform: translateY(1px); }
+    .f-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .live-link { padding: 8px 16px; border-radius: 10px; background: var(--g-teal-hi); color: var(--g-on-teal); font-weight: 800; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .g-card { display: flex; flex-direction: column; border-radius: 16px; background: var(--g-card); color: var(--g-ink); border: 1px solid var(--g-line); overflow: hidden; transition: transform 0.16s ease, border-color 0.16s ease; }
+    .g-card:hover { transform: translateY(-2px); border-color: var(--g-cyan); }
+    .g-card.hidden { display: none; }
+    .g-preview { display: block; padding: 16px; background: var(--p-bg); border-bottom: 1px solid var(--g-line); }
+    .gp-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; background: var(--p-nav); color: var(--p-ni); font-family: var(--f-mono); font-size: 11px; font-weight: 700; }
+    .gp-num { margin-inline-end: auto; }
+    .gp-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .gp-dot.d1 { background: var(--p-ac); }
+    .gp-dot.d2 { background: var(--p-ac2); }
+    .gp-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .gp-kpis span { height: 28px; border-radius: 8px; border: 1px solid var(--p-br); background: var(--p-sf); padding: 8px; display: flex; align-items: center; }
+    .gp-kpis i { width: 42%; height: 6px; border-radius: 4px; display: block; }
+    .gp-kpis i.k1 { background: var(--p-ac); }
+    .gp-kpis i.k2 { background: var(--p-ac2); }
+    .gp-kpis i.k3 { background: var(--p-ok); }
+    .gp-bento { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; height: 56px; }
+    .gp-bento div { border-radius: 8px; border: 1px solid var(--p-br); }
+    .gp-bento .b1 { background: var(--p-sf); }
+    .gp-bento .b2 { background: var(--p-as); }
+    .g-meta { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .g-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .g-badge { padding: 4px 8px; border-radius: 6px; background: var(--g-mint-bg); color: var(--g-mint); font-size: 11px; font-weight: 700; }
+    .g-arch { font-size: 11.5px; color: var(--g-soft); }
+    .g-meta h2 { margin: 0; font-size: 18px; color: var(--g-ink-hi); letter-spacing: -0.01em; text-wrap: balance; }
+    .g-sub { margin: 0; font-size: 13px; color: var(--g-sky); font-weight: 600; }
+    .g-sig { margin: 0; font-size: 12.5px; color: var(--g-muted); flex: 1; }
+    .g-repos { display: flex; flex-wrap: wrap; gap: 4px; }
+    .g-repos span { padding: 4px 8px; border-radius: 6px; background: var(--g-glass); color: var(--g-ink); font-size: 10.5px; }
+    .g-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--g-line); }
+    .g-swatches { display: flex; gap: 4px; }
+    .g-swatches i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--g-line-hi); display: inline-block; }
+    .g-swatches i.s1 { background: var(--p-bg); }
+    .g-swatches i.s2 { background: var(--p-nav); }
+    .g-swatches i.s3 { background: var(--p-ac); }
+    .g-swatches i.s4 { background: var(--p-ac2); }
+    .g-open { font-size: 12.5px; font-weight: 750; color: var(--g-mint); }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid { grid-template-columns: minmax(0, 1fr); } .hero { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow">DentaCore Tasarım Stüdyosu · 20 Etkileşimli Konsept × 13 Sekme</span>
+      <h1>20 Diş Kliniği İşletim Sistemi Tasarımı</h1>
+      <p>Altı yerleşim mimarisi ve 300 zanaat deposuyla üretilen canlı klinik prototipleri.</p>
+      <div class="hero-stats">
+        <span class="h-stat"><strong>20</strong>Özgün Estetik Dünya</span>
+        <span class="h-stat"><strong>6</strong>Farklı Yerleşim Mimarisi</span>
+        <span class="h-stat"><strong>13</strong>Canlı Etkileşimli Sekme / Tasarım</span>
+        <span class="h-stat"><strong>260</strong>Toplam Etkileşimli Klinik Ekranı</span>
+      </div>
+    </header>
+    <div class="filter-bar">
+      <div class="filters" role="group" aria-label="Konsept kategorisi">
+        <button class="f-btn on" data-f="all">Tümü (20)</button>
+        <button class="f-btn" data-f="light">Aydınlık Klinik (7)</button>
+        <button class="f-btn" data-f="editorial">Editoryal & Lüks (5)</button>
+        <button class="f-btn" data-f="command">Komut, Tablet & AI (5)</button>
+        <button class="f-btn" data-f="dark">Koyu & Cerrahi (3)</button>
+      </div>
+      <a class="live-link" href="../app.html">Canlı Paneli Aç</a>
+    </div>
+    <main class="grid">
+      
+        <article class="g-card c-01" data-cat="light">
+          <a class="g-preview" href="01_executive_clinical_teal.html">
+            <div class="gp-top">
+              <span class="gp-num">01</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">01 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Koyu Sol Menü + 3-Sütun Bento</span>
+            </div>
+            <h2><a href="01_executive_clinical_teal.html">Executive Clinical Teal</a></h2>
+            <p class="g-sub">Amiral Gemisi Kokpit OS · Koyu Lacivert & Kontrollü Klinik Turkuaz</p>
+            <p class="g-sig">3-sütunlu canlı Bento Kokpit, 6 sekmeli Hasta 360°, 3×3 Koltuk/Oda matrisi ve alfabetik sıralı Hasta dizini.</p>
+            <div class="g-repos"><span>DentalTap</span><span>Curve Hero</span><span>evilmartians/harmony</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="01_executive_clinical_teal.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-02" data-cat="editorial">
+          <a class="g-preview" href="02_warm_porcelain_atelier.html">
+            <div class="gp-top">
+              <span class="gp-num">02</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">02 / 20 · Editoryal / Lüks</span>
+              <span class="g-arch">Editoryal Sıcak Taş & Hairline Izgara</span>
+            </div>
+            <h2><a href="02_warm_porcelain_atelier.html">Warm Porcelain Atelier</a></h2>
+            <p class="g-sub">Sıcak Porselen, Derin Ardıç & Bakır · Butik Estetik Klinik</p>
+            <p class="g-sig">Instrument Serif display rakamları, sıcak kemik porselen yüzeyler, bakır finans vurgusu ve 1px saç teli sınırlar.</p>
+            <div class="g-repos"><span>Tend Dental</span><span>Kindbody</span><span>evilmartians/harmony</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="02_warm_porcelain_atelier.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-03" data-cat="command">
+          <a class="g-preview" href="03_linear_clinical_command.html">
+            <div class="gp-top">
+              <span class="gp-num">03</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">03 / 20 · Komut / Hız</span>
+              <span class="g-arch">64px İkon Rayı + ⌘K Üst Komut Barı</span>
+            </div>
+            <h2><a href="03_linear_clinical_command.html">Linear Clinical Command</a></h2>
+            <p class="g-sub">64px Ultra-İnce İkon Rayı & ⌘K Komut Odaklı Pro-App</p>
+            <p class="g-sig">64px ultra-ince ikon rayı sayesinde %18 daha geniş klinik tuval, üstte canlı ⌘K komut paleti ve klavye kısayol rozetleri.</p>
+            <div class="g-repos"><span>Linear</span><span>Raycast</span><span>tommyjepsen/apparat-ui</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="03_linear_clinical_command.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-04" data-cat="dark">
+          <a class="g-preview" href="04_obsidian_radiology_darkroom.html">
+            <div class="gp-top">
+              <span class="gp-num">04</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">04 / 20 · Koyu / Cerrahi</span>
+              <span class="g-arch">OLED Karanlık Oda + Optik Üst Işık</span>
+            </div>
+            <h2><a href="04_obsidian_radiology_darkroom.html">Obsidian Radiology Darkroom</a></h2>
+            <p class="g-sub">Karanlık Muayenehane & Pearl / Overjet AI PACS Stüdyosu</p>
+            <p class="g-sig">OLED karanlık oda yüzeyi, optik specular üst kenar ışıklandırması, AI çürük/kemik seviyesi bounding-box katmanı.</p>
+            <div class="g-repos"><span>Pearl AI</span><span>Overjet</span><span>ZoliQua/Dental-CBCT-Viewer</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="04_obsidian_radiology_darkroom.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-05" data-cat="light">
+          <a class="g-preview" href="05_visionos_clinical_glass.html">
+            <div class="gp-top">
+              <span class="gp-num">05</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">05 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Yüzen Üst Cam Bar + Tam Genişlik Bento</span>
+            </div>
+            <h2><a href="05_visionos_clinical_glass.html">VisionOS Clinical Glass</a></h2>
+            <p class="g-sub">Apple Health & Optik Sıvı Cam · Yüzen Üst Navigasyon</p>
+            <p class="g-sig">20px akıcı bento köşeleri, backdrop-blur optik üst navigasyon hapı ve altta yüzen hızlı işlem dock’u.</p>
+            <div class="g-repos"><span>Apple Health</span><span>ybouane/liquidglass</span><span>raunofreiberg/interfaces</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="05_visionos_clinical_glass.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-06" data-cat="editorial">
+          <a class="g-preview" href="06_zurich_swiss_clinical_grid.html">
+            <div class="gp-top">
+              <span class="gp-num">06</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">06 / 20 · Editoryal / Lüks</span>
+              <span class="g-arch">12-Kolon İsviçre Izgarası (0 4px Köşe)</span>
+            </div>
+            <h2><a href="06_zurich_swiss_clinical_grid.html">Zurich Swiss Clinical Grid</a></h2>
+            <p class="g-sub">İsviçre 12-Kolonlu Yayın Izgarası · Sıfır Gölge, Saf Hassasiyet</p>
+            <p class="g-sig">0 4px keskin mimari köşeler, 01..13 indeks numaralı navigasyon, gölgesiz 1px matematiksel çizgiler.</p>
+            <div class="g-repos"><span>rampstackco/swiss-style-theme</span><span>rsms/raster</span><span>medplum/medplum</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="06_zurich_swiss_clinical_grid.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-07" data-cat="light">
+          <a class="g-preview" href="07_stripe_clinical_finance_pro.html">
+            <div class="gp-top">
+              <span class="gp-num">07</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">07 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Açık Beyaz Sol Menü + Finansal Netlik</span>
+            </div>
+            <h2><a href="07_stripe_clinical_finance_pro.html">Stripe Clinical Finance OS</a></h2>
+            <p class="g-sub">Finansal Netlik, Gelir Döngüsü (RCM) & Zümrüt Mutabakat</p>
+            <p class="g-sig">Açık aydınlık sol menü, tabular-nums gelir/tahsilat mutabakat çubukları ve sıfır karmaşalı yönetici görünümü.</p>
+            <div class="g-repos"><span>Stripe Dashboard</span><span>midday-ai/midday</span><span>Mercury</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="07_stripe_clinical_finance_pro.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-08" data-cat="editorial">
+          <a class="g-preview" href="08_kyoto_ma_zen_sanctuary.html">
+            <div class="gp-top">
+              <span class="gp-num">08</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">08 / 20 · Editoryal / Lüks</span>
+              <span class="g-arch">Minimal Üst Şerit + Geniş Nefes Alanı</span>
+            </div>
+            <h2><a href="08_kyoto_ma_zen_sanctuary.html">Kyoto Ma (間) Zen Sanctuary</a></h2>
+            <p class="g-sub">Washi Kağıdı, Sumi Mürekkebi & Maça Adaçayı Dinginliği</p>
+            <p class="g-sig">Washi kağıdı sıcaklığı, Newsreader serif tipografi, sedir-maça tonları ve huzurlu 1:1 hasta sunumu.</p>
+            <div class="g-repos"><span>c12o/tomoshibi</span><span>tonkotsuboy/kano-portfolio</span><span>argyleink/morphull</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="08_kyoto_ma_zen_sanctuary.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-09" data-cat="command">
+          <a class="g-preview" href="09_chairside_ipad_touch_os.html">
+            <div class="gp-top">
+              <span class="gp-num">09</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">09 / 20 · Komut / Tablet</span>
+              <span class="g-arch">iPad Alt Dokunmatik Dock + Dev Hedefler</span>
+            </div>
+            <h2><a href="09_chairside_ipad_touch_os.html">Chairside iPad Pro Touch OS</a></h2>
+            <p class="g-sub">Koltuk Başı Eldiven Ergonomisi · 52px+ Dokunmatik Dock</p>
+            <p class="g-sig">Altta sabit başparmak dokunmatik barı, 52px eldiven uyumlu tuşlar, tek dokunuşla diş ve koltuk güncelleme.</p>
+            <div class="g-repos"><span>DentalTap iPad</span><span>ZoliQua/React-Advanced-Odontogram</span><span>emilkowalski/vaul</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="09_chairside_ipad_touch_os.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-10" data-cat="dark">
+          <a class="g-preview" href="10_sapphire_luxury_implantology.html">
+            <div class="gp-top">
+              <span class="gp-num">10</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">10 / 20 · Koyu / Cerrahi</span>
+              <span class="g-arch">Koyu Safir Bento + Şampanya Altın Vurgu</span>
+            </div>
+            <h2><a href="10_sapphire_luxury_implantology.html">Sapphire Luxury Implantology</a></h2>
+            <p class="g-sub">Derin Safir & Şampanya Altın · VIP İmplant & Gülüş Stüdyosu</p>
+            <p class="g-sig">Derin safir zemin üzerinde şampanya altın VIP aksanlar, Straumann/All-on-4 implant pasaportu ve gülüş tasarımı odağı.</p>
+            <div class="g-repos"><span>DentaCore Sapphire Brand</span><span>hazeglow/hazeglow</span><span>evilmartians/harmony</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="10_sapphire_luxury_implantology.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-11" data-cat="light">
+          <a class="g-preview" href="11_carestack_enterprise_hq.html">
+            <div class="gp-top">
+              <span class="gp-num">11</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">11 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Kompakt Kurumsal HQ + Şube Seçici</span>
+            </div>
+            <h2><a href="11_carestack_enterprise_hq.html">CareStack Multi-Branch HQ</a></h2>
+            <p class="g-sub">Çok Şubeli Poliklinik & DSO Merkezi Yönetim Kokpiti</p>
+            <p class="g-sig">Şubeler arası anlık KPI kıyası, yüksek bilgi yoğunluklu tablo disiplini ve merkezi poliklinik doluluk ısı haritası.</p>
+            <div class="g-repos"><span>CareStack</span><span>tab32 Alpine</span><span>openmrs/openmrs-esm-patient-chart</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="11_carestack_enterprise_hq.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-12" data-cat="light">
+          <a class="g-preview" href="12_doctolib_omnichannel_care.html">
+            <div class="gp-top">
+              <span class="gp-num">12</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">12 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Güven Veren Üst Şerit + İletişim Odaklı</span>
+            </div>
+            <h2><a href="12_doctolib_omnichannel_care.html">Doctolib Omnichannel Care</a></h2>
+            <p class="g-sub">Hasta İletişimi, 16 Dil WhatsApp & Hızlı Randevu Akışı</p>
+            <p class="g-sig">Sıcak güven veren okyanus mavisi üst şerit, 1 tıkla WhatsApp teyit ve bekleme kuyruğu otomasyonu.</p>
+            <div class="g-repos"><span>Doctolib Pro</span><span>Jane App</span><span>chatwoot/chatwoot</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="12_doctolib_omnichannel_care.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-13" data-cat="command">
+          <a class="g-preview" href="13_braun_tactile_instrument.html">
+            <div class="gp-top">
+              <span class="gp-num">13</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">13 / 20 · Komut / Hız</span>
+              <span class="g-arch">Dokunsal Sol Ray + Fiziksel LED Paneli</span>
+            </div>
+            <h2><a href="13_braun_tactile_instrument.html">Braun Tactile Instrument</a></h2>
+            <p class="g-sub">Dieter Rams & Apparat-UI · Fiziksel Cihaz Hassasiyetli Klinik OS</p>
+            <p class="g-sig">Braun donanım tuş detenti, LED koltuk durum noktaları ve sıfır süslü saf enstrüman ergonomisi.</p>
+            <div class="g-repos"><span>tommyjepsen/apparat-ui</span><span>TechSquidTV/Analog-UI</span><span>cocopon/tweakpane</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="13_braun_tactile_instrument.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-14" data-cat="light">
+          <a class="g-preview" href="14_nordic_oslo_sage_birch.html">
+            <div class="gp-top">
+              <span class="gp-num">14</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">14 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Çam Yeşili Sol Menü + Yumuşak Bento</span>
+            </div>
+            <h2><a href="14_nordic_oslo_sage_birch.html">Nordic Oslo Sage & Birch</a></h2>
+            <p class="g-sub">İskandinav Çam, Adaçayı & Huş · Uzun Mesai Göz Konforu</p>
+            <p class="g-sig">Düşük parlamalı adaçayı-huş kontrastı, yumuşak kart yüzeyleri ve dengeli tüm-gün klinik ergonomisi.</p>
+            <div class="g-repos"><span>Nordic Health Systems</span><span>meodai/poline</span><span>evilmartians/harmony</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="14_nordic_oslo_sage_birch.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-15" data-cat="dark">
+          <a class="g-preview" href="15_nocturne_surgical_endodontics.html">
+            <div class="gp-top">
+              <span class="gp-num">15</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">15 / 20 · Koyu / Cerrahi</span>
+              <span class="g-arch">Cerrahi Karanlık Monitör + Kırmızı Bayrak Barı</span>
+            </div>
+            <h2><a href="15_nocturne_surgical_endodontics.html">Nocturne Surgical & Endo Suite</a></h2>
+            <p class="g-sub">Koyu Zümrüt-Obsidyen · Cerrahi & Mikroskop Odaklı Suite</p>
+            <p class="g-sig">Vital zümrüt cerrahi göstergeler, sabit kan sulandırıcı/alerji kırmızı bayrak şeridi ve sterilizasyon takibi.</p>
+            <div class="g-repos"><span>Surgical Monitor Craft</span><span>evilmartians/harmony</span><span>ZoliQua/React-Advanced-Odontogram</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="15_nocturne_surgical_endodontics.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-16" data-cat="light">
+          <a class="g-preview" href="16_smilecraft_ortho_pediatric.html">
+            <div class="gp-top">
+              <span class="gp-num">16</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">16 / 20 · Aydınlık Klinik</span>
+              <span class="g-arch">Dostane Üst Bar + Sıcak Bento Kartları</span>
+            </div>
+            <h2><a href="16_smilecraft_ortho_pediatric.html">SmileCraft Ortho & Pediatric</a></h2>
+            <p class="g-sub">Şeffaf Plak, Ortodonti & Aile Kliniği · Ferah Nane & Kayısı</p>
+            <p class="g-sig">Outfit geometrik başlıklar, plak/aşama ilerleme çubukları, aile dostu sıcak nane-kayısı renk armonisi.</p>
+            <div class="g-repos"><span>SmileCraft Concept</span><span>rampstackco/bento-grid-theme</span><span>biomathcode/react-odontogram</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="16_smilecraft_ortho_pediatric.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-17" data-cat="editorial">
+          <a class="g-preview" href="17_milan_editorial_ceramic.html">
+            <div class="gp-top">
+              <span class="gp-num">17</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">17 / 20 · Editoryal / Lüks</span>
+              <span class="g-arch">İtalyan Editoryal Sütun & Protez Vitrini</span>
+            </div>
+            <h2><a href="17_milan_editorial_ceramic.html">Milan Ceramic Prosthodontics</a></h2>
+            <p class="g-sub">Traverten, Espresso & Bronz · Protez ve Estetik Stüdyo</p>
+            <p class="g-sig">Traverten ve bronz editoryal palet, VITA renk skalası & CAD/CAM laboratuvar prova takibi.</p>
+            <div class="g-repos"><span>xyovo/broadsheet</span><span>edwardtufte/tufte-css</span><span>meodai/fettepalette</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="17_milan_editorial_ceramic.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-18" data-cat="command">
+          <a class="g-preview" href="18_nova_ai_copilot_os.html">
+            <div class="gp-top">
+              <span class="gp-num">18</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">18 / 20 · Komut / AI</span>
+              <span class="g-arch">İkon Rayı + Canlı AI Copilot Şeridi</span>
+            </div>
+            <h2><a href="18_nova_ai_copilot_os.html">Nova AI Copilot Clinical OS</a></h2>
+            <p class="g-sub">Bağlamsal AI Triyaj, Otomatik SOAP & Akıllı Randevu</p>
+            <p class="g-sig">Üstte bağlamsal AI Asistan barı: otomatik SOAP özeti, boş slot doldurma önerisi ve %84 L1 ücretsiz yanıt göstergesi.</p>
+            <div class="g-repos"><span>twentyhq/twenty</span><span>sanjibani/open-dental-mcp</span><span>Pearl AI</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="18_nova_ai_copilot_os.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-19" data-cat="editorial">
+          <a class="g-preview" href="19_monochrome_swiss_ehr.html">
+            <div class="gp-top">
+              <span class="gp-num">19</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">19 / 20 · Editoryal / Lüks</span>
+              <span class="g-arch">Monokrom Hairline + Yalnız Semantik Uyarı</span>
+            </div>
+            <h2><a href="19_monochrome_swiss_ehr.html">Monochrome Precision EHR</a></h2>
+            <p class="g-sub">Sıfır Dikkat Dağıtıcı · Saf Siyah-Beyaz Klinik Disiplin</p>
+            <p class="g-sig">Monospace klinik veri sütunları, %96 nötr yüzey ve sadece alerji/kırmızı bayrakta devreye giren yüksek kontrast uyarısı.</p>
+            <div class="g-repos"><span>owickstrom/the-monospace-web</span><span>internet-development/www-sacred</span><span>rampstackco/swiss-style-theme</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="19_monochrome_swiss_ehr.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+        <article class="g-card c-20" data-cat="command">
+          <a class="g-preview" href="20_metro_polyclinic_er_cockpit.html">
+            <div class="gp-top">
+              <span class="gp-num">20</span>
+              <span class="gp-dot d1"></span>
+              <span class="gp-dot d2"></span>
+            </div>
+            <div class="gp-body">
+              <div class="gp-kpis">
+                <span><i class="k1"></i></span>
+                <span><i class="k2"></i></span>
+                <span><i class="k3"></i></span>
+              </div>
+              <div class="gp-bento">
+                <div class="b1"></div>
+                <div class="b2"></div>
+              </div>
+            </div>
+          </a>
+          <div class="g-meta">
+            <div class="g-head">
+              <span class="g-badge">20 / 20 · Komut / Hız</span>
+              <span class="g-arch">Yüksek Yoğunluklu Komuta Sol Menü</span>
+            </div>
+            <h2><a href="20_metro_polyclinic_er_cockpit.html">Metro High-Volume Polyclinic</a></h2>
+            <p class="g-sub">Acil Triyaj & 10+ Koltuk Yüksek Hız Operasyon Kokpiti</p>
+            <p class="g-sig">Yüksek yoğunluklu acil triyaj sırası, 15 dakikalık sıkı koltuk çizelgesi, sterilizasyon sayaçları ve GPS eylem kutusu.</p>
+            <div class="g-repos"><span>schedule-x/schedule-x</span><span>samuelarbibe/dnd-timeline</span><span>Dentrix Ascend GPS</span></div>
+            <div class="g-foot">
+              <div class="g-swatches">
+                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+              </div>
+              <a class="g-open" href="20_metro_polyclinic_er_cockpit.html">Canlı Sunumu Aç</a>
+            </div>
+          </div>
+        </article>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('.f-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const f = btn.dataset.f;
+      document.querySelectorAll('.f-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      document.querySelectorAll('.g-card').forEach((c) => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+    }));
+  </script>
+</body>
+</html>
