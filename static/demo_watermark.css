@@ -1,0 +1,58 @@
+/* DentaCore Static Demo Watermark (0 inline style, Strict-CSP & high-contrast uyumlu) */
+:root {
+  --dc-demo-bg: #0A2540;
+  --dc-demo-fg: #F5F9FA;
+  --dc-demo-accent: #0B5E56;
+  --dc-demo-accent-fg: #F5F9FA;
+  --dc-demo-link: #7CE8DC;
+  --dc-demo-font: "Inter", system-ui, -apple-system, sans-serif;
+}
+html, body {
+  overflow-x: clip;
+}
+.dc-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 8px);
+  padding: var(--space-1, 8px) var(--space-2, 16px);
+  background: var(--dc-demo-bg);
+  color: var(--dc-demo-fg);
+  border-bottom: 2px solid var(--dc-demo-accent);
+  font-family: var(--dc-demo-font);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.dc-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-1, 8px);
+  border-radius: 4px;
+  background: var(--dc-demo-accent);
+  color: var(--dc-demo-accent-fg);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.dc-demo-link {
+  color: var(--dc-demo-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dc-demo-link:focus-visible {
+  outline: 2px solid var(--dc-demo-link);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-demo-bar, .dc-demo-link { transition: none; }
+}
+@media (forced-colors: active) {
+  .dc-demo-bar, .dc-demo-pill { border: 1px solid CanvasText; }
+}
+.dc-demo-bar ~ #root .shell {
+  min-height: calc(100dvh - 40px);
+}
+.dc-demo-bar ~ #root .side {
+  height: calc(100dvh - 40px);
+}

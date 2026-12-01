@@ -1,0 +1,17 @@
+.env
+.env.*
+.local_secrets.json
+*.pem
+*.key
+*.exe
+*.dll
+*.py
+*.sql
+*.map
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+.ai-capsule.md
+__pycache__/
+node_modules/
