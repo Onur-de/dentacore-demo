@@ -361,7 +361,7 @@
   p360Tabs.forEach((btn) => btn.addEventListener("click", () => renderP360Tab(btn.dataset.p360, false)));
   bindArrowNav(p360Tabs);
 
-  // 5 Aşamalı Ürün Hikayesi (Kokpit -> Hasta 360 -> Odontogram -> Radyoloji -> Finans)
+  // 5 Aşamalı Ürün Hikayesi (Kokpit -> Hasta 360 -> Odontogram -> Radyoloji -> Finans & Stok)
   const STORY_STAGES = {
     kokpit: {
       caption: "Örnek akış: Günlük koltuk durumu, bekleyen hastalar ve randevu yoğunluğu tek kokpitte.",
@@ -386,7 +386,7 @@
       ipad: "klinik",
     },
     finans: {
-      caption: "Örnek akış: Hasta bakiyesi, POS/IBAN tahsilatı ve haftalık kasa akışı eşzamanlı izlenir.",
+      caption: "Örnek akış: Hasta bakiyesi, kasa tahsilatı, kritik stok uyarıları ve laboratuvar süreçleri tek akışta izlenir.",
       card: "sc-p360",
       ipad: "finans",
       p360: "finans",

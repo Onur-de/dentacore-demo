@@ -12,12 +12,12 @@
 <link rel="alternate" hreflang="tr" href="https://dentacore.com.tr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onur-de.github.io/dentacore-demo/">
-<meta property="og:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
+<meta property="og:title" content="DentaCore (Etkileşimli Demo): Diş klinikleri için hasta ve randevu yönetimi">
 <meta property="og:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa, stok ve laboratuvar. Kendi sunucunuzda çalışır.">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
+<meta name="twitter:title" content="DentaCore (Etkileşimli Demo): Diş klinikleri için hasta ve randevu yönetimi">
 <meta name="twitter:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa ve stok.">
 <meta name="twitter:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="theme-color" content="#071F36">
@@ -89,6 +89,14 @@ button:active, a:active { transform: translateY(1px); }</style>
             "@type": "Answer",
             "text": "Kendi sunucunuzda. Telefon ve anamnez şifreli tutulur, kart açılışları kaydedilir."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Kurulum nasıl yapılır, ek ücret var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kendi sunucunuza Docker ile kurulur; tüm modüller ve sınırsız kullanıcı aylık 3.500 TL + KDV tek pakete dahildir."
+          }
         }
       ]
     }
@@ -152,14 +160,14 @@ button:active, a:active { transform: translateY(1px); }</style>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hero-eyebrow dc-hero-stagger">Kendi sunucunuzda, 16 dil</p>
-        <h1 class="dc-hero-stagger dc-d1">Diş Klinikleri İçin <span class="h1-accent">Tek Klinik İşletim Sistemi</span></h1>
-        <p class="lead dc-hero-stagger dc-d2">Randevu, Hasta 360°, odontogram, radyoloji, finans, stok ve mesajlar.</p>
+        <h1 class="dc-hero-stagger dc-d1">Diş Klinikleri İçin <span class="h1-accent">Tek Klinik Platformu</span></h1>
+        <p class="lead dc-hero-stagger dc-d2">Randevu, Hasta 360°, odontogram, radyoloji, finans, stok ve mesajlar tek ekranda.</p>
         <div class="hero-cta dc-hero-stagger dc-d3">
           <a class="btn btn-cta btn-lg" href="./app.html">Canlı Demoyu İncele <svg class="ico-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
           <a class="btn btn-outline btn-lg" href="#demo">Demo Talep Et</a>
         </div>
         <ul class="hero-checks dc-hero-stagger dc-d4">
-          <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Kendi Sunucunuzda</li>
+          <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>Docker Kurulumu</li>
           <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>16 Dil + RTL</li>
           <li><svg class="ico-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>KVKK &amp; 2FA</li>
         </ul>
@@ -186,27 +194,28 @@ button:active, a:active { transform: translateY(1px); }</style>
             <div class="tb-light" id="ipad-body" aria-live="polite">
               <div class="tb-top">
                 <div class="tb-head-lbl"><b id="ipad-title">Kokpit</b><span id="ipad-sub">Örnek</span></div>
-                <div class="tb-search" aria-hidden="true">Ctrl+K</div>
-                <span class="tb-sample-pill">Önizleme</span>
-                <div class="tb-ava" aria-hidden="true">DA</div>
+                <div class="tb-top-meta">
+                  <span class="tb-sample-pill">Önizleme</span>
+                  <div class="tb-ava" aria-hidden="true">DA</div>
+                </div>
               </div>
 
               <div class="tb-kpis" id="ipad-kpis">
                 <div class="tb-kpi">
                   <span class="tb-kico is-sky" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16"/></svg></span>
-                  <div><b>28</b><span>Randevu</span><small class="is-up">Örnek</small></div>
+                  <div><b>28</b><span>Randevu</span></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-ok" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span>
-                  <div><b>24</b><span>Tamam</span><small class="is-up">Onaylı</small></div>
+                  <div><b>24</b><span>Tamam</span></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-warn" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-                  <div><b>4</b><span>Bekleyen</span><small class="is-warn">Liste</small></div>
+                  <div><b>4</b><span>Bekleyen</span></div>
                 </div>
                 <div class="tb-kpi">
                   <span class="tb-kico is-teal" aria-hidden="true"><svg class="tb-ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6"/></svg></span>
-                  <div><b>₺39.000</b><span>Tahsilat</span><small class="is-up">Kasa</small></div>
+                  <div><b>₺39.000</b><span>Tahsilat</span></div>
                 </div>
               </div>
 
@@ -259,7 +268,7 @@ button:active, a:active { transform: translateY(1px); }</style>
           <button type="button" class="story-step" data-story="hasta360" aria-pressed="false"><span class="story-no">02</span><span>Hasta 360°</span></button>
           <button type="button" class="story-step is-active" data-story="odontogram" aria-pressed="true"><span class="story-no">03</span><span>Odontogram</span></button>
           <button type="button" class="story-step" data-story="radyoloji" aria-pressed="false"><span class="story-no">04</span><span>Radyoloji</span></button>
-          <button type="button" class="story-step" data-story="finans" aria-pressed="false"><span class="story-no">05</span><span>Finans</span></button>
+          <button type="button" class="story-step" data-story="finans" aria-pressed="false"><span class="story-no">05</span><span>Finans &amp; Stok</span></button>
         </div>
         <div class="story-bar-info">
           <p id="story-caption" aria-live="polite">Örnek akış: Dişe tıklayıp işlemleri inceleyin.</p>
@@ -367,9 +376,9 @@ button:active, a:active { transform: translateY(1px); }</style>
             </div>
           </div>
           <div class="rad-bar" role="group" aria-label="Görüntüleme araçları">
-            <button type="button" class="rad-tool" data-rad-tool="zoom" aria-label="Yakınlaştır" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg><span>Yakın</span></button>
-            <button type="button" class="rad-tool" data-rad-tool="contrast" aria-label="Yüksek kontrast" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Kontrast</span></button>
-            <button type="button" class="rad-tool" data-rad-tool="reset" aria-label="Görünümü sıfırla"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Sıfırla</span></button>
+            <button type="button" class="rad-tool" data-rad-tool="zoom" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg><span>Yakın</span></button>
+            <button type="button" class="rad-tool" data-rad-tool="contrast" aria-pressed="false"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Kontrast</span></button>
+            <button type="button" class="rad-tool" data-rad-tool="reset"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Sıfırla</span></button>
           </div>
         </article>
       </div>
@@ -502,15 +511,19 @@ button:active, a:active { transform: translateY(1px); }</style>
       <div class="faq-list s-8">
         <details open>
           <summary><span class="faq-no">01</span><span>WhatsApp numaramız değişir mi?</span></summary>
-          <p>Meta Cloud API koşullarıyla mevcut hat taşınır; yoksa kurumsal numara tanımlanır.</p>
+          <p>Meta Cloud API ile mevcut hat taşınır; yoksa kurumsal numara açılır.</p>
         </details>
         <details>
           <summary><span class="faq-no">02</span><span>Yapay zeka teşhis koyar mı?</span></summary>
-          <p>Hayır. Teşhis, ilaç önerisi ve onaysız fiyat engellenir.</p>
+          <p>Hayır. Teşhis, ilaç önerisi, onaysız fiyat engellenir.</p>
         </details>
         <details>
           <summary><span class="faq-no">03</span><span>Hasta verisi nerede saklanır?</span></summary>
-          <p>Kendi sunucunuzda, şifreli ve erişim kayıtlı.</p>
+          <p>Kendi sunucunuzda, şifreli, erişim kayıtlı.</p>
+        </details>
+        <details>
+          <summary><span class="faq-no">04</span><span>Kurulum ve ücret?</span></summary>
+          <p>Docker kurulumu ve tüm modüller tek pakettedir.</p>
         </details>
       </div>
     </div>
@@ -520,28 +533,28 @@ button:active, a:active { transform: translateY(1px); }</style>
     <div class="wrap g12 dc-reveal">
       <div class="s-5">
         <h2 id="demo-h">Demo talebi</h2>
-        <p class="sec-sub">Hasta verisi istenmez; rıza öncesi izleme çalışmaz.</p>
+        <p class="sec-sub">Rıza öncesi izleme çalışmaz.</p>
         <ol class="onboard-steps">
           <li><span>01</span><div><strong>Talep</strong><small>Koltuk ve iletişim.</small></div></li>
-          <li><span>02</span><div><strong>Canlı sunum</strong><small>Kliniğe özel akış.</small></div></li>
-          <li><span>03</span><div><strong>Kurulum</strong><small>Sunucunuzda Docker.</small></div></li>
+          <li><span>02</span><div><strong>Sunum</strong><small>Kliniğe özel akış.</small></div></li>
+          <li><span>03</span><div><strong>Kurulum</strong><small>Docker kurulumu.</small></div></li>
         </ol>
       </div>
       <form id="lead" class="lead-form s-7" novalidate>
         <label for="f-clinic">Klinik adı
-          <input id="f-clinic" name="clinic" required minlength="2" maxlength="120" autocomplete="organization" aria-describedby="err-clinic" placeholder="Özel Örnek Diş Polikliniği">
+          <input id="f-clinic" name="clinic" required minlength="2" maxlength="120" autocomplete="organization" enterkeyhint="next" aria-describedby="err-clinic" placeholder="Özel Örnek Diş Polikliniği">
           <span class="field-err" id="err-clinic" role="alert"></span>
         </label>
         <label for="f-contact">Telefon veya e-posta
-          <input id="f-contact" name="contact" required minlength="5" maxlength="120" aria-describedby="err-contact" placeholder="05xx xxx xx xx veya e-posta">
+          <input id="f-contact" name="contact" required minlength="5" maxlength="120" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="err-contact" placeholder="05xx xxx xx xx veya e-posta">
           <span class="field-err" id="err-contact" role="alert"></span>
         </label>
         <div class="two-col">
           <label for="f-city">Şehir
-            <input id="f-city" name="city" maxlength="40" placeholder="İstanbul">
+            <input id="f-city" name="city" maxlength="40" autocomplete="address-level2" enterkeyhint="next" placeholder="İstanbul">
           </label>
           <label for="f-chairs">Koltuk sayısı
-            <input id="f-chairs" name="chairs" type="number" min="1" max="200" placeholder="3">
+            <input id="f-chairs" name="chairs" type="number" inputmode="numeric" min="1" max="200" enterkeyhint="done" placeholder="3">
           </label>
         </div>
         <div class="kvkk-note">
@@ -579,12 +592,12 @@ button:active, a:active { transform: translateY(1px); }</style>
   <div class="wrap foot-in">
     <div class="foot-brand">
       <strong>DentaCore</strong>
-      <span>Yapay zeka teşhis koymaz, hekimin yerini almaz.</span>
+      <span>Yapay zeka teşhis koymaz.</span>
     </div>
     <address class="foot-contact"><span data-site="company">DentaCore Yazılım ve Sağlık Teknolojileri</span> · <span data-site="address">İstanbul, Türkiye</span> · <span data-site="email">iletisim@dentacore.com.tr</span></address>
   </div>
 </footer>
 
-<script src="./static/landing.js"></script>
+<script src="./static/landing.js" defer></script>
 </body>
 </html>

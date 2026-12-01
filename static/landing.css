@@ -37,20 +37,20 @@
   --light-ok-bg: #E2F8EE;
   --light-ok-ink: #0B6E48;
 
-  /* Isildayan acik mavi & turkuaz vurgular */
-  --cyan: #24EAE4;
-  --cyan-soft: rgba(36, 234, 228, 0.16);
-  --cyan-rim: rgba(36, 234, 228, 0.58);
+  /* Kontrollu acik mavi & klinik turkuaz vurgular */
+  --cyan: #1FD6D0;
+  --cyan-soft: rgba(31, 214, 208, 0.14);
+  --cyan-rim: rgba(31, 214, 208, 0.48);
   --sky: #38CDF8;
-  --sky-soft: rgba(56, 205, 248, 0.16);
-  --sky-rim: rgba(114, 214, 252, 0.34);
+  --sky-soft: rgba(56, 205, 248, 0.14);
+  --sky-rim: rgba(114, 214, 252, 0.32);
   --mint: #34D399;
   --mint-soft: rgba(52, 211, 153, 0.18);
   --coral: #FB7185;
   --coral-soft: rgba(251, 113, 133, 0.20);
   --coral-rim: rgba(251, 113, 133, 0.68);
   --pin-bg: rgba(7, 31, 54, 0.88);
-  --hud-bg: rgba(7, 31, 54, 0.82);
+  --hud-bg: rgba(7, 31, 54, 0.84);
 
   --ink: #F4F9FE;
   --ink-2: #C9DEF0;
@@ -62,26 +62,26 @@
   --border-field: rgba(140, 202, 245, 0.42);
   --scrim-modal: rgba(4, 15, 29, 0.76);
 
-  --grad-hero-bg: linear-gradient(120deg, rgba(7, 31, 54, 0.92) 0%, rgba(11, 53, 91, 0.72) 44%, rgba(12, 68, 114, 0.34) 76%, rgba(7, 31, 54, 0.66) 100%);
+  --grad-hero-bg: linear-gradient(120deg, rgba(7, 31, 54, 0.94) 0%, rgba(11, 53, 91, 0.74) 44%, rgba(12, 68, 114, 0.38) 76%, rgba(7, 31, 54, 0.70) 100%);
   --grad-hero-bottom: linear-gradient(180deg, rgba(7, 31, 54, 0.06) 0%, rgba(14, 37, 67, 0.0) 64%, #0E2543 100%);
-  --grad-hero-aura: radial-gradient(58% 66% at 72% 38%, rgba(56, 205, 248, 0.28) 0%, rgba(36, 234, 228, 0.12) 44%, transparent 74%);
-  --grad-cta: linear-gradient(135deg, #24EAE4 0%, #2EC8EE 100%);
-  --grad-cta-hover: linear-gradient(135deg, #53F4EF 0%, #56D6F5 100%);
-  --grad-glass-card: linear-gradient(180deg, rgba(24, 58, 102, 0.76) 0%, rgba(14, 37, 68, 0.94) 100%);
-  --grad-glass-card-hi: linear-gradient(180deg, rgba(28, 72, 122, 0.86) 0%, rgba(15, 42, 78, 0.96) 100%);
-  --grad-band: linear-gradient(135deg, rgba(23, 56, 98, 0.84) 0%, rgba(13, 35, 65, 0.94) 60%, rgba(15, 58, 86, 0.88) 100%);
-  --grad-bezel: linear-gradient(145deg, #23588A 0%, #091E36 45%, #184E7D 100%);
-  --grad-bezel-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%);
+  --grad-hero-aura: radial-gradient(58% 66% at 72% 38%, rgba(56, 205, 248, 0.20) 0%, rgba(31, 214, 208, 0.08) 44%, transparent 74%);
+  --grad-cta: linear-gradient(135deg, #1FD6D0 0%, #2CBEE4 100%);
+  --grad-cta-hover: linear-gradient(135deg, #43E5DF 0%, #4ECEEE 100%);
+  --grad-glass-card: linear-gradient(180deg, rgba(22, 54, 96, 0.86) 0%, rgba(14, 37, 68, 0.96) 100%);
+  --grad-glass-card-hi: linear-gradient(180deg, rgba(26, 66, 114, 0.92) 0%, rgba(15, 42, 78, 0.98) 100%);
+  --grad-band: linear-gradient(135deg, rgba(21, 52, 92, 0.90) 0%, rgba(13, 35, 65, 0.96) 60%, rgba(15, 54, 82, 0.92) 100%);
+  --grad-bezel: linear-gradient(145deg, #215282 0%, #091E36 45%, #164875 100%);
+  --grad-bezel-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 40%);
   --grad-phone: linear-gradient(160deg, #22568A 0%, #0A203A 55%, #103A64 100%);
 
-  --shadow-cta: 0 8px 24px rgba(36, 234, 228, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  --shadow-cta-hover: 0 10px 30px rgba(36, 234, 228, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.56);
-  --shadow-ipad: 0 24px 60px rgba(3, 14, 28, 0.62), 0 12px 34px rgba(36, 234, 228, 0.18), inset 0 1px 0 rgba(214, 242, 255, 0.38);
-  --shadow-ipad-hover: 0 28px 64px rgba(3, 14, 28, 0.68), 0 14px 38px rgba(36, 234, 228, 0.26), inset 0 1px 0 rgba(214, 242, 255, 0.48);
-  --shadow-phone: 0 20px 44px rgba(3, 14, 28, 0.58), inset 0 1px 0 rgba(214, 242, 255, 0.34);
-  --shadow-specular: inset 0 1px 0 rgba(214, 242, 255, 0.24);
-  --shadow-specular-hi: inset 0 1px 0 rgba(36, 234, 228, 0.44);
-  --shadow-focus: 0 0 0 3px rgba(36, 234, 228, 0.28);
+  --shadow-cta: 0 6px 18px rgba(31, 214, 208, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --shadow-cta-hover: 0 8px 24px rgba(31, 214, 208, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  --shadow-ipad: 0 22px 52px rgba(3, 14, 28, 0.58), 0 8px 24px rgba(31, 214, 208, 0.12), inset 0 1px 0 rgba(214, 242, 255, 0.32);
+  --shadow-ipad-hover: 0 26px 58px rgba(3, 14, 28, 0.64), 0 10px 28px rgba(31, 214, 208, 0.18), inset 0 1px 0 rgba(214, 242, 255, 0.40);
+  --shadow-phone: 0 18px 40px rgba(3, 14, 28, 0.54), inset 0 1px 0 rgba(214, 242, 255, 0.30);
+  --shadow-specular: inset 0 1px 0 rgba(214, 242, 255, 0.20);
+  --shadow-specular-hi: inset 0 1px 0 rgba(31, 214, 208, 0.38);
+  --shadow-focus: 0 0 0 3px rgba(31, 214, 208, 0.26);
   --shadow-err: 0 0 0 3px rgba(251, 113, 133, 0.28);
 
   --radius-sm: 10px;
@@ -100,7 +100,7 @@
   --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew", Tahoma, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", Tahoma, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-h1: clamp(2.1rem, 3.55vw, 3.15rem);
+  --fs-h1: clamp(1.85rem, 3.05vw, 2.75rem);
   --fs-h2: clamp(1.6rem, 2.5vw, 2.15rem);
   --fs-h3: clamp(1.05rem, 1.35vw, 1.2rem);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -197,7 +197,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--sapphire-nav);
   color: var(--ink);
   border-block-end: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
 }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 72px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--ink); min-height: 44px; }
@@ -393,17 +393,7 @@ a { color: inherit; text-decoration: none; }
 .tb-head-lbl { display: flex; align-items: baseline; gap: var(--space-1); }
 .tb-head-lbl b { font-size: 0.92rem; font-weight: 800; color: var(--light-ink); }
 .tb-head-lbl span { font-size: 0.7rem; font-weight: 600; color: var(--light-muted); }
-.tb-search {
-  flex: 1 1 auto;
-  max-width: 164px;
-  padding-block: var(--space-0);
-  padding-inline: 12px;
-  border-radius: var(--radius-pill);
-  background: var(--light-surface);
-  border: 1px solid var(--light-border);
-  color: var(--light-muted);
-  font-size: 0.68rem;
-}
+.tb-top-meta { display: inline-flex; align-items: center; gap: var(--space-1); }
 .tb-sample-pill {
   padding-block: 2px;
   padding-inline: var(--space-1);
@@ -453,10 +443,7 @@ a { color: inherit; text-decoration: none; }
 .tb-kico.is-warn { background: var(--light-warn-bg); color: var(--light-warn-ink); }
 .tb-kico.is-teal { background: var(--light-teal-bg); color: var(--light-teal-ink); }
 .tb-kpi b { display: block; font-size: 0.86rem; font-weight: 800; color: var(--light-ink); line-height: 1.1; }
-.tb-kpi span { display: block; font-size: 0.64rem; font-weight: 600; color: var(--light-muted); }
-.tb-kpi small { display: block; font-size: 0.62rem; font-weight: 700; }
-.tb-kpi small.is-up { color: var(--light-ok-ink); }
-.tb-kpi small.is-warn { color: var(--light-warn-ink); }
+.tb-kpi span { display: block; font-size: 0.66rem; font-weight: 600; color: var(--light-muted); }
 
 .tb-deck { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; flex: 1 1 auto; }
 .tb-card {
@@ -532,7 +519,7 @@ a { color: inherit; text-decoration: none; }
 .tb-chat-b { padding: var(--space-1); border-radius: 10px; background: var(--light-canvas); color: var(--light-ink); font-size: 0.7rem; margin-block-end: var(--space-1); }
 .tb-chat-b.is-out { background: var(--light-teal-bg); color: var(--light-teal-ink); font-weight: 600; }
 
-/* 10 Modullu Safir Cam Serit */
+/* 10 Modullu Safir Serit */
 .mod-ribbon {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -540,11 +527,10 @@ a { color: inherit; text-decoration: none; }
   margin-block-start: var(--space-4);
   padding: var(--space-1);
   border-radius: var(--radius-md);
-  background: var(--sapphire-glass);
+  background: var(--sapphire-card);
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-specular);
-  backdrop-filter: blur(14px);
 }
 .rb-item {
   display: flex;
@@ -588,11 +574,10 @@ a { color: inherit; text-decoration: none; }
   margin-block-end: var(--space-3);
   padding: 12px;
   border-radius: var(--radius-md);
-  background: var(--sapphire-glass);
+  background: var(--sapphire-card);
   color: var(--ink);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-specular);
-  backdrop-filter: blur(12px);
 }
 .story-steps {
   display: grid;
@@ -1311,20 +1296,35 @@ a { color: inherit; text-decoration: none; }
   .story-step { flex: 0 0 auto; scroll-snap-align: start; }
 
   .p360-rail { flex-direction: row; flex-wrap: wrap; }
-  .p360-tab { flex: 1 1 auto; min-height: 40px; text-align: center; }
-  .odo-pill { min-height: 36px; }
+  .p360-tab { flex: 1 1 auto; min-height: 44px; text-align: center; }
+  .odo-pill { min-height: 44px; }
   .rad-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
-  .rad-tool { min-height: 40px; }
+  .rad-tool { min-height: 44px; }
+  .alt-copy-btn { min-height: 44px; }
+
+  /* Mobil 16 dil: dikey yigin yerine yatay kaydirmali ray */
+  .lang-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-block-end: var(--space-2);
+    padding-block-end: var(--space-0);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .lang-chips::-webkit-scrollbar { display: none; }
+  .lang-chip { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+
+  .onboard-steps li { padding: 12px; }
+  .sc-card { padding: var(--space-2); }
   .wrap { padding-inline: var(--space-2); }
-  .hero { padding-block: var(--space-4) var(--space-3); }
-  .sec, .sec-showcase { padding-block: var(--space-4); }
-  .price-shell, .lead-form, .feature-band { padding: var(--space-3); }
+  .hero { padding-block: var(--space-3); }
+  .sec, .sec-showcase { padding-block: var(--space-3); }
+  .price-shell, .lead-form, .feature-band { padding: 20px; }
 }
 
 @media (max-width: 520px) {
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { width: 100%; }
-  .tb-search { display: none; }
   .p360-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .odo-pin { min-width: 30px; min-height: 30px; }
 }
