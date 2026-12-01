@@ -31,13 +31,23 @@
   --border-field: #4F686C;
   --border-dark: #1E4468;
   --danger: #B91C1C;
-  --odo-enamel: #F7F3EA;
-  --odo-stroke: #ABA190;
-  --odo-gum: #E5A4AD;
+  --odo-enamel: #F5F8FA;
+  --odo-root-hi: #F6EBCE;
+  --odo-root-lo: #C7A56E;
+  --odo-stroke: #9AA5B4;
+  --odo-gum: #EE7E8E;
   --odo-existing: #2563EB;
+  --odo-existing-hi: #60A5FA;
   --odo-existing-soft: #DBEAFE;
   --odo-planned: #DC2626;
+  --odo-planned-hi: #FCA5A5;
   --odo-planned-soft: #FEE2E2;
+  --odo-implant: #475569;
+  --sky-soft: #E0F2FE;
+  --sky-ink: #0369A1;
+  --green-soft: #ECFDF3;
+  --green-ink: #15803D;
+  --teal-bar: #99E2D8;
   --scrim-modal: rgba(10, 37, 64, 0.56);
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -171,20 +181,48 @@ a { color: inherit; text-decoration: none; }
 .btn-ghost:hover { background: var(--teal-mint); border-color: var(--teal); color: var(--teal-ink); }
 .btn:disabled, button:disabled, input:disabled, [aria-disabled="true"] { opacity: 0.58; cursor: not-allowed; box-shadow: none; transform: none; }
 
-/* Hero: Asimetrik 5/7 urun vitrini (Linear + Dentally dengesi) */
-.hero { padding: var(--space-6) 0; background: var(--bg-canvas); border-bottom: 1px solid var(--border); min-height: calc(100svh - 70px); display: flex; align-items: center; }
-.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-4); align-items: center; }
+/* Hero: Asimetrik 5/7 Swiss editoryal vitrin (sifir sus animasyonu, saf mimari denge) */
+.hero { padding-block: var(--space-5) var(--space-6); padding-inline: 0; background: var(--bg-canvas); border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: var(--space-4); align-items: center; }
 .hero-copy { grid-column: span 5; text-align: start; min-width: 0; }
-.hero h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; margin-block: 0 var(--space-3); max-width: 15ch; }
-.lead { font-size: 1.125rem; color: var(--ink-2); margin-block: 0 var(--space-4); max-width: 38ch; }
-.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-block: 0 var(--space-2);
+  padding: var(--space-0) 12px;
+  border-radius: 999px;
+  background: var(--teal-mint);
+  border: 1px solid var(--teal-border);
+  color: var(--teal);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hero h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; margin-block: 0 var(--space-2); max-width: 14ch; }
+.lead { font-size: 1.125rem; color: var(--ink-2); margin-block: 0 var(--space-3); max-width: 36ch; }
+.hero-cta { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-1);
+  font-weight: 700;
+  font-size: 0.96875rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--teal-border);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.hero-link:hover { color: var(--teal); text-decoration-color: var(--teal); }
 
-/* Gercek panel + anatomik odontogram onizleme sahnesi (0 stok foto, 0 inline style) */
+/* Gercek panel + 3D-golgeli anatomik odontogram onizleme sahnesi (0 stok foto, 0 inline style) */
 .hero-stage {
   grid-column: span 7;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
+  box-shadow: var(--shadow-stage);
   overflow: hidden;
   min-width: 0;
 }
@@ -223,34 +261,41 @@ a { color: inherit; text-decoration: none; }
 }
 .hs-kpi span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 .hs-kpi b { font-size: 1.25rem; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hs-kpi.is-blue { background: var(--sky-soft); border-color: var(--sky-soft); }
+.hs-kpi.is-blue b { color: var(--sky-ink); }
+.hs-kpi.is-teal { background: var(--teal-mint); border-color: var(--teal-border); }
 .hs-kpi.is-teal b { color: var(--teal); }
+.hs-kpi.is-ok { background: var(--green-soft); border-color: var(--green-soft); }
+.hs-kpi.is-ok b { color: var(--green-ink); }
 .hs-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-1); flex: 1 1 auto; }
-.hs-list,
+.hs-chart,
 .hs-odo {
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hs-list { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); }
-.hs-row { display: flex; align-items: center; gap: var(--space-1); padding-block: var(--space-1); border-block-end: 1px solid var(--bg-subtle); }
-.hs-row:last-child { border-block-end: 0; }
-.hs-t { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--navy); }
-.hs-bar { height: 8px; border-radius: 4px; background: var(--bg-subtle); flex: 1 1 auto; }
-.hs-bar.is-w1 { max-inline-size: 72%; }
-.hs-bar.is-w2 { max-inline-size: 88%; }
-.hs-bar.is-w3 { max-inline-size: 60%; }
-.hs-pill { width: 24px; height: 8px; border-radius: 99px; flex: none; margin-inline-start: auto; }
-.hs-pill.is-ok { background: var(--teal-mid); }
-.hs-pill.is-act { background: var(--navy); }
-.hs-pill.is-wait { background: var(--border-field); }
-.hs-odo { display: flex; align-items: center; justify-content: center; }
+.hs-bar-svg,
 .hs-odo-svg { width: 100%; height: auto; display: block; }
+.hs-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+.hs-bar { fill: var(--teal-bar); }
+.hs-bar.is-today { fill: var(--teal); }
+.hs-s-r1 { stop-color: var(--odo-root-hi); }
+.hs-s-r2 { stop-color: var(--odo-root-lo); }
+.hs-s-b1 { stop-color: var(--odo-existing-hi); }
+.hs-s-b2 { stop-color: var(--odo-existing); }
+.hs-s-p1 { stop-color: var(--odo-planned-hi); }
+.hs-s-p2 { stop-color: var(--odo-planned); }
 .hs-gum { fill: none; stroke: var(--odo-gum); stroke-width: 2; stroke-linecap: round; }
-.hs-tooth { fill: var(--odo-enamel); stroke: var(--odo-stroke); stroke-width: 1.2; }
-.hs-tooth.is-done { fill: var(--odo-existing-soft); stroke: var(--odo-existing); }
-.hs-tooth.is-plan { fill: var(--odo-planned-soft); stroke: var(--odo-planned); }
+.hs-root { stroke: var(--odo-root-lo); stroke-width: 0.9; }
+.hs-imp { fill: var(--odo-implant); stroke: var(--navy); stroke-width: 0.9; }
+.hs-tooth { fill: var(--odo-enamel); stroke: var(--odo-stroke); stroke-width: 1.1; }
+.hs-tooth.is-done { stroke: var(--odo-existing); }
+.hs-tooth.is-plan { stroke: var(--odo-planned); }
 .hs-endo { fill: none; stroke: var(--odo-planned); stroke-width: 1.8; stroke-linecap: round; }
 .hs-mid { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 3; }
 
@@ -263,30 +308,52 @@ a { color: inherit; text-decoration: none; }
 .sec-head h2 { margin-bottom: var(--space-2); }
 .sec-head .sec-sub { margin: 0; }
 
-/* Modüller: 2x2 mimari hairline kartlar */
-.mod-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); }
+/* Modüller: Swiss mimari 2x2 hairline indeks izgarasi (kutu icinde kutu yok, saf tipografi ve cizgi) */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
 .mod {
   grid-column: span 6;
   background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
+  padding: var(--space-4);
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
+  transition: background-color 0.14s ease;
 }
 @media (hover: hover) {
-  .mod:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
+  .mod:hover { background: var(--teal-mint); }
 }
-.mod-top { display: flex; align-items: center; justify-content: space-between; color: var(--teal); }
-.mod-no { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.mod-top { display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--space-1); }
+.mod-no { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; color: var(--teal); }
+.mod-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-mint);
+  color: var(--teal);
+}
 .mod h3 { font-size: var(--fs-h3); font-weight: 800; margin: 0; max-width: 26ch; }
-.mod p { margin: 0; color: var(--ink-2); max-width: 54ch; }
+.mod p { margin: 0; color: var(--ink-2); max-width: 48ch; }
 
 /* Fiyat kapsam sag kolonu */
-.price-scope { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.price-scope {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3);
+}
 .scope-row {
   display: flex;
   flex-direction: column;
@@ -294,6 +361,7 @@ a { color: inherit; text-decoration: none; }
   padding-block: 20px;
   border-bottom: 1px solid var(--border);
 }
+.scope-row:last-child { border-bottom: 0; }
 .scope-row strong { color: var(--navy); font-size: 1.02rem; }
 .scope-row span { color: var(--ink-2); font-size: 0.9375rem; }
 
@@ -302,7 +370,7 @@ a { color: inherit; text-decoration: none; }
 .dark-band h2, .dark-band h3 { color: var(--on-dark); }
 .dark-band .sec-sub { color: var(--on-dark-muted); }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
-.plain li { color: var(--on-dark-muted); font-size: 0.9688rem; padding-inline-start: var(--space-2); border-inline-start: 2px solid var(--border-dark); }
+.plain li { color: var(--on-dark); font-size: 0.9688rem; padding-inline-start: var(--space-2); border-inline-start: 2px solid var(--teal-bright); }
 
 /* Şube ve 16 dil */
 .lang-wrap h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: var(--space-1); max-width: 40ch; }

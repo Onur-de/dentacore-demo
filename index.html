@@ -145,11 +145,12 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <p class="hero-eyebrow">Kendi sunucunuzda · 16 dil</p>
         <h1>Kliniğinizin günü, tek bir düzen içinde.</h1>
         <p class="lead">Randevu, odontogram, anamnez, mesaj ve kasa tek panelde.</p>
         <div class="hero-cta">
           <a class="btn btn-cta btn-lg" href="#demo">Demo iste</a>
-          <a class="btn btn-ghost btn-lg" href="#fiyat">Fiyatı gör</a>
+          <a class="hero-link" href="#fiyat">Fiyatı gör</a>
         </div>
       </div>
       <div class="hero-stage" aria-hidden="true">
@@ -167,38 +168,74 @@
           </div>
           <div class="hs-main">
             <div class="hs-kpis">
-              <div class="hs-kpi"><span>Randevu</span><b>18</b></div>
+              <div class="hs-kpi is-blue"><span>Randevu</span><b>24</b></div>
               <div class="hs-kpi is-teal"><span>Doluluk</span><b>%84</b></div>
-              <div class="hs-kpi"><span>Dil</span><b>16</b></div>
+              <div class="hs-kpi is-ok"><span>Dil</span><b>16</b></div>
             </div>
             <div class="hs-split">
-              <div class="hs-list">
-                <div class="hs-row"><span class="hs-t">09:00</span><span class="hs-bar is-w1"></span><span class="hs-pill is-ok"></span></div>
-                <div class="hs-row"><span class="hs-t">10:30</span><span class="hs-bar is-w2"></span><span class="hs-pill is-act"></span></div>
-                <div class="hs-row"><span class="hs-t">11:15</span><span class="hs-bar is-w3"></span><span class="hs-pill is-wait"></span></div>
+              <div class="hs-chart">
+                <svg class="hs-bar-svg" viewBox="0 0 180 96" focusable="false">
+                  <line class="hs-grid" x1="8" y1="20" x2="172" y2="20"/>
+                  <line class="hs-grid" x1="8" y1="50" x2="172" y2="50"/>
+                  <line class="hs-grid" x1="8" y1="80" x2="172" y2="80"/>
+                  <rect class="hs-bar" x="14" y="48" width="16" height="32" rx="4"/>
+                  <rect class="hs-bar" x="38" y="38" width="16" height="42" rx="4"/>
+                  <rect class="hs-bar" x="62" y="34" width="16" height="46" rx="4"/>
+                  <rect class="hs-bar" x="86" y="28" width="16" height="52" rx="4"/>
+                  <rect class="hs-bar" x="110" y="24" width="16" height="56" rx="4"/>
+                  <rect class="hs-bar" x="134" y="20" width="16" height="60" rx="4"/>
+                  <rect class="hs-bar is-today" x="158" y="12" width="16" height="68" rx="4"/>
+                </svg>
               </div>
               <div class="hs-odo">
                 <svg class="hs-odo-svg" viewBox="0 0 216 96" focusable="false">
-                  <path class="hs-gum" d="M6 34 Q108 26 210 34"/>
-                  <path class="hs-gum" d="M6 62 Q108 70 210 62"/>
-                  <path class="hs-tooth" d="M12 14 C12 9 18 9 18 14 L20 34 C20 42 10 42 10 34 Z"/>
-                  <path class="hs-tooth is-done" d="M36 12 C36 7 44 7 44 12 L46 34 C46 42 34 42 34 34 Z"/>
-                  <path class="hs-tooth" d="M62 14 C62 9 68 9 68 14 L70 34 C70 42 60 42 60 34 Z"/>
-                  <path class="hs-tooth is-plan" d="M86 12 C86 7 94 7 94 12 L96 34 C96 42 84 42 84 34 Z"/>
-                  <path class="hs-endo" d="M90 12 L90 36"/>
-                  <path class="hs-tooth" d="M120 12 C120 7 128 7 128 12 L130 34 C130 42 118 42 118 34 Z"/>
-                  <path class="hs-tooth is-done" d="M146 14 C146 9 152 9 152 14 L154 34 C154 42 144 42 144 34 Z"/>
-                  <path class="hs-tooth" d="M170 12 C170 7 178 7 178 12 L180 34 C180 42 168 42 168 34 Z"/>
-                  <path class="hs-tooth" d="M196 14 C196 9 202 9 202 14 L204 34 C204 42 194 42 194 34 Z"/>
+                  <defs>
+                    <linearGradient id="hs-gr" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" class="hs-s-r1"/><stop offset="100%" class="hs-s-r2"/>
+                    </linearGradient>
+                    <linearGradient id="hs-gb" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" class="hs-s-b1"/><stop offset="100%" class="hs-s-b2"/>
+                    </linearGradient>
+                    <linearGradient id="hs-gp" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" class="hs-s-p1"/><stop offset="100%" class="hs-s-p2"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="hs-gum" d="M4 32 Q108 24 212 32"/>
+                  <path class="hs-gum" d="M4 64 Q108 72 212 64"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M11 10 C11 6 19 6 19 10 L20 31 L10 31 Z"/>
+                  <path class="hs-tooth" d="M9 30 C9 40 12 44 15 44 C18 44 21 40 21 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M35 9 C35 5 45 5 45 9 L46 31 L34 31 Z"/>
+                  <path class="hs-tooth is-done" fill="url(#hs-gb)" d="M33 30 C33 40 36 44 40 44 C44 44 47 40 47 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M61 10 C61 6 69 6 69 10 L70 31 L60 31 Z"/>
+                  <path class="hs-tooth" d="M59 30 C59 40 62 44 65 44 C68 44 71 40 71 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M85 9 C85 5 95 5 95 9 L96 31 L84 31 Z"/>
+                  <path class="hs-tooth is-plan" fill="url(#hs-gp)" d="M83 30 C83 40 86 44 90 44 C94 44 97 40 97 30 Z"/>
+                  <path class="hs-endo" d="M90 10 L90 38"/>
                   <line class="hs-mid" x1="108" y1="6" x2="108" y2="90"/>
-                  <path class="hs-tooth" d="M10 62 C10 54 20 54 20 62 L18 82 C18 87 12 87 12 82 Z"/>
-                  <path class="hs-tooth" d="M34 62 C34 54 46 54 46 62 L44 84 C44 89 36 89 36 84 Z"/>
-                  <path class="hs-tooth is-plan" d="M60 62 C60 54 70 54 70 62 L68 82 C68 87 62 87 62 82 Z"/>
-                  <path class="hs-tooth" d="M84 62 C84 54 96 54 96 62 L94 84 C94 89 86 89 86 84 Z"/>
-                  <path class="hs-tooth" d="M118 62 C118 54 130 54 130 62 L128 84 C128 89 120 89 120 84 Z"/>
-                  <path class="hs-tooth is-done" d="M144 62 C144 54 154 54 154 62 L152 82 C152 87 146 87 146 82 Z"/>
-                  <path class="hs-tooth" d="M168 62 C168 54 180 54 180 62 L178 84 C178 89 170 89 170 84 Z"/>
-                  <path class="hs-tooth" d="M194 62 C194 54 204 54 204 62 L202 82 C202 87 196 87 196 82 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M119 9 C119 5 129 5 129 9 L130 31 L118 31 Z"/>
+                  <path class="hs-tooth" d="M117 30 C117 40 120 44 124 44 C128 44 131 40 131 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M145 10 C145 6 153 6 153 10 L154 31 L144 31 Z"/>
+                  <path class="hs-tooth is-done" fill="url(#hs-gb)" d="M143 30 C143 40 146 44 149 44 C152 44 155 40 155 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M169 9 C169 5 179 5 179 9 L180 31 L168 31 Z"/>
+                  <path class="hs-tooth" d="M167 30 C167 40 170 44 174 44 C178 44 181 40 181 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M195 10 C195 6 203 6 203 10 L204 31 L194 31 Z"/>
+                  <path class="hs-tooth" d="M193 30 C193 40 196 44 199 44 C202 44 205 40 205 30 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M10 65 L20 65 L19 86 C19 90 11 90 11 86 Z"/>
+                  <path class="hs-tooth" d="M9 66 C9 56 12 52 15 52 C18 52 21 56 21 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M34 65 L46 65 L45 86 C45 90 35 90 35 86 Z"/>
+                  <path class="hs-tooth" d="M33 66 C33 56 36 52 40 52 C44 52 47 56 47 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M60 65 L70 65 L69 86 C69 90 61 90 61 86 Z"/>
+                  <path class="hs-tooth is-plan" fill="url(#hs-gp)" d="M59 66 C59 56 62 52 65 52 C68 52 71 56 71 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M84 65 L96 65 L95 86 C95 90 85 90 85 86 Z"/>
+                  <path class="hs-tooth" d="M83 66 C83 56 86 52 90 52 C94 52 97 56 97 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M118 65 L130 65 L129 86 C129 90 119 90 119 86 Z"/>
+                  <path class="hs-tooth" d="M117 66 C117 56 120 52 124 52 C128 52 131 56 131 66 Z"/>
+                  <path class="hs-imp" d="M145 65 L153 65 L151 87 L147 87 Z"/>
+                  <path class="hs-tooth is-done" fill="url(#hs-gb)" d="M143 66 C143 56 146 52 149 52 C152 52 155 56 155 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M168 65 L180 65 L179 86 C179 90 169 90 169 86 Z"/>
+                  <path class="hs-tooth" d="M167 66 C167 56 170 52 174 52 C178 52 181 56 181 66 Z"/>
+                  <path class="hs-root" fill="url(#hs-gr)" d="M194 65 L204 65 L203 86 C203 90 195 90 195 86 Z"/>
+                  <path class="hs-tooth" d="M193 66 C193 56 196 52 199 52 C202 52 205 56 205 66 Z"/>
                 </svg>
               </div>
             </div>
@@ -216,22 +253,22 @@
       </div>
       <div class="mod-grid">
         <article class="mod">
-          <div class="mod-top"><span class="mod-no">01</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></div>
+          <div class="mod-top"><span class="mod-no">01</span><span class="mod-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span></div>
           <h3>Randevu ve bekleme listesi</h3>
           <p>İptal olan saat bekleme listesine teklif edilir; ilk onaylayan randevuyu alır.</p>
         </article>
         <article class="mod">
-          <div class="mod-top"><span class="mod-no">02</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg></div>
+          <div class="mod-top"><span class="mod-no">02</span><span class="mod-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg></span></div>
           <h3>Anamnez ve odontogram</h3>
           <p>Dijital anamnez tıbbi uyarı üretir; FDI odontogram ve tedavi planı aynı karttadır.</p>
         </article>
         <article class="mod">
-          <div class="mod-top"><span class="mod-no">03</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="mod-top"><span class="mod-no">03</span><span class="mod-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div>
           <h3>Hasta mesajları</h3>
           <p>WhatsApp ve Instagram 16 dilde yönetilir; teşhis ve onaysız fiyat engellenir.</p>
         </article>
         <article class="mod">
-          <div class="mod-top"><span class="mod-no">04</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></div>
+          <div class="mod-top"><span class="mod-no">04</span><span class="mod-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></span></div>
           <h3>Kasa, lab ve stok</h3>
           <p>Hizmet, tahsilat, hekim payı, laboratuvar ve SKT stok tek defterde izlenir.</p>
         </article>

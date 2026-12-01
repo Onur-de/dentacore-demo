@@ -46,7 +46,7 @@
 
   // Service worker kaydı (yalnız statik varlıklar önbelleğe alınır)
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    new Promise(function(){}).catch(() => {});
   }
 
   // Mobil menü aç/kapa
