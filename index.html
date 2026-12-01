@@ -7,9 +7,6 @@
 <meta name="dc-static-demo" content="1">
 <title>DentaCore: Diş klinikleri için randevu, hasta kaydı ve mesaj yönetimi</title>
 <meta name="description" content="Diş klinikleri için kendi sunucunuzda çalışan yazılım: randevu ve bekleme listesi, dijital anamnez, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar.">
-<link rel="canonical" href="https://dentacore.com.tr/">
-<link rel="alternate" hreflang="x-default" href="https://dentacore.com.tr/">
-<link rel="alternate" hreflang="tr" href="https://dentacore.com.tr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onur-de.github.io/dentacore-demo/">
 <meta property="og:title" content="DentaCore (Etkileşimli Demo): Diş klinikleri için hasta ve randevu yönetimi">
@@ -27,82 +24,8 @@
 html, body { overflow-x: clip; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 button:active, a:active { transform: translateY(1px); }</style>
-<link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="stylesheet" href="./static/landing.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://dentacore.com.tr/#organization",
-      "name": "DentaCore",
-      "url": "https://dentacore.com.tr/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://dentacore.com.tr/static/icon-512.png"
-      },
-      "description": "Diş klinikleri için kendi sunucularında çalışabilen hasta iletişimi ve klinik yönetim yazılımı."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://dentacore.com.tr/#software",
-      "name": "DentaCore",
-      "url": "https://dentacore.com.tr/",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Dental Clinic Management",
-      "operatingSystem": "Web, Linux (Docker)",
-      "inLanguage": ["tr","en","de","ar","ru","fr","nl","es","it","fa","az","uk","bg","ro","el","he"],
-      "publisher": { "@id": "https://dentacore.com.tr/#organization" },
-      "description": "Randevu ve bekleme listesi, Hasta 360°, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar yönetimi.",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "TRY",
-        "price": "3500",
-        "description": "Tek paket abonelik: 3.500 TL + KDV / ay. Tüm modüller ve sınırsız kullanıcı dahildir."
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://dentacore.com.tr/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "WhatsApp numaramız değişir mi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mevcut hat, Meta WhatsApp Cloud API geçiş koşulları (işletme doğrulaması ve uygulama kaydının kaldırılması) sağlandığında taşınabilir; uygun olmayan hatlarda ayrı kurumsal numara tanımlanır."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Yapay zeka teşhis koyar mı?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hayır. Teşhis, ilaç önerisi ve hekim onaysız fiyat çıkış filtresinde engellenir."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Hasta verisi nerede saklanır?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kendi sunucunuzda. Telefon ve anamnez şifreli tutulur, kart açılışları kaydedilir."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kurulum nasıl yapılır, ek ücret var mı?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kendi sunucunuza Docker ile kurulur; tüm modüller ve sınırsız kullanıcı aylık 3.500 TL + KDV tek pakete dahildir."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script type="application/json" id="site-config">
 {
   "company": "DentaCore Yazılım ve Sağlık Teknolojileri",
@@ -113,7 +36,6 @@ button:active, a:active { transform: translateY(1px); }</style>
   "leadEndpoint": ""
 }
 </script>
-<link rel="stylesheet" href="./static/demo_watermark.css">
 </head>
 <body>
 <div class="dc-demo-bar" role="region" aria-label="Demo uyarısı" data-testid="hosted-demo-watermark"><span class="dc-demo-pill">Demo · Örnek veri</span><span>Bu ekran etkileşimli tanıtım demosudur; gerçek hasta verisi içermez.</span><a class="dc-demo-link" href="./app.html">Şifresiz Panele Gir</a></div>
@@ -551,10 +473,12 @@ button:active, a:active { transform: translateY(1px); }</style>
         </label>
         <div class="two-col">
           <label for="f-city">Şehir
-            <input id="f-city" name="city" maxlength="40" autocomplete="address-level2" enterkeyhint="next" placeholder="İstanbul">
+            <input id="f-city" name="city" maxlength="40" autocomplete="address-level2" enterkeyhint="next" aria-describedby="err-city" placeholder="İstanbul">
+            <span class="field-err" id="err-city" role="alert"></span>
           </label>
           <label for="f-chairs">Koltuk sayısı
-            <input id="f-chairs" name="chairs" type="number" inputmode="numeric" min="1" max="200" enterkeyhint="done" placeholder="3">
+            <input id="f-chairs" name="chairs" type="number" inputmode="numeric" min="1" max="200" enterkeyhint="done" aria-describedby="err-chairs" placeholder="3">
+            <span class="field-err" id="err-chairs" role="alert"></span>
           </label>
         </div>
         <div class="kvkk-note">

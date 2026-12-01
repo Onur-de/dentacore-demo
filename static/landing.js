@@ -749,15 +749,25 @@
   const olcumChk = $("f-olcum");
   const clinicInp = $("f-clinic");
   const contactInp = $("f-contact");
+  const cityInp = $("f-city");
+  const chairsInp = $("f-chairs");
   const kvkkChk = $("f-kvkk");
   const errClinic = $("err-clinic");
   const errContact = $("err-contact");
+  const errCity = $("err-city");
+  const errChairs = $("err-chairs");
   let consentedTracked = false;
 
   const isValidContact = (val) => {
     const s = String(val || "").trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
     return onlyDigits(s).length >= 10;
+  };
+  const isValidChairs = (raw) => {
+    const s = String(raw || "").trim();
+    if (!s) return true;
+    const n = Number(s);
+    return Number.isInteger(n) && n >= 1 && n <= 200;
   };
 
   function setFieldError(input, errNode, text) {
@@ -776,6 +786,17 @@
   if (contactInp) {
     contactInp.addEventListener("input", () => {
       if (isValidContact(contactInp.value)) setFieldError(contactInp, errContact, "");
+    });
+  }
+  if (cityInp) {
+    cityInp.addEventListener("input", () => {
+      const v = cityInp.value.trim();
+      if (!v || v.length >= 2) setFieldError(cityInp, errCity, "");
+    });
+  }
+  if (chairsInp) {
+    chairsInp.addEventListener("input", () => {
+      if (isValidChairs(chairsInp.value)) setFieldError(chairsInp, errChairs, "");
     });
   }
   if (kvkkChk) {
@@ -820,6 +841,8 @@
       msg.textContent = "";
       setFieldError(clinicInp, errClinic, "");
       setFieldError(contactInp, errContact, "");
+      setFieldError(cityInp, errCity, "");
+      setFieldError(chairsInp, errChairs, "");
       if (kvkkChk) kvkkChk.setAttribute("aria-invalid", "false");
       const leadAlt = $("lead-alt");
       if (leadAlt) { leadAlt.hidden = true; leadAlt.textContent = ""; }
@@ -828,7 +851,8 @@
       const clinic = String(f.get("clinic") || "").trim();
       const contact = String(f.get("contact") || "").trim();
       const city = String(f.get("city") || "").trim();
-      const chairs = f.get("chairs") ? Number(f.get("chairs")) : null;
+      const chairsRaw = String(f.get("chairs") || "").trim();
+      const chairs = chairsRaw ? Number(chairsRaw) : null;
       const kvkkOk = Boolean(kvkkChk && kvkkChk.checked);
       const olcumOk = Boolean(olcumChk && olcumChk.checked);
       const yurtDisiOk = Boolean(form.querySelector('[name="yurt_disi_riza"]')?.checked);
@@ -841,6 +865,14 @@
       if (!isValidContact(contact)) {
         setFieldError(contactInp, errContact, "Geçerli bir telefon (en az 10 hane) veya e-posta adresi girin.");
         firstBad = firstBad || contactInp;
+      }
+      if (city && city.length < 2) {
+        setFieldError(cityInp, errCity, "Geçerli bir şehir adı girin.");
+        firstBad = firstBad || cityInp;
+      }
+      if (!isValidChairs(chairsRaw)) {
+        setFieldError(chairsInp, errChairs, "Koltuk sayısı 1 ile 200 arasında tam sayı olmalıdır.");
+        firstBad = firstBad || chairsInp;
       }
       if (firstBad) {
         msg.classList.add("err");
