@@ -1,1 +1,305 @@
-"use strict";(()=>{const o=e=>document.getElementById(e);let c={};try{c=JSON.parse((o("site-config")||{}).textContent||"{}")}catch{c={}}const _=e=>typeof e=="string"&&e.trim()!==""&&!e.trim().startsWith("[");document.querySelectorAll("[data-site]").forEach(e=>{const t=c[e.dataset.site];_(t)&&(e.textContent=t.trim())});const N=()=>{const e=document.querySelector('meta[name="dc-static-demo"]');return!!(e&&e.content==="1")||window.location.protocol==="file:"||/\.github\.io$/i.test(window.location.hostname)},x=(e=>_(e)&&(e.trim().startsWith("https://")||e.trim().startsWith("/")))(c.leadEndpoint)?c.leadEndpoint.trim():N()?"":"/lead",S=(e=>String(e||"").replace(/\D/g,""))(_(c.whatsapp)?c.whatsapp:_(c.phone)?c.phone:""),z=_(c.email)?c.email.trim():"";function D(e,t,i,a){const n=o("lead-alt");if(!n)return;const r="Merhaba, "+e+" i\xE7in DentaCore demosu istiyorum."+(i?" \u015Eehir: "+i+".":"")+(a?" Koltuk say\u0131s\u0131: "+a+".":"")+" \u0130leti\u015Fim: "+t+".";n.textContent="";let u=!1;const f=(y,C)=>{const d=document.createElement("a");d.href=y,d.textContent=C,d.rel="noopener",u&&n.appendChild(document.createTextNode(" \xB7 ")),n.appendChild(d),u=!0};S.length>=10&&f("https://wa.me/"+S+"?text="+encodeURIComponent(r),"WhatsApp ile yaz"),z&&f("mailto:"+z+"?subject="+encodeURIComponent("DentaCore demo talebi")+"&body="+encodeURIComponent(r),"E-posta ile yaz"),u||(n.textContent="\u0130leti\u015Fim kanallar\u0131 bu sayfada hen\xFCz tan\u0131ml\u0131 de\u011Fil."),n.hidden=!1}"serviceWorker"in navigator&&navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{});const g=o("nav-toggle"),k=o("mobile-menu");g&&k&&(g.addEventListener("click",()=>{const e=k.classList.toggle("hidden")===!1;g.setAttribute("aria-expanded",e?"true":"false"),g.setAttribute("aria-label",e?"Men\xFCy\xFC kapat":"Men\xFCy\xFC a\xE7")}),k.querySelectorAll("a").forEach(e=>{e.addEventListener("click",()=>{k.classList.add("hidden"),g.setAttribute("aria-expanded","false"),g.setAttribute("aria-label","Men\xFCy\xFC a\xE7")})}));const h=o("kvkk-open-btn"),s=o("kvkk-dialog"),A=o("kvkk-close-btn");h&&s&&(h.addEventListener("click",()=>{typeof s.showModal=="function"?s.showModal():s.setAttribute("open","")}),A&&A.addEventListener("click",()=>{typeof s.close=="function"?s.close():s.removeAttribute("open"),h.focus()}),s.addEventListener("mousedown",e=>{e.target===s&&(typeof s.close=="function"&&s.close(),h.focus())}));const M={tr:{dir:"ltr",text:"Merhaba, randevu, adres veya \xE7al\u0131\u015Fma saatleri i\xE7in yazabilirsiniz."},en:{dir:"ltr",text:"Hello, welcome to DentaCore Dental Clinic. You can ask about appointments, our address or opening hours."},de:{dir:"ltr",text:"Hallo, willkommen bei DentaCore. Fragen Sie gern nach Terminen, unserer Adresse oder den \xD6ffnungszeiten."},ar:{dir:"rtl",text:"\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643\u0645 \u0641\u064A \u0639\u064A\u0627\u062F\u0629 DentaCore. \u0643\u064A\u0641 \u064A\u0645\u0643\u0646\u0646\u0627 \u0645\u0633\u0627\u0639\u062F\u062A\u0643\u0645\u061F \u064A\u0645\u0643\u0646\u0643\u0645 \u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u0623\u0648 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u0639\u0645\u0644."},ru:{dir:"ltr",text:"\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435, \u0434\u043E\u0431\u0440\u043E \u043F\u043E\u0436\u0430\u043B\u043E\u0432\u0430\u0442\u044C \u0432 \u043A\u043B\u0438\u043D\u0438\u043A\u0443 DentaCore. \u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0437\u0430\u043F\u0438\u0441\u0438, \u0430\u0434\u0440\u0435\u0441\u0435 \u0438\u043B\u0438 \u0447\u0430\u0441\u0430\u0445 \u0440\u0430\u0431\u043E\u0442\u044B."},fr:{dir:"ltr",text:"Bonjour, bienvenue chez DentaCore. Comment pouvons-nous vous aider ? Vous pouvez demander un rendez-vous ou nos horaires."},nl:{dir:"ltr",text:"Hallo, welkom bij DentaCore. Waarmee kunnen wij u helpen? U kunt vragen naar afspraken, adres of openingstijden."},es:{dir:"ltr",text:"Hola, bienvenido a DentaCore. \xBFEn qu\xE9 podemos ayudarle? Puede consultar por citas, direcci\xF3n u horarios."},it:{dir:"ltr",text:"Buongiorno, benvenuti da DentaCore. Come possiamo aiutarvi? Potete chiedere appuntamenti, indirizzo o orari."},fa:{dir:"rtl",text:"\u0633\u0644\u0627\u0645\u060C \u0628\u0647 \u06A9\u0644\u06CC\u0646\u06CC\u06A9 DentaCore \u062E\u0648\u0634 \u0622\u0645\u062F\u06CC\u062F. \u0686\u06AF\u0648\u0646\u0647 \u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u06CC\u0645 \u06A9\u0645\u06A9\u062A\u0627\u0646 \u06A9\u0646\u06CC\u0645\u061F \u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u06CC\u062F \u062F\u0631\u0628\u0627\u0631\u0647 \u0646\u0648\u0628\u062A\u060C \u0622\u062F\u0631\u0633 \u06CC\u0627 \u0633\u0627\u0639\u0627\u062A \u06A9\u0627\u0631\u06CC \u0628\u067E\u0631\u0633\u06CC\u062F."},az:{dir:"ltr",text:"Salam, DentaCore pasiyent x\u0259ttin\u0259 xo\u015F g\u0259lmisiniz. G\xF6r\xFC\u015F, \xFCnvan v\u0259 i\u015F saatlar\u0131 bar\u0259d\u0259 yaza bil\u0259rsiniz."},uk:{dir:"ltr",text:"\u0412\u0456\u0442\u0430\u0454\u043C\u043E \u0443 \u043A\u043B\u0456\u043D\u0456\u0446\u0456 DentaCore. \u0427\u0438\u043C \u043C\u043E\u0436\u0435\u043C\u043E \u0434\u043E\u043F\u043E\u043C\u043E\u0433\u0442\u0438? \u0417\u0430\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043F\u0440\u043E \u0437\u0430\u043F\u0438\u0441, \u0430\u0434\u0440\u0435\u0441\u0443 \u0430\u0431\u043E \u0433\u043E\u0434\u0438\u043D\u0438 \u0440\u043E\u0431\u043E\u0442\u0438."},bg:{dir:"ltr",text:"\u0417\u0434\u0440\u0430\u0432\u0435\u0439\u0442\u0435, \u0434\u043E\u0431\u0440\u0435 \u0434\u043E\u0448\u043B\u0438 \u0432 DentaCore. \u041C\u043E\u0436\u0435\u0442\u0435 \u0434\u0430 \u043F\u043E\u043F\u0438\u0442\u0430\u0442\u0435 \u0437\u0430 \u0447\u0430\u0441, \u0430\u0434\u0440\u0435\u0441 \u0438\u043B\u0438 \u0440\u0430\u0431\u043E\u0442\u043D\u043E \u0432\u0440\u0435\u043C\u0435."},ro:{dir:"ltr",text:"Bun\u0103 ziua, bun venit la DentaCore. Pute\u021Bi \xEEntreba despre program\u0103ri, adres\u0103 sau program."},el:{dir:"ltr",text:"\u0393\u03B5\u03B9\u03B1 \u03C3\u03B1\u03C2, \u03BA\u03B1\u03BB\u03CE\u03C2 \u03AE\u03C1\u03B8\u03B1\u03C4\u03B5 \u03C3\u03C4\u03BF DentaCore. \u03A1\u03C9\u03C4\u03AE\u03C3\u03C4\u03B5 \u03B3\u03B9\u03B1 \u03C1\u03B1\u03BD\u03C4\u03B5\u03B2\u03BF\u03CD, \u03B4\u03B9\u03B5\u03CD\u03B8\u03C5\u03BD\u03C3\u03B7 \u03AE \u03C9\u03C1\u03AC\u03C1\u03B9\u03BF \u03BB\u03B5\u03B9\u03C4\u03BF\u03C5\u03C1\u03B3\u03AF\u03B1\u03C2."},he:{dir:"rtl",text:"\u05E9\u05DC\u05D5\u05DD, \u05D1\u05E8\u05D5\u05DB\u05D9\u05DD \u05D4\u05D1\u05D0\u05D9\u05DD \u05DC\u05DE\u05E8\u05E4\u05D0\u05EA DentaCore. \u05E0\u05D9\u05EA\u05DF \u05DC\u05E9\u05D0\u05D5\u05DC \u05E2\u05DC \u05EA\u05D5\u05E8\u05D9\u05DD, \u05DB\u05EA\u05D5\u05D1\u05EA \u05D0\u05D5 \u05E9\u05E2\u05D5\u05EA \u05E4\u05E2\u05D9\u05DC\u05D5\u05EA."}},b=o("lang-preview"),L=o("lp-code"),E=o("lp-text"),O=Array.from(document.querySelectorAll(".lang-chip"));O.forEach(e=>{e.addEventListener("click",()=>{const t=e.dataset.lang,i=M[t];!i||!b||!L||!E||(O.forEach(a=>{const n=a===e;a.classList.toggle("active",n),a.setAttribute("aria-pressed",n?"true":"false")}),b.setAttribute("dir",i.dir),b.setAttribute("lang",t),L.textContent=t.toUpperCase()+(i.dir==="rtl"?" (sa\u011Fdan sola)":""),E.textContent=i.text)})});function P(){const e=new URLSearchParams(window.location.search||""),t=e.get("utm_source")||"",i=e.get("utm_medium")||"",a=e.get("utm_campaign")||"",n=e.get("source")||t||"website",r=e.get("dc_code")||e.get("campaign_code")||a||"",u=e.get("click_id")||(e.get("gclid")?"gclid:"+e.get("gclid"):"")||(e.get("fbclid")?"fbclid:"+e.get("fbclid"):"")||(e.get("ttclid")?"ttclid:"+e.get("ttclid"):"");return{source:n,utm_source:t,utm_medium:i,utm_campaign:a,campaign_code:r,click_id:u,hasAny:!!(t||i||a||r||u||e.get("source"))}}function I(e){if(!e)return null;try{return JSON.parse(e)}catch{return null}}function T(){const e=P();let t=null,i=null;try{if(t=I(window.localStorage.getItem("dc_first_touch")),i=I(window.sessionStorage.getItem("dc_last_touch")),e.hasAny){const r={source:e.source,utm_source:e.utm_source,utm_medium:e.utm_medium,utm_campaign:e.utm_campaign,campaign_code:e.campaign_code,click_id:e.click_id,ts:new Date().toISOString()};t||(t=r,window.localStorage.setItem("dc_first_touch",JSON.stringify(t))),i=r,window.sessionStorage.setItem("dc_last_touch",JSON.stringify(i))}}catch{}const a=t||e,n=i||t||e;return{source:a.source||n.source||"website",utm_source:n.utm_source||a.utm_source||"",utm_medium:n.utm_medium||a.utm_medium||"",utm_campaign:n.utm_campaign||a.utm_campaign||"",campaign_code:n.campaign_code||a.campaign_code||"",click_id:n.click_id||a.click_id||""}}const m=o("lead"),l=o("lead-msg"),p=o("lead-submit"),v=o("f-olcum");let B=!1;v&&v.addEventListener("change",()=>{if(v.checked){const e=T();!B&&(e.campaign_code||e.utm_source||e.click_id)&&(B=!0,fetch("/api/campaigns/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:"form_start",campaign_code:e.campaign_code,utm_source:e.utm_source,utm_medium:e.utm_medium,utm_campaign:e.utm_campaign,click_id:e.click_id})}).catch(()=>{}))}else try{window.localStorage.removeItem("dc_first_touch"),window.sessionStorage.removeItem("dc_last_touch")}catch{}}),m&&l&&m.addEventListener("submit",async e=>{if(e.preventDefault(),p&&p.disabled)return;l.classList.remove("err"),l.textContent="";const t=o("lead-alt");t&&(t.hidden=!0,t.textContent="");const i=new FormData(m),a=String(i.get("clinic")||"").trim(),n=String(i.get("contact")||"").trim(),r=String(i.get("city")||"").trim(),u=i.get("chairs")?Number(i.get("chairs")):null,f=!!m.querySelector('[name="kvkk_aydinlatma"]')?.checked,y=!!m.querySelector('[name="kvkk_olcum_riza"]')?.checked,C=!!m.querySelector('[name="yurt_disi_riza"]')?.checked;if(a.length<2||n.length<5){l.classList.add("err"),l.textContent="L\xFCtfen klinik ad\u0131n\u0131 ve ge\xE7erli bir telefon veya e-posta girin.";return}if(!f){l.classList.add("err"),l.textContent="L\xFCtfen KVKK ayd\u0131nlatma metnini okudu\u011Funuzu onaylay\u0131n.";return}if(!x){l.textContent="Bu sayfa statik bir demodur ve talebinizi kaydedemez. Bilgilerinizi a\u015Fa\u011F\u0131daki ba\u011Flant\u0131lardan do\u011Frudan g\xF6nderebilirsiniz.",D(a,n,r,u);return}const d=y?T():{source:"website",utm_source:"",utm_medium:"",utm_campaign:"",click_id:"",campaign_code:""},j={clinic:a,contact:n,city:r||null,chairs:u,source:d.source,utm_source:d.utm_source,utm_medium:d.utm_medium,utm_campaign:d.utm_campaign,click_id:d.click_id,campaign_code:d.campaign_code,kvkk_aydinlatma:f,kvkk_olcum_riza:y,yurt_disi_riza:C,website:i.get("website")||null};p&&(p.disabled=!0);try{const w=await fetch(x,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(j)});if(!w.ok)throw new Error("http "+w.status);m.reset(),l.textContent="Talebiniz al\u0131nd\u0131. Ekibimiz en k\u0131sa s\xFCrede sizinle ileti\u015Fime ge\xE7ecek."}catch{l.classList.add("err"),l.textContent="Talebiniz sunucuya ula\u015Fmad\u0131. L\xFCtfen tekrar deneyin ya da bize do\u011Frudan yaz\u0131n.",D(a,n,r,u)}finally{p&&(p.disabled=!1)}})})();
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  // Site ayarları: şirket ve iletişim bilgisi tek yerde (index.html içindeki #site-config).
+  let SITE = {};
+  try { SITE = JSON.parse(($("site-config") || {}).textContent || "{}"); } catch (_) { SITE = {}; }
+  const isFilled = (v) => typeof v === "string" && v.trim() !== "" && !v.trim().startsWith("[");
+  document.querySelectorAll("[data-site]").forEach((el) => {
+    const v = SITE[el.dataset.site];
+    if (isFilled(v)) el.textContent = v.trim();
+  });
+  const isStaticDemo = () => {
+    const m = document.querySelector('meta[name="dc-static-demo"]');
+    return Boolean(m && m.content === "1") || window.location.protocol === "file:" || /\.github\.io$/i.test(window.location.hostname);
+  };
+  const endpointOk = (v) => isFilled(v) && (v.trim().startsWith("https://") || v.trim().startsWith("/"));
+  const LEAD_ENDPOINT = endpointOk(SITE.leadEndpoint) ? SITE.leadEndpoint.trim() : (isStaticDemo() ? "" : "/lead");
+  const onlyDigits = (s) => String(s || "").replace(/\D/g, "");
+  const WA_DIGITS = onlyDigits(isFilled(SITE.whatsapp) ? SITE.whatsapp : (isFilled(SITE.phone) ? SITE.phone : ""));
+  const MAIL_TO = isFilled(SITE.email) ? SITE.email.trim() : "";
+
+  function showLeadFallback(clinic, contact, city, chairs) {
+    const alt = $("lead-alt");
+    if (!alt) return;
+    const text = "Merhaba, " + clinic + " için DentaCore demosu istiyorum."
+      + (city ? " Şehir: " + city + "." : "")
+      + (chairs ? " Koltuk sayısı: " + chairs + "." : "")
+      + " İletişim: " + contact + ".";
+    alt.textContent = "";
+    let any = false;
+    const add = (href, label) => {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      a.rel = "noopener";
+      if (any) alt.appendChild(document.createTextNode(" · "));
+      alt.appendChild(a);
+      any = true;
+    };
+    if (WA_DIGITS.length >= 10) add("https://wa.me/" + WA_DIGITS + "?text=" + encodeURIComponent(text), "WhatsApp ile yaz");
+    if (MAIL_TO) add("mailto:" + MAIL_TO + "?subject=" + encodeURIComponent("DentaCore demo talebi") + "&body=" + encodeURIComponent(text), "E-posta ile yaz");
+    if (!any) alt.textContent = "İletişim kanalları bu sayfada henüz tanımlı değil.";
+    alt.hidden = false;
+  }
+
+  // Service worker kaydı (yalnız statik varlıklar önbelleğe alınır)
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+  }
+
+  // Mobil menü aç/kapa
+  const navToggle = $("nav-toggle");
+  const mobileMenu = $("mobile-menu");
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("hidden") === false;
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Menüyü aç");
+      });
+    });
+  }
+
+  // KVKK tam aydınlatma metni diyaloğu (P2-11)
+  const kvkkOpen = $("kvkk-open-btn");
+  const kvkkDlg = $("kvkk-dialog");
+  const kvkkClose = $("kvkk-close-btn");
+  if (kvkkOpen && kvkkDlg) {
+    kvkkOpen.addEventListener("click", () => {
+      if (typeof kvkkDlg.showModal === "function") kvkkDlg.showModal();
+      else kvkkDlg.setAttribute("open", "");
+    });
+    if (kvkkClose) {
+      kvkkClose.addEventListener("click", () => {
+        if (typeof kvkkDlg.close === "function") kvkkDlg.close();
+        else kvkkDlg.removeAttribute("open");
+        kvkkOpen.focus();
+      });
+    }
+    kvkkDlg.addEventListener("mousedown", (ev) => {
+      if (ev.target === kvkkDlg) {
+        if (typeof kvkkDlg.close === "function") kvkkDlg.close();
+        kvkkOpen.focus();
+      }
+    });
+  }
+
+  // 16 dil önizleme seçicisi (RTL destekli + P2-12 aria-pressed güncellemesi)
+  const LANG_SAMPLES = {
+    tr: { dir: "ltr", text: "Merhaba, randevu, adres veya çalışma saatleri için yazabilirsiniz." },
+    en: { dir: "ltr", text: "Hello, welcome to DentaCore Dental Clinic. You can ask about appointments, our address or opening hours." },
+    de: { dir: "ltr", text: "Hallo, willkommen bei DentaCore. Fragen Sie gern nach Terminen, unserer Adresse oder den Öffnungszeiten." },
+    ar: { dir: "rtl", text: "مرحباً بكم في عيادة DentaCore. كيف يمكننا مساعدتكم؟ يمكنكم السؤال عن المواعيد أو العنوان أو ساعات العمل." },
+    ru: { dir: "ltr", text: "Здравствуйте, добро пожаловать в клинику DentaCore. Спросите о записи, адресе или часах работы." },
+    fr: { dir: "ltr", text: "Bonjour, bienvenue chez DentaCore. Comment pouvons-nous vous aider ? Vous pouvez demander un rendez-vous ou nos horaires." },
+    nl: { dir: "ltr", text: "Hallo, welkom bij DentaCore. Waarmee kunnen wij u helpen? U kunt vragen naar afspraken, adres of openingstijden." },
+    es: { dir: "ltr", text: "Hola, bienvenido a DentaCore. ¿En qué podemos ayudarle? Puede consultar por citas, dirección u horarios." },
+    it: { dir: "ltr", text: "Buongiorno, benvenuti da DentaCore. Come possiamo aiutarvi? Potete chiedere appuntamenti, indirizzo o orari." },
+    fa: { dir: "rtl", text: "سلام، به کلینیک DentaCore خوش آمدید. چگونه می‌توانیم کمکتان کنیم؟ می‌توانید درباره نوبت، آدرس یا ساعات کاری بپرسید." },
+    az: { dir: "ltr", text: "Salam, DentaCore pasiyent xəttinə xoş gəlmisiniz. Görüş, ünvan və iş saatları barədə yaza bilərsiniz." },
+    uk: { dir: "ltr", text: "Вітаємо у клініці DentaCore. Чим можемо допомогти? Запитайте про запис, адресу або години роботи." },
+    bg: { dir: "ltr", text: "Здравейте, добре дошли в DentaCore. Можете да попитате за час, адрес или работно време." },
+    ro: { dir: "ltr", text: "Bună ziua, bun venit la DentaCore. Puteți întreba despre programări, adresă sau program." },
+    el: { dir: "ltr", text: "Γεια σας, καλώς ήρθατε στο DentaCore. Ρωτήστε για ραντεβού, διεύθυνση ή ωράριο λειτουργίας." },
+    he: { dir: "rtl", text: "שלום, ברוכים הבאים למרפאת DentaCore. ניתן לשאול על תורים, כתובת או שעות פעילות." }
+  };
+
+  const langPreview = $("lang-preview");
+  const lpCode = $("lp-code");
+  const lpText = $("lp-text");
+  const langChips = Array.from(document.querySelectorAll(".lang-chip"));
+  langChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const lg = chip.dataset.lang;
+      const sample = LANG_SAMPLES[lg];
+      if (!sample || !langPreview || !lpCode || !lpText) return;
+      langChips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      langPreview.setAttribute("dir", sample.dir);
+      langPreview.setAttribute("lang", lg);
+      lpCode.textContent = lg.toUpperCase() + (sample.dir === "rtl" ? " (sağdan sola)" : "");
+      lpText.textContent = sample.text;
+    });
+  });
+
+  // P2-11: RIZA ÖNCESİ SIFIR İZLEME!
+  // Sayfa yüklenmesinde localStorage/sessionStorage yazılmaz ve /api/campaigns/track atılmaz.
+  // URL UTM/click_id parametreleri yalnızca kullanıcı #f-olcum (kvkk_olcum_riza) rızasını işaretlerse okunur ve gönderilir.
+  function readUrlAttribution() {
+    const urlParams = new URLSearchParams(window.location.search || "");
+    const utmSource = urlParams.get("utm_source") || "";
+    const utmMedium = urlParams.get("utm_medium") || "";
+    const utmCampaign = urlParams.get("utm_campaign") || "";
+    const source = urlParams.get("source") || utmSource || "website";
+    const campaignCode = urlParams.get("dc_code") || urlParams.get("campaign_code") || utmCampaign || "";
+    const clickId = urlParams.get("click_id")
+      || (urlParams.get("gclid") ? "gclid:" + urlParams.get("gclid") : "")
+      || (urlParams.get("fbclid") ? "fbclid:" + urlParams.get("fbclid") : "")
+      || (urlParams.get("ttclid") ? "ttclid:" + urlParams.get("ttclid") : "");
+    return {
+      source,
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
+      campaign_code: campaignCode,
+      click_id: clickId,
+      hasAny: Boolean(utmSource || utmMedium || utmCampaign || campaignCode || clickId || urlParams.get("source")),
+    };
+  }
+
+  function safeParseJSON(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  }
+
+  function resolveConsentedAttribution() {
+    const cur = readUrlAttribution();
+    let firstTouch = null;
+    let lastTouch = null;
+    try {
+      firstTouch = safeParseJSON(window.localStorage.getItem("dc_first_touch"));
+      lastTouch = safeParseJSON(window.sessionStorage.getItem("dc_last_touch"));
+      if (cur.hasAny) {
+        const snap = {
+          source: cur.source,
+          utm_source: cur.utm_source,
+          utm_medium: cur.utm_medium,
+          utm_campaign: cur.utm_campaign,
+          campaign_code: cur.campaign_code,
+          click_id: cur.click_id,
+          ts: new Date().toISOString(),
+        };
+        if (!firstTouch) {
+          firstTouch = snap;
+          window.localStorage.setItem("dc_first_touch", JSON.stringify(firstTouch));
+        }
+        lastTouch = snap;
+        window.sessionStorage.setItem("dc_last_touch", JSON.stringify(lastTouch));
+      }
+    } catch (_) {}
+    const effFirst = firstTouch || cur;
+    const effLast = lastTouch || firstTouch || cur;
+    return {
+      source: effFirst.source || effLast.source || "website",
+      utm_source: effLast.utm_source || effFirst.utm_source || "",
+      utm_medium: effLast.utm_medium || effFirst.utm_medium || "",
+      utm_campaign: effLast.utm_campaign || effFirst.utm_campaign || "",
+      campaign_code: effLast.campaign_code || effFirst.campaign_code || "",
+      click_id: effLast.click_id || effFirst.click_id || "",
+    };
+  }
+
+  const form = $("lead");
+  const msg = $("lead-msg");
+  const submitBtn = $("lead-submit");
+  const olcumChk = $("f-olcum");
+  let consentedTracked = false;
+
+  if (olcumChk) {
+    olcumChk.addEventListener("change", () => {
+      if (olcumChk.checked) {
+        const attr = resolveConsentedAttribution();
+        if (!consentedTracked && (attr.campaign_code || attr.utm_source || attr.click_id)) {
+          consentedTracked = true;
+          fetch("/api/campaigns/track", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              event_type: "form_start",
+              campaign_code: attr.campaign_code,
+              utm_source: attr.utm_source,
+              utm_medium: attr.utm_medium,
+              utm_campaign: attr.utm_campaign,
+              click_id: attr.click_id,
+            }),
+          }).catch(() => {});
+        }
+      } else {
+        try {
+          window.localStorage.removeItem("dc_first_touch");
+          window.sessionStorage.removeItem("dc_last_touch");
+        } catch (_) {}
+      }
+    });
+  }
+
+  if (form && msg) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitBtn && submitBtn.disabled) return;
+      msg.classList.remove("err");
+      msg.textContent = "";
+      const leadAlt = $("lead-alt");
+      if (leadAlt) { leadAlt.hidden = true; leadAlt.textContent = ""; }
+      const f = new FormData(form);
+      const clinic = String(f.get("clinic") || "").trim();
+      const contact = String(f.get("contact") || "").trim();
+      const city = String(f.get("city") || "").trim();
+      const chairs = f.get("chairs") ? Number(f.get("chairs")) : null;
+      const kvkkOk = Boolean(form.querySelector('[name="kvkk_aydinlatma"]')?.checked);
+      const olcumOk = Boolean(form.querySelector('[name="kvkk_olcum_riza"]')?.checked);
+      const yurtDisiOk = Boolean(form.querySelector('[name="yurt_disi_riza"]')?.checked);
+      if (clinic.length < 2 || contact.length < 5) {
+        msg.classList.add("err");
+        msg.textContent = "Lütfen klinik adını ve geçerli bir telefon veya e-posta girin.";
+        return;
+      }
+      if (!kvkkOk) {
+        msg.classList.add("err");
+        msg.textContent = "Lütfen KVKK aydınlatma metnini okuduğunuzu onaylayın.";
+        return;
+      }
+      if (!LEAD_ENDPOINT) {
+        msg.textContent = "Bu sayfa statik bir demodur ve talebinizi kaydedemez. Bilgilerinizi aşağıdaki bağlantılardan doğrudan gönderebilirsiniz.";
+        showLeadFallback(clinic, contact, city, chairs);
+        return;
+      }
+      const attr = olcumOk
+        ? resolveConsentedAttribution()
+        : { source: "website", utm_source: "", utm_medium: "", utm_campaign: "", click_id: "", campaign_code: "" };
+      const body = {
+        clinic,
+        contact,
+        city: city || null,
+        chairs,
+        source: attr.source,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
+        click_id: attr.click_id,
+        campaign_code: attr.campaign_code,
+        kvkk_aydinlatma: kvkkOk,
+        kvkk_olcum_riza: olcumOk,
+        yurt_disi_riza: yurtDisiOk,
+        website: f.get("website") || null,
+      };
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const r = await fetch(LEAD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!r.ok) throw new Error("http " + r.status);
+        form.reset();
+        msg.textContent = "Talebiniz alındı. Ekibimiz en kısa sürede sizinle iletişime geçecek.";
+      } catch (_) {
+        msg.classList.add("err");
+        msg.textContent = "Talebiniz sunucuya ulaşmadı. Lütfen tekrar deneyin ya da bize doğrudan yazın.";
+        showLeadFallback(clinic, contact, city, chairs);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+})();

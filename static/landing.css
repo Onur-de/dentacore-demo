@@ -18,25 +18,34 @@
   --teal-mint: #F0FDF9;
   --teal-border: #99F6E4;
   --teal-ink: #0B5E56;
-  --bg-canvas: #FAFDFC;
+  --bg-canvas: #F4F7F9;
   --bg-surface: #FCFEFD;
-  --bg-subtle: #F1F6F6;
-  --ink: #0E1B2E;
+  --bg-subtle: #EDF2F6;
+  --ink: #111D2B;
   --ink-2: #2D3E52;
-  --muted: #46576B;
+  --muted: #506173;
   --on-dark: #F5F8FC;
   --on-dark-muted: #CBD5E1;
   --on-cta: #F8FCFB;
-  --border: #E2E8F0;
+  --border: #DCE4EA;
   --border-field: #4F686C;
   --border-dark: #1E4468;
   --danger: #B91C1C;
+  --odo-enamel: #F7F3EA;
+  --odo-stroke: #ABA190;
+  --odo-gum: #E5A4AD;
+  --odo-existing: #2563EB;
+  --odo-existing-soft: #DBEAFE;
+  --odo-planned: #DC2626;
+  --odo-planned-soft: #FEE2E2;
   --scrim-modal: rgba(10, 37, 64, 0.56);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-btn: 0 1px 2px rgba(10, 37, 64, 0.08);
-  --shadow-btn-cta: 0 4px 12px rgba(15, 118, 110, 0.22);
+  --shadow-btn-cta: 0 4px 12px rgba(11, 94, 86, 0.24);
+  --shadow-stage: 0 2px 4px rgba(10, 37, 64, 0.04), 0 18px 42px -12px rgba(10, 37, 64, 0.14);
+  --shadow-card: 0 1px 2px rgba(10, 37, 64, 0.04), 0 6px 16px -6px rgba(10, 37, 64, 0.06);
   --space-0: 4px;
   --space-1: 8px;
   --space-2: 16px;
@@ -44,15 +53,16 @@
   --space-4: 32px;
   --space-5: 48px;
   --space-6: 72px;
-  --space-7: 112px;
+  --space-7: 96px;
   --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew", Tahoma, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", Tahoma, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --cta: #0B5E56;
   --cta-hover: #084943;
-  --fs-h1: clamp(2.25rem, 4.6vw, 3.9rem);
-  --fs-h2: clamp(1.7rem, 3vw, 2.5rem);
-  --fs-h3: clamp(1.2rem, 1.8vw, 1.45rem);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fs-h1: clamp(2.15rem, 3.9vw, 3.45rem);
+  --fs-h2: clamp(1.7rem, 3vw, 2.4rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.35rem);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 *, *::before, *::after {
@@ -161,13 +171,88 @@ a { color: inherit; text-decoration: none; }
 .btn-ghost:hover { background: var(--teal-mint); border-color: var(--teal); color: var(--teal-ink); }
 .btn:disabled, button:disabled, input:disabled, [aria-disabled="true"] { opacity: 0.58; cursor: not-allowed; box-shadow: none; transform: none; }
 
-/* Hero */
-.hero { padding: var(--space-6) 0 var(--space-5); background: var(--bg-canvas); border-bottom: 1px solid var(--border); }
-.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); align-items: center; }
-.hero-copy { grid-column: 1 / -1; justify-self: center; text-align: center; max-width: 46rem; min-width: 0; }
-.hero h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-block: 0 var(--space-3); margin-inline: auto; max-width: 20ch; }
-.lead { font-size: 1.2rem; color: var(--ink-2); margin-block: 0 var(--space-4); margin-inline: auto; max-width: 40ch; }
-.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+/* Hero: Asimetrik 5/7 urun vitrini (Linear + Dentally dengesi) */
+.hero { padding: var(--space-6) 0; background: var(--bg-canvas); border-bottom: 1px solid var(--border); min-height: calc(100svh - 70px); display: flex; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-4); align-items: center; }
+.hero-copy { grid-column: span 5; text-align: start; min-width: 0; }
+.hero h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; margin-block: 0 var(--space-3); max-width: 15ch; }
+.lead { font-size: 1.125rem; color: var(--ink-2); margin-block: 0 var(--space-4); max-width: 38ch; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start; }
+
+/* Gercek panel + anatomik odontogram onizleme sahnesi (0 stok foto, 0 inline style) */
+.hero-stage {
+  grid-column: span 7;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  overflow: hidden;
+  min-width: 0;
+}
+.hs-chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 12px var(--space-2);
+  background: var(--navy);
+  color: var(--on-dark-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.hs-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-dark); }
+.hs-title { margin-inline-start: var(--space-1); color: var(--on-dark); }
+.hs-body { display: grid; grid-template-columns: 44px minmax(0, 1fr); min-height: 288px; }
+.hs-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--space-2) 12px;
+  background: var(--navy-deep);
+}
+.hs-nav-item { height: 8px; border-radius: 4px; background: var(--border-dark); }
+.hs-nav-item.is-on { background: var(--teal-mid); }
+.hs-main { display: flex; flex-direction: column; gap: 12px; padding: var(--space-2); background: var(--bg-canvas); min-width: 0; }
+.hs-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
+.hs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.hs-kpi span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+.hs-kpi b { font-size: 1.25rem; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hs-kpi.is-teal b { color: var(--teal); }
+.hs-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-1); flex: 1 1 auto; }
+.hs-list,
+.hs-odo {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  min-width: 0;
+}
+.hs-list { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); }
+.hs-row { display: flex; align-items: center; gap: var(--space-1); padding-block: var(--space-1); border-block-end: 1px solid var(--bg-subtle); }
+.hs-row:last-child { border-block-end: 0; }
+.hs-t { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--navy); }
+.hs-bar { height: 8px; border-radius: 4px; background: var(--bg-subtle); flex: 1 1 auto; }
+.hs-bar.is-w1 { max-inline-size: 72%; }
+.hs-bar.is-w2 { max-inline-size: 88%; }
+.hs-bar.is-w3 { max-inline-size: 60%; }
+.hs-pill { width: 24px; height: 8px; border-radius: 99px; flex: none; margin-inline-start: auto; }
+.hs-pill.is-ok { background: var(--teal-mid); }
+.hs-pill.is-act { background: var(--navy); }
+.hs-pill.is-wait { background: var(--border-field); }
+.hs-odo { display: flex; align-items: center; justify-content: center; }
+.hs-odo-svg { width: 100%; height: auto; display: block; }
+.hs-gum { fill: none; stroke: var(--odo-gum); stroke-width: 2; stroke-linecap: round; }
+.hs-tooth { fill: var(--odo-enamel); stroke: var(--odo-stroke); stroke-width: 1.2; }
+.hs-tooth.is-done { fill: var(--odo-existing-soft); stroke: var(--odo-existing); }
+.hs-tooth.is-plan { fill: var(--odo-planned-soft); stroke: var(--odo-planned); }
+.hs-endo { fill: none; stroke: var(--odo-planned); stroke-width: 1.8; stroke-linecap: round; }
+.hs-mid { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 3; }
 
 /* Bölüm iskeleti */
 .sec { padding: var(--space-7) 0; }
@@ -178,11 +263,39 @@ a { color: inherit; text-decoration: none; }
 .sec-head h2 { margin-bottom: var(--space-2); }
 .sec-head .sec-sub { margin: 0; }
 
-/* Modüller: 2x2 ızgara */
+/* Modüller: 2x2 mimari hairline kartlar */
 .mod-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); }
-.mod { grid-column: span 6; background: var(--bg-subtle); border-radius: var(--radius-lg); padding: var(--space-4); min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.mod h3 { font-size: var(--fs-h3); font-weight: 800; margin: 0; max-width: 24ch; }
+.mod {
+  grid-column: span 6;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+@media (hover: hover) {
+  .mod:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
+}
+.mod-top { display: flex; align-items: center; justify-content: space-between; color: var(--teal); }
+.mod-no { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.mod h3 { font-size: var(--fs-h3); font-weight: 800; margin: 0; max-width: 26ch; }
 .mod p { margin: 0; color: var(--ink-2); max-width: 54ch; }
+
+/* Fiyat kapsam sag kolonu */
+.price-scope { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.scope-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.scope-row strong { color: var(--navy); font-size: 1.02rem; }
+.scope-row span { color: var(--ink-2); font-size: 0.9375rem; }
 
 /* Güvenlik koyu bant */
 .dark-band { background: var(--navy); color: var(--on-dark); }
@@ -276,17 +389,19 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 960px) {
   .g12, .hero-grid, .mod-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  .g12 > *, .hero-copy, .mod { grid-column: 1 / -1; }
+  .g12 > *, .hero-copy, .hero-stage, .mod { grid-column: 1 / -1; }
   .sec { padding: var(--space-6) 0; }
-  .hero { padding: var(--space-5) 0; }
-  .hero-grid { row-gap: var(--space-5); }
-  .hero h1 { max-width: 16ch; }
+  .hero { padding: var(--space-5) 0; min-height: auto; }
+  .hero-grid { row-gap: var(--space-4); }
+  .hero h1 { max-width: 18ch; }
   .plain { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
   .wrap { padding: 0 var(--space-2); }
-  .two-col { grid-template-columns: 1fr; }
+  .two-col, .hs-split { grid-template-columns: 1fr; }
+  .hs-body { grid-template-columns: minmax(0, 1fr); }
+  .hs-rail { display: none; }
   .hero-cta .btn { width: 100%; }
   .btn { white-space: normal; text-align: center; max-width: 100%; }
   .mod { padding: var(--space-3); }
