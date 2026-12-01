@@ -26,6 +26,10 @@ html, body { overflow-x: clip; }
 button:active, a:active { transform: translateY(1px); }</style>
 <link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="stylesheet" href="./static/landing.css">
+<link rel="preload" as="font" href="./static/inter-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="./static/inter-latin-ext.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="./static/jakarta-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="./static/jakarta-latin-ext.woff2" type="font/woff2" crossorigin>
 <script type="application/json" id="site-config">
 {
   "company": "DentaCore Yazılım ve Sağlık Teknolojileri",
@@ -167,18 +171,18 @@ button:active, a:active { transform: translateY(1px); }</style>
     </div>
 
     <div class="wrap">
-      <div class="mod-ribbon" role="list" aria-label="Klinik modülleri">
-        <a class="rb-item is-focus" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="kokpit" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Kokpit</span></a>
-        <a class="rb-item" href="#sc-p360" data-story="hasta360" data-card="sc-p360" data-ipad="randevular" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><span>Hasta 360°</span></a>
-        <a class="rb-item" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="randevular" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Randevu</span></a>
-        <a class="rb-item" href="#sc-odo" data-story="odontogram" data-card="sc-odo" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg><span>Odontogram</span></a>
-        <a class="rb-item" href="#sc-rad" data-story="radyoloji" data-card="sc-rad" data-ipad="klinik" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>Radyoloji</span></a>
-        <a class="rb-item" href="#sc-p360" data-story="finans" data-card="sc-p360" data-ipad="finans" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><span>Finans</span></a>
-        <a class="rb-item" href="#ipad-stage" data-story="finans" data-card="sc-p360" data-ipad="stoklab" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Stok</span></a>
-        <a class="rb-item" href="#ipad-stage" data-story="odontogram" data-card="sc-odo" data-ipad="stoklab" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Lab</span></a>
-        <a class="rb-item" href="#diller" data-story="hasta360" data-card="sc-p360" data-ipad="mesajlar" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Mesajlar</span></a>
-        <a class="rb-item" href="#guvenlik" data-story="kokpit" data-card="sc-rad" data-ipad="mesajlar" role="listitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg><span>Yapay Zekâ</span></a>
-      </div>
+      <nav class="mod-ribbon" aria-label="Klinik modülleri">
+        <a class="rb-item is-focus" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="kokpit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Kokpit</span></a>
+        <a class="rb-item" href="#sc-p360" data-story="hasta360" data-card="sc-p360" data-ipad="randevular"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><span>Hasta 360°</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="kokpit" data-card="sc-p360" data-ipad="randevular"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Randevu</span></a>
+        <a class="rb-item" href="#sc-odo" data-story="odontogram" data-card="sc-odo" data-ipad="klinik"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c-2.5 0-4.5 2-4.5 4.8 0 2.7 1.1 5 2 8.2.5 1.8 1.3 4 2.5 4s1.7-2.2 2.2-4.3c.3-1.2.8-1.7 1.3-1.7s1 .5 1.3 1.7c.5 2.1 1 4.3 2.2 4.3s2-2.2 2.5-4c.9-3.2 2-5.5 2-8.2 0-2.8-2-4.8-4.5-4.8-1.4 0-2.5.7-3.5 1.2-1-.5-2.1-1.2-3.5-1.2z"/></svg><span>Odontogram</span></a>
+        <a class="rb-item" href="#sc-rad" data-story="radyoloji" data-card="sc-rad" data-ipad="klinik"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>Radyoloji</span></a>
+        <a class="rb-item" href="#sc-p360" data-story="finans" data-card="sc-p360" data-ipad="finans"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><span>Finans</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="finans" data-card="sc-p360" data-ipad="stoklab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Stok</span></a>
+        <a class="rb-item" href="#ipad-stage" data-story="odontogram" data-card="sc-odo" data-ipad="stoklab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Lab</span></a>
+        <a class="rb-item" href="#diller" data-story="hasta360" data-card="sc-p360" data-ipad="mesajlar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Mesajlar</span></a>
+        <a class="rb-item" href="#guvenlik" data-story="kokpit" data-card="sc-rad" data-ipad="mesajlar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg><span>Yapay Zekâ</span></a>
+      </nav>
     </div>
   </section>
 
@@ -251,7 +255,7 @@ button:active, a:active { transform: translateY(1px); }</style>
           </div>
           <div class="odo-split">
             <div class="odo-arch-box">
-              <img src="./static/landing-odontogram.webp" alt="3D anatomik diş şeması önizlemesi" width="1080" height="518" loading="lazy" decoding="async">
+              <img src="./static/landing-odontogram.webp" alt="3D anatomik diş şeması önizlemesi" width="720" height="345" loading="lazy" decoding="async">
               <button type="button" class="odo-pin pin-14" data-tooth="14" aria-label="Diş 14: Zirkonyum Kuron" aria-pressed="false">14</button>
               <button type="button" class="odo-pin pin-25" data-tooth="25" aria-label="Diş 25: Kanal Tedavisi" aria-pressed="false">25</button>
               <button type="button" class="odo-pin pin-45 is-sel" data-tooth="45" aria-label="Diş 45: Titanyum İmplant" aria-pressed="true">45</button>
