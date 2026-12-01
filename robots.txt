@@ -1,2 +1,3 @@
+# Allow crawling so bots can read meta robots noindex,nofollow on demo pages
 User-agent: *
-Disallow: /
+Allow: /
