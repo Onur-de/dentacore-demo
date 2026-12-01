@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DentaCore Tasarım Konsepti #09: Chairside iPad Pro Touch OS. 13 sekmenin tamamı canlı tıklanabilir klinik arayüz sunumu.">
+  <title>DentaCore Tasarım #09 · Chairside iPad Pro Touch OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>/* Hallmark sloplint target: DentaCore 20 Etkilesimli Tasarim Sunumu #09 */
+:root {
+  --rib-bg: #0B1523; --rib-ink: #F1F6FC; --rib-muted: #9BB4CE; --rib-line: rgba(255,255,255,0.10);
+  --rib-btn: rgba(255,255,255,0.08); --rib-btn-hi: rgba(255,255,255,0.18); --rib-ac: #07746B;
+  --bg: #F2F6FB; --surface: #FCFEFF; --surface2: #E9F1F9; --border: #D7E3F0;
+  --ink: #0F263D; --ink2: #2E4761; --muted: #4F667E;
+  --nav-bg: #0F263D; --nav-box: #1B3A5A; --nav-ink: #F2F7FC; --nav-muted: #9EB6CE; --nav-border: rgba(255,255,255,0.12);
+  --accent: #08756B; --accent-hi: #065E56; --accent-soft: #DFF7F4; --accent-ink: #075E56; --on-accent: #F7FEFD;
+  --accent2: #0369A1; --accent2-soft: #E0F2FE; --accent2-ink: #075985;
+  --ok-bg: #DCFCE7; --ok-ink: #15803D; --warn-bg: #FEF3C7; --warn-ink: #92400E;
+  --bad-bg: #FEE2E2; --bad-ink: #B91C1C; --violet-bg: #EDE9FE; --violet-ink: #6D28D9;
+  --radius: 18px; --radius-sm: 12px; --shadow: 0 4px 16px rgba(15,38,61,0.06);
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-display: 'Plus Jakarta Sans', system-ui, sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { text-align: end; }
+.w-full { width: 100%; }
+.muted-txt { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+.txt-bad { color: var(--bad-ink); font-style: normal; font-weight: 600; }
+
+/* Sunum Ustu Gezinme Seridi */
+.pres-ribbon {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--rib-bg); color: var(--rib-ink); border-bottom: 1px solid var(--rib-line);
+  font-size: 12.5px;
+}
+.pres-left, .pres-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pres-home { padding: 4px 12px; border-radius: 8px; background: var(--rib-btn); font-weight: 650; }
+.pres-home:hover { background: var(--rib-btn-hi); }
+.pres-badge { padding: 4px 12px; border-radius: 6px; background: var(--rib-ac); color: var(--rib-ink); font-weight: 700; font-size: 11.5px; }
+.pres-sub { color: var(--rib-muted); }
+.pres-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 8px;
+  border: 1px solid var(--rib-btn-hi); background: var(--rib-btn); color: var(--rib-ink); font-weight: 600; font-size: 12px;
+}
+.pres-btn:hover, .pres-btn.on { background: var(--rib-ac); border-color: var(--rib-ac); color: var(--rib-ink); }
+button:active, .pres-btn:active, .pres-home:active { transform: translateY(1px); }
+button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+.spec-drawer { padding: 16px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.spec-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1380px; margin: 0 auto; }
+.spec-drawer h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; color: var(--ink); text-wrap: balance; }
+.spec-drawer p { margin: 0 0 8px; color: var(--ink2); font-size: 13px; }
+.swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tok-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); font-size: 11.5px; }
+.tok-chip i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--border); display: inline-block; }
+.tok-chip code { font-family: var(--font-mono); color: var(--muted); }
+
+/* 6 Farkli Yerlesim Mimarisi */
+.workspace { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100dvh - 46px); }
+.workspace.arch-rail { grid-template-columns: 68px minmax(0, 1fr); }
+.workspace.arch-topnav, .workspace.arch-ipad { grid-template-columns: minmax(0, 1fr); }
+.workspace.arch-editorial { grid-template-columns: 244px minmax(0, 1fr); }
+
+.sidebar {
+  background: var(--nav-bg); color: var(--nav-ink); border-inline-end: 1px solid var(--nav-border);
+  display: flex; flex-direction: column; padding: 14px 10px; gap: 10px;
+}
+.arch-rail .sidebar { padding: 12px 8px; align-items: center; }
+.arch-rail .brand-lock div, .arch-rail .nav-lbl, .arch-rail .nav-badge, .arch-rail .side-foot div { display: none; }
+.arch-rail .nav-btn { justify-content: center; width: 46px; height: 46px; padding: 0; }
+.brand-lock { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
+.brand-lock strong { display: block; font-family: var(--font-display); font-size: 16px; line-height: 1.1; }
+.brand-lock small { display: block; font-size: 11px; color: var(--nav-muted); }
+.side-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.nav-btn {
+  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--nav-muted); font-weight: 550; font-size: 13px; text-align: start;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.nav-btn:hover { background: var(--nav-box); color: var(--nav-ink); }
+.nav-btn.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.nav-idx { font-family: var(--font-mono); font-size: 11px; opacity: 0.65; }
+.nav-badge { margin-inline-start: auto; padding: 1px 7px; border-radius: 6px; background: var(--accent2); color: #FFFFFF; font-size: 11px; font-weight: 700; }
+.side-foot { display: flex; align-items: center; gap: 10px; padding: 10px 8px 4px; border-top: 1px solid var(--nav-border); }
+.side-foot strong { display: block; font-size: 12.5px; color: var(--nav-ink); }
+.side-foot small { display: block; font-size: 11px; color: var(--nav-muted); }
+
+/* Top-Nav & iPad Architecture */
+.top-nav-strip {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 10px 18px;
+  background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); backdrop-filter: blur(14px);
+}
+.top-nav-strip .nav-btn { white-space: nowrap; flex: none; padding: 8px 12px; }
+.arch-ipad .top-nav-strip {
+  position: sticky; bottom: 0; order: 3; z-index: 30; border-top: 1px solid var(--nav-border); border-bottom: 0;
+  padding: 10px 14px; justify-content: flex-start;
+}
+.arch-ipad .top-nav-strip .nav-btn { min-height: 48px; padding: 10px 14px; font-size: 13.5px; }
+.arch-ipad .ws-col { display: flex; flex-direction: column; }
+
+.ws-col { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 20px;
+  background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); flex-wrap: wrap;
+}
+.tb-date { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13.5px; }
+.tb-today { padding: 3px 9px; border-radius: 7px; background: var(--surface2); border: 1px solid var(--border); font-size: 12px; font-weight: 650; }
+.tb-search {
+  flex: 1 1 260px; max-width: 440px; display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+}
+.tb-search input { border: 0; background: transparent; width: 100%; outline: none; font-size: 13px; color: var(--ink); }
+.tb-search kbd { padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+.tb-right { display: flex; align-items: center; gap: 10px; }
+.clinic-pill strong { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.1; }
+.clinic-pill small { display: block; font-size: 11px; color: var(--muted); }
+.led-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 7px; background: var(--surface2); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; }
+.led-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block; }
+
+.ws-main { padding: 16px 20px 36px; display: flex; flex-direction: column; gap: 14px; max-width: 1560px; width: 100%; margin: 0 auto; }
+
+/* Ortak Paneller, KPI, Butonlar & Rozetler */
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; min-width: 0;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.panel-head h3 { margin: 0; font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.arch-editorial .panel-head h3 { font-size: 19px; font-weight: 600; }
+.sec-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sec-bar h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 750; color: var(--ink); letter-spacing: -0.02em; text-wrap: balance; }
+.arch-editorial .sec-bar h2 { font-size: 28px; font-weight: 500; }
+.sec-bar p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+.top-strip { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr); gap: 12px; }
+.kpi-row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kpi-tile {
+  display: flex; align-items: center; gap: 8px; padding: 12px; text-align: start; min-width: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.kpi-tile > div { min-width: 0; flex: 1; }
+.kpi-tile:hover { transform: translateY(-1px); border-color: var(--accent); }
+.kpi-ic { width: 34px; height: 34px; border-radius: var(--radius-sm); display: grid; place-items: center; flex: none; }
+.ic-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.ic-ac { background: var(--accent-soft); color: var(--accent-ink); }
+.ic-vi { background: var(--violet-bg); color: var(--violet-ink); }
+.ic-in { background: var(--accent2-soft); color: var(--accent2-ink); }
+.kpi-tile small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-tile strong { display: block; font-family: var(--font-display); font-size: clamp(15px, 1.25vw, 19px); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.arch-editorial .kpi-tile strong { font-size: clamp(17px, 1.45vw, 22px); font-weight: 600; }
+.kpi-tile em { font-style: normal; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.qa-row6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.qa-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 6px;
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 11.5px; font-weight: 700; text-align: center; transition: transform 0.12s ease;
+}
+.qa-tile:hover { transform: translateY(-1px); }
+
+.bento-3 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.bento-mid { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.split-2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 14px; align-items: start; }
+.split-wide { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: 14px; align-items: start; }
+.kanban-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.inbox-3 { display: grid; grid-template-columns: 270px minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+.stack-md { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.stack-sm { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stack-xs { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+
+.btn-solid {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 8px 14px;
+  border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 13px;
+}
+.btn-solid:hover { background: var(--accent-hi); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-weight: 650; font-size: 12.5px;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.btn-xs {
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--surface2); color: var(--ink2); font-size: 11.5px; font-weight: 650;
+}
+.btn-xs.on-ac { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.link-btn { border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; font-size: 12px; padding: 2px 4px; }
+.ico-btn { width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface2); color: var(--ink); display: grid; place-items: center; }
+
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.p-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.p-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.p-bad { background: var(--bad-bg); color: var(--bad-ink); }
+.p-info { background: var(--accent2-soft); color: var(--accent2-ink); }
+.p-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.p-muted { background: var(--surface2); color: var(--muted); }
+.pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 11.5px; flex: none; }
+.ava-xs { width: 24px; height: 24px; font-size: 10px; }
+.ava-lg { width: 46px; height: 46px; font-size: 15px; }
+.av-1 { background: #CCFBF1; color: #0F766E; }
+.av-2 { background: #DBEAFE; color: #1D4ED8; }
+.av-3 { background: #FCE7F3; color: #BE185D; }
+.av-4 { background: #FEF3C7; color: #B45309; }
+.av-5 { background: #EDE9FE; color: #6D28D9; }
+
+/* Kokpit Zaman Cizelgesi, Odalar, Bekleyenler */
+.seg-mini { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: var(--surface2); border: 1px solid var(--border); }
+.seg-mini button { border: 0; background: transparent; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.seg-mini button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.tl-list { display: flex; flex-direction: column; gap: 8px; }
+.tl-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: center; cursor: pointer; }
+.tl-hr { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.tl-card {
+  display: grid; grid-template-columns: 4px 32px minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface2);
+}
+.tl-item.selected .tl-card { border-color: var(--accent); background: var(--accent-soft); }
+.tl-rail { width: 4px; height: 32px; border-radius: 4px; background: var(--accent); }
+.tl-card.tone-info .tl-rail { background: var(--accent2); }
+.tl-card.tone-ok .tl-rail { background: #16A34A; }
+.tl-who strong, .tl-doc span { display: block; font-size: 13px; color: var(--ink); line-height: 1.2; }
+.tl-who small, .tl-doc small { display: block; font-size: 11.5px; color: var(--muted); }
+.tl-doc { text-align: end; }
+
+.room-3x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.room-box {
+  display: flex; align-items: flex-start; gap: 4px; padding: 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); text-align: start; background: var(--surface2); min-width: 0;
+}
+.room-box > div { min-width: 0; flex: 1; }
+.room-box.tone-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.room-box.tone-bad { background: var(--bad-bg); color: var(--bad-ink); }
+.room-box.tone-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.room-box.tone-info { background: var(--accent2-soft); color: var(--accent2-ink); }
+.room-box strong { display: block; font-size: 11.25px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-box em { display: block; font-style: normal; font-size: 10.75px; font-weight: 700; }
+.room-box small { display: block; font-size: 10px; opacity: 0.84; }
+
+.mini-tbl, .data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mini-tbl th, .data-tbl th { text-align: start; padding: 8px; font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--border); font-weight: 650; }
+.mini-tbl td, .data-tbl td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.mini-tbl tr.selected td, .data-tbl tr.selected td { background: var(--accent-soft); }
+.mini-tbl tbody tr, .data-tbl tbody tr { cursor: pointer; }
+.who-cell { display: flex; align-items: center; gap: 8px; }
+.who-cell small, .mono-col small { display: block; font-size: 11px; color: var(--muted); }
+.al-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12.5px; }
+.al-row > div { flex: 1; min-width: 0; }
+.al-row > div strong { display: block; line-height: 1.25; }
+.al-row > div small { display: block; margin-inline-start: 0; margin-top: 2px; font-size: 11.5px; white-space: normal; }
+.al-row > small { margin-inline-start: auto; font-size: 11px; opacity: 0.85; white-space: nowrap; }
+
+/* Hasta 360 Karti & Mini Odontogram */
+.p360-who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.p360-who-meta { flex: 1; min-width: 0; }
+.p360-who-meta strong { display: block; font-family: var(--font-display); font-size: 17px; color: var(--ink); }
+.p360-who-meta span { display: inline-block; font-size: 12px; color: var(--muted); margin-inline-end: 8px; }
+.p360-acts { display: flex; gap: 8px; }
+.u-tabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.u-tab { border: 0; background: transparent; padding: 4px 0 8px; font-size: 11.75px; font-weight: 650; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.u-tab.active { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.p360-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.p360-box { padding: 12px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); }
+.p360-box h4, .p360-box h5 { margin: 0 0 8px; font-size: 12px; color: var(--ink); }
+.p360-line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); margin-bottom: 4px; }
+.p360-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p360-sec { margin-bottom: 12px; }
+.sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 6px; }
+.plan-item { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); margin-bottom: 7px; }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+.plan-top span { display: inline-flex; align-items: center; gap: 5px; }
+.plan-st { color: var(--accent-ink); font-weight: 700; font-size: 11.5px; }
+.prog-track { height: 7px; border-radius: 5px; background: var(--border); overflow: hidden; }
+.prog-fill { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.prog-fill.f2 { background: var(--accent2); }
+.prog-fill.f3 { background: #16A34A; }
+.p360-foot { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.p360-foot-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); }
+.sub-row strong { display: block; font-size: 13px; color: var(--ink); }
+.sub-row small { display: block; font-size: 11.5px; color: var(--muted); }
+.big-num { font-family: var(--font-mono); font-size: 18px; color: var(--ink); }
+
+.mini-odo { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); }
+.mt-row { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+.mt-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mt-n { font-style: normal; font-family: var(--font-mono); font-size: 9px; color: var(--muted); }
+.mt-sh { width: 100%; height: 18px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); display: block; }
+.mt-cell.st-filling .mt-sh, .odo-btn.st-filling .tooth-glyph { background: #3B82F6; border-color: #1D4ED8; }
+.mt-cell.st-canal .mt-sh, .odo-btn.st-canal .tooth-glyph { background: #EF4444; border-color: #B91C1C; }
+.mt-cell.st-implant .mt-sh, .odo-btn.st-implant .tooth-glyph { background: #0EA5E9; border-color: #0369A1; }
+.mt-cell.st-crown .mt-sh, .odo-btn.st-crown .tooth-glyph { background: #14B8A6; border-color: #0F766E; }
+.mt-cell.st-caries .mt-sh, .odo-btn.st-caries .tooth-glyph { background: #F59E0B; border-color: #B45309; }
+.mt-cell.st-planned .mt-sh, .odo-btn.st-planned .tooth-glyph { background: var(--surface2); border: 1.5px dashed var(--accent); }
+.odo-leg { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-inline-end: 4px; vertical-align: -1px; }
+.sw-fill { background: #3B82F6; } .sw-canal { background: #EF4444; } .sw-imp { background: #0EA5E9; } .sw-crown { background: #14B8A6; } .sw-caries { background: #F59E0B; } .sw-plan { border: 1.5px dashed var(--accent); }
+
+/* 32 Dis Tam Etkilesimli Odontogram */
+.odo-board { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); overflow-x: auto; }
+.odo-arch-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: center; }
+.odo-16 { display: grid; grid-template-columns: repeat(16, minmax(30px, 1fr)); gap: 5px; }
+.odo-midline { height: 1px; border-bottom: 1px dashed var(--border); }
+.odo-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+.odo-btn.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.odo-btn em { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink2); }
+.tooth-glyph { width: 18px; height: 28px; border-radius: 6px 6px 8px 8px; background: var(--surface2); border: 1.5px solid var(--border); display: block; }
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+.st-pick { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); font-weight: 650; font-size: 12.5px; text-align: start; }
+.st-pick.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.perio-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.perio-6 span { padding: 6px 4px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.perio-6 b { display: block; font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+
+/* Takvim Matrisi, Kanban, Toolbar, Grafikler, Radyoloji, Inbox */
+.table-scroll { overflow-x: auto; }
+.cal-matrix { width: 100%; border-collapse: collapse; min-width: 680px; }
+.cal-matrix th { padding: 9px 10px; background: var(--surface2); border-bottom: 1px solid var(--border); text-align: start; font-size: 12px; color: var(--ink); }
+.cal-matrix td { padding: 6px; border-bottom: 1px solid var(--border); border-inline-end: 1px solid var(--border); vertical-align: top; }
+.hr-col { width: 64px; color: var(--muted); font-size: 12px; }
+.cal-block { width: 100%; text-align: start; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent-soft); display: flex; flex-direction: column; gap: 2px; }
+.cal-block strong { font-size: 12.5px; color: var(--ink); }
+.cal-block span { font-size: 11.5px; color: var(--ink2); }
+.cal-block small { font-size: 10.5px; color: var(--muted); }
+.cal-empty { width: 100%; min-height: 46px; border: 1px dashed var(--border); border-radius: 8px; background: transparent; color: var(--muted); font-size: 11.5px; }
+.cal-empty:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+.toolbar-card { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; }
+.txt-in, .sel-in { min-height: 38px; padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface2); color: var(--ink); }
+.toolbar-card .txt-in { flex: 1 1 200px; }
+.k-card { padding: 12px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); }
+.k-card strong { display: block; font-size: 13px; color: var(--ink); }
+.k-card p { margin: 4px 0 8px; font-size: 12px; color: var(--ink2); }
+.k-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+
+.svg-chart { width: 100%; height: 165px; display: block; }
+.ch-bar { fill: var(--accent2); opacity: 0.72; }
+.ch-bar.hi { fill: var(--accent); opacity: 1; }
+.ch-val { font-size: 11px; fill: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+.ch-lbl { font-size: 11px; fill: var(--muted); }
+
+.heat-grid { display: flex; flex-direction: column; gap: 6px; }
+.heat-row { display: grid; grid-template-columns: 48px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.heat-row.head span { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.h-cell { text-align: center; padding: 8px 4px; border-radius: 7px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.h-hi { background: var(--accent); color: var(--on-accent); }
+.h-mid { background: var(--accent-soft); color: var(--accent-ink); }
+.h-lo { background: var(--surface2); color: var(--muted); }
+
+.rad-dark-panel { background: #070E1B; color: #EFF6FF; border: 1px solid rgba(148,184,230,0.22); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rad-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dark-seg { background: #101D33; border-color: rgba(148,184,230,0.20); }
+.dark-seg button { color: #9BB4CE; }
+.dark-seg button.on { background: #22D3EE; color: #051624; }
+.rad-btns { display: flex; gap: 6px; }
+.rad-svg-big { width: 100%; height: 245px; display: block; }
+.rad-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rad-sliders label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #A6C0DC; }
+
+.conv-btn { width: 100%; display: flex; align-items: center; gap: 9px; padding: 9px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; text-align: start; margin-bottom: 5px; }
+.conv-btn.on { background: var(--accent-soft); border-color: var(--accent); }
+.conv-meta { flex: 1; min-width: 0; }
+.conv-meta strong { display: block; font-size: 13px; color: var(--ink); }
+.conv-meta small { display: block; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-feed { display: flex; flex-direction: column; gap: 8px; min-height: 220px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface2); margin-bottom: 10px; }
+.bubble { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
+.bubble.in { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+.bubble.out { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.bubble small { display: block; font-size: 10.5px; opacity: 0.78; margin-top: 4px; }
+.ai-drafts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 650; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form .txt-in { flex: 1; }
+
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.tk-bg { background: var(--bg); } .tk-sf { background: var(--surface); } .tk-nv { background: var(--nav-bg); }
+.tk-ac { background: var(--accent); } .tk-a2 { background: var(--accent2); } .tk-in { background: var(--ink); }
+.pw-10 { width: 10%; } .pw-15 { width: 15%; } .pw-20 { width: 20%; } .pw-25 { width: 25%; } .pw-30 { width: 30%; }
+.pw-35 { width: 35%; } .pw-40 { width: 40%; } .pw-45 { width: 45%; } .pw-50 { width: 50%; } .pw-55 { width: 55%; }
+.pw-60 { width: 60%; } .pw-65 { width: 65%; } .pw-70 { width: 70%; } .pw-75 { width: 75%; } .pw-80 { width: 80%; }
+.pw-85 { width: 85%; } .pw-90 { width: 90%; } .pw-95 { width: 95%; } .pw-100 { width: 100%; }
+.rad-stage.f-hi-c { filter: contrast(1.42); }
+.rad-stage.f-lo-c { filter: contrast(0.82); }
+.rad-stage.f-hi-b { filter: brightness(1.24); }
+.rad-stage.f-inv { filter: invert(0.92) contrast(1.12); }
+
+.dc-toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 90;
+  padding: 10px 16px; border-radius: 10px; background: #0F1E32; color: #FFFFFF; font-weight: 650; font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.dc-toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1260px) {
+  .top-strip, .bento-3, .split-2, .split-wide, .inbox-3 { grid-template-columns: minmax(0, 1fr); }
+  .kanban-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .workspace, .workspace.arch-rail, .workspace.arch-editorial { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { flex-direction: row; overflow-x: auto; padding: 8px; border-inline-end: 0; border-bottom: 1px solid var(--nav-border); }
+  .brand-lock, .side-foot { display: none; }
+  .side-nav { flex-direction: row; }
+  .nav-btn { white-space: nowrap; flex: none; }
+  .kpi-row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qa-row6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spec-cols, .kanban-4 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ws-main { padding: 12px 12px 32px; }
+  .room-3x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p360-grid2, .rad-sliders { grid-template-columns: minmax(0, 1fr); }
+  .tl-card { grid-template-columns: 4px 28px minmax(0, 1fr) auto; }
+  .tl-doc { display: none; }
+  .tb-search kbd, .pres-sub { display: none; }
+}
+</style>
+</head>
+<body>
+  <div id="app-root"></div>
+  <script>window.__DC_CONCEPT__ = {"num": "09", "name": "Chairside iPad Pro Touch OS", "subtitle": "Koltuk Başı Eldiven Ergonomisi · 52px+ Dokunmatik Dock", "arch": "arch-ipad", "arch_label": "iPad Alt Dokunmatik Dock + Dev Hedefler", "tagline": "Ünit başında tablet kullanan hekim ve asistanlar için başparmak bölgesine odaklı dokunmatik işletim sistemi.", "signature": "Altta sabit başparmak dokunmatik barı, 52px eldiven uyumlu tuşlar, tek dokunuşla diş ve koltuk güncelleme.", "repos": ["DentalTap iPad", "ZoliQua/React-Advanced-Odontogram", "emilkowalski/vaul"], "font_body": "'Plus Jakarta Sans', system-ui, sans-serif", "font_display": "'Plus Jakarta Sans', system-ui, sans-serif", "tokens": {"bg": "#F2F6FB", "surface": "#FCFEFF", "surface2": "#E9F1F9", "border": "#D7E3F0", "ink": "#0F263D", "ink2": "#2E4761", "muted": "#4F667E", "nav_bg": "#0F263D", "nav_box": "#1B3A5A", "nav_ink": "#F2F7FC", "nav_muted": "#9EB6CE", "nav_border": "rgba(255,255,255,0.12)", "accent": "#08756B", "accent_hi": "#065E56", "accent_soft": "#DFF7F4", "accent_ink": "#075E56", "on_accent": "#F7FEFD", "accent2": "#0369A1", "accent2_soft": "#E0F2FE", "accent2_ink": "#075985", "ok_bg": "#DCFCE7", "ok_ink": "#15803D", "warn_bg": "#FEF3C7", "warn_ink": "#92400E", "bad_bg": "#FEE2E2", "bad_ink": "#B91C1C", "violet_bg": "#EDE9FE", "violet_ink": "#6D28D9", "radius": "18px", "radius_sm": "12px", "shadow": "0 4px 16px rgba(15,38,61,0.06)", "is_dark": false}, "prev": "08_kyoto_ma_zen_sanctuary.html", "next": "10_sapphire_luxury_implantology.html"};</script>
+  <script>
+(function(){
+  "use strict";
+  const CFG = window.__DC_CONCEPT__;
+  const TABS = [
+    ["overview", "Kokpit", "home", "01"],
+    ["calendar", "Randevular", "cal", "02"],
+    ["patients", "Hastalar", "users", "03"],
+    ["clinical", "Klinik & Odontogram", "tooth", "04"],
+    ["treatments", "Tedaviler", "implant", "05"],
+    ["kasa", "Finans & Kasa", "coins", "06"],
+    ["stock", "Stok & Sarf", "flask", "07"],
+    ["lab", "Laboratuvar", "box", "08"],
+    ["radiology", "Radyoloji", "xray", "09"],
+    ["analytics", "Raporlar", "chart", "10"],
+    ["messages", "Mesajlaşma", "msg", "11", 3],
+    ["documents", "Belgeler", "file", "12"],
+    ["settings", "Ayarlar", "cog", "13"],
+  ];
+
+  const ICONS = {
+    home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    tooth: '<path d="M7 3c-2.2 0-4 1.8-4 4.2 0 2.5.9 4.5 1.8 7.5.7 2.4 1.2 6.3 2.5 6.3 1.1 0 1.4-2.8 2.2-5 .3-.8 1.2-.8 1.5 0 .8 2.2 1.1 5 2.2 5 1.3 0 1.8-3.9 2.5-6.3.9-3 1.8-5 1.8-7.5C17.5 4.8 15.7 3 13.5 3c-1.4 0-2.4.7-3.25 1.2C9.4 3.7 8.4 3 7 3z"/>',
+    implant: '<rect x="7" y="3" width="10" height="5" rx="2"/><path d="M8 8h8l-1.5 13h-5L8 8zM8 12h8M8.5 15.5h7M9 19h6"/>',
+    coins: '<ellipse cx="10" cy="7" rx="6" ry="3"/><path d="M4 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M4 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
+    box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5M12 22V12"/>',
+    xray: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M7 13h10M9 17h6"/>',
+    chart: '<path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/>',
+    msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>',
+    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.9a16 16 0 0 0 4 4l1.26-1.22a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    chair: '<path d="M5 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/><path d="M4 10h14a2 2 0 0 1 2 2v3H4v-5z"/><path d="M8 15v5M16 15v5M6 20h12"/>',
+    spark: '<path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  };
+  const ic = (k, cls="") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.home}</svg>`;
+
+  const PATIENTS = [
+    { id:1, code:"H-1024", name:"Ayşe Yılmaz", age:34, phone:"+90 532 468 71 90", email:"ayse.yilmaz@gmail.com", city:"Bursa, Nilüfer", status:"Aktif Hasta", balance:4500, allergy:"Penisilin Alerjisi", conds:["Hipertansiyon","Diyabet (Tip 2)"], doctor:"Dr. Onur Demir", chair:"Koltuk 1", time:"09:30", proc:"Kanal Tedavisi", apStatus:"Devam Ediyor", apTone:"ok", plans:[{t:"Kanal Tedavisi",d:"Diş 36",p:60,s:"Devam Ediyor (%60)"},{t:"İmplant",d:"Diş 46",p:15,s:"Planlandı (15 Ara 2026)"}], teeth:{36:"canal",46:"implant",16:"filling",26:"filling",24:"planned"} },
+    { id:2, code:"H-1025", name:"Mehmet Kaya", age:45, phone:"+90 533 214 66 12", email:"mehmet.kaya@example.com", city:"Bursa, Osmangazi", status:"Aktif Hasta", balance:8200, allergy:"", conds:["Kan Sulandırıcı"], doctor:"Dr. Onur Demir", chair:"Koltuk 2", time:"10:30", proc:"İmplant Konsültasyonu", apStatus:"Beklemede", apTone:"info", plans:[{t:"İmplant Konsültasyonu",d:"Diş 46",p:40,s:"Devam Ediyor (%40)"}], teeth:{46:"implant",14:"crown",37:"planned"} },
+    { id:3, code:"H-1026", name:"Elif Demir", age:29, phone:"+90 542 819 33 45", email:"elif.demir@example.com", city:"Bursa, Nilüfer", status:"Aktif Hasta", balance:0, allergy:"", conds:[], doctor:"Dr. Ayşe Polat", chair:"Koltuk 1", time:"11:30", proc:"Kompozit Dolgu (2 Diş)", apStatus:"Hazır", apTone:"accent", plans:[{t:"Kompozit Dolgu",d:"Diş 16, 26",p:80,s:"Devam Ediyor (%80)"}], teeth:{16:"filling",26:"planned"} },
+    { id:4, code:"H-1027", name:"Can Arslan", age:38, phone:"+90 535 771 20 88", email:"can.arslan@example.com", city:"Bursa, Mudanya", status:"Aktif Hasta", balance:0, allergy:"", conds:[], doctor:"Dt. Burak Yıldız", chair:"Koltuk 3", time:"12:30", proc:"Diş Taşı Temizliği", apStatus:"Tamamlandı", apTone:"ok", plans:[{t:"Diş Taşı Temizliği",d:"Tüm Ark",p:100,s:"Tamamlandı (%100)"}], teeth:{11:"healthy",21:"healthy"} },
+    { id:5, code:"H-1028", name:"Zeynep Kara", age:31, phone:"+90 530 412 90 15", email:"zeynep.kara@example.com", city:"Bursa, Nilüfer", status:"Aktif Hasta", balance:12000, allergy:"", conds:[], doctor:"Dr. Onur Demir", chair:"Koltuk 2", time:"14:30", proc:"Zirkonyum Kuron Hazırlığı", apStatus:"Planlandı", apTone:"muted", plans:[{t:"Zirkonyum Kuron (3 Üye)",d:"Diş 14–16",p:45,s:"Prova Aşamasında"}], teeth:{14:"crown",15:"crown",16:"crown"} },
+    { id:6, code:"H-1029", name:"Ahmet Koç", age:42, phone:"+90 536 903 44 18", email:"ahmet.koc@example.com", city:"Bursa, Yıldırım", status:"Aktif Hasta", balance:1800, allergy:"", conds:[], doctor:"Dt. Burak Yıldız", chair:"Koltuk 3", time:"15:30", proc:"20 Yaş Diş Çekimi", apStatus:"Planlandı", apTone:"muted", plans:[{t:"Cerrahi Çekim",d:"Diş 38",p:10,s:"Bugün 15:30"}], teeth:{38:"caries"} },
+    { id:7, code:"H-1030", name:"Deniz Arslan", age:27, phone:"+90 538 610 19 04", email:"deniz.arslan@example.com", city:"Bursa, Nilüfer", status:"Aktif Hasta", balance:0, allergy:"", conds:[], doctor:"Dr. Ayşe Polat", chair:"Koltuk 1", time:"16:30", proc:"6 Aylık Kontrol", apStatus:"Planlandı", apTone:"muted", plans:[{t:"Periyodik Kontrol",d:"Genel",p:0,s:"Bugün 16:30"}], teeth:{26:"filling"} },
+    { id:8, code:"H-1031", name:"Burak Şahin", age:36, phone:"+90 532 718 42 55", email:"burak.sahin@example.com", city:"Bursa, Osmangazi", status:"Aktif Hasta", balance:6400, allergy:"", conds:["Astım"], doctor:"Dr. Onur Demir", chair:"Koltuk 4", time:"17:00", proc:"Zirkonyum Köprü", apStatus:"Planlandı", apTone:"muted", plans:[{t:"Zirkonyum Köprü",d:"Diş 24–26",p:50,s:"Devam Ediyor (%50)"}], teeth:{24:"crown",25:"planned",26:"crown"} },
+    { id:9, code:"H-1032", name:"Selin Aydın", age:25, phone:"+90 544 392 18 70", email:"selin.aydin@example.com", city:"Bursa, Nilüfer", status:"Aktif Hasta", balance:0, allergy:"", conds:[], doctor:"Dr. Ayşe Polat", chair:"Koltuk 4", time:"Yarın", proc:"Şeffaf Plak (Plak 14/20)", apStatus:"Onaylı", apTone:"accent", plans:[{t:"Şeffaf Plak Ortodonti",d:"Üst & Alt Ark",p:75,s:"Plak 14 / 20"}], teeth:{12:"planned",22:"planned"} },
+    { id:10, code:"H-1033", name:"Emre Çelik", age:51, phone:"+90 533 880 61 29", email:"emre.celik@example.com", city:"Bursa, Mudanya", status:"Aktif Hasta", balance:15500, allergy:"Lateks Alerjisi", conds:["Hipertansiyon"], doctor:"Dt. Burak Yıldız", chair:"Koltuk 2", time:"Yarın", proc:"All-on-4 İmplant", apStatus:"Onaylı", apTone:"warn", plans:[{t:"All-on-4 İmplant",d:"Alt Çene",p:35,s:"Osseointegrasyon"}], teeth:{32:"implant",35:"implant",42:"implant",45:"implant"} },
+  ];
+
+  const ROOMS = [
+    { name:"Koltuk 1", state:"Dolu", sub:"09:00 – 11:00", tone:"bad", ic:"chair" },
+    { name:"Koltuk 2", state:"Dolu", sub:"10:00 – 14:00", tone:"bad", ic:"chair" },
+    { name:"Koltuk 3", state:"Dolu", sub:"12:00 – 13:00", tone:"bad", ic:"chair" },
+    { name:"Koltuk 4", state:"Boş", sub:"Hazır", tone:"ok", ic:"chair" },
+    { name:"Koltuk 5", state:"Hazırlanıyor", sub:"5 dk", tone:"warn", ic:"chair" },
+    { name:"Röntgen", state:"Müsait", sub:"OPG & CBCT", tone:"ok", ic:"xray" },
+    { name:"Sterilizasyon", state:"Çalışıyor", sub:"Otoklav B2", tone:"info", ic:"flask" },
+    { name:"Laboratuvar", state:"Numune Var (3)", sub:"Anadolu Lab", tone:"muted", ic:"box" },
+    { name:"Toplantı Odası", state:"Müsait", sub:"1:1 Sunum", tone:"info", ic:"users" },
+  ];
+
+  const MESSAGES = {
+    1: [
+      { dir:"in", txt:"Merhaba, bugünkü 09:30 kanal tedavisi randevumu onaylıyorum.", ts:"08:15", ch:"WhatsApp" },
+      { dir:"out", txt:"Randevunuz onaylandı Ayşe Hanım. Koltuk 1 için Dr. Onur Demir sizi bekliyor olacak.", ts:"08:16", ch:"L1 Kural" },
+    ],
+    2: [
+      { dir:"in", txt:"İmplant konsültasyonu için trafik nedeniyle 10 dk gecikebilirim.", ts:"10:15", ch:"WhatsApp" },
+    ],
+    5: [
+      { dir:"in", txt:"Zirkonyum kuron provası için 14:30 uygun mudur?", ts:"10:40", ch:"Instagram" },
+      { dir:"out", txt:"Evet Zeynep Hanım, 14:30 randevunuz Koltuk 2 için hazırdır.", ts:"10:41", ch:"L1 Kural" },
+    ],
+    9: [
+      { dir:"in", txt:"14. şeffaf plağa geçtim, hafif baskı normal mi?", ts:"11:05", ch:"Instagram" },
+    ],
+  };
+
+  const state = {
+    tab: "overview",
+    selectedPid: 1,
+    p360Tab: "ozet",
+    patQuery: "",
+    patFilter: "all",
+    patSort: "az",
+    selectedTooth: 36,
+    toothMap: Object.assign({}, PATIENTS[0].teeth),
+    radMode: "panoramic",
+    radAI: true,
+    radPatientMode: false,
+    radContrast: 105,
+    radBright: 100,
+    radInvert: false,
+    msgPid: 1,
+    specOpen: false,
+    apptFilter: "all",
+  };
+
+  const pctCls = (n) => "pw-" + Math.max(10, Math.min(100, Math.round(Number(n || 0) / 5) * 5));
+  const fmtTL = (n) => "₺" + new Intl.NumberFormat("tr-TR").format(Math.round(n));
+  const initials = (nm) => nm.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const avaTone = (id) => ["av-1","av-2","av-3","av-4","av-5"][id % 5];
+  const getPat = (pid) => PATIENTS.find((p) => p.id === pid) || PATIENTS[0];
+
+  function buildMiniOdo(teeth) {
+    const u = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+    const l = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+    const renderRow = (arr, top) => arr.map((f) => {
+      const st = teeth[f] || "healthy";
+      return `<span class="mt-cell st-${st}" title="Diş ${f}">${top ? `<i class="mt-n">${f}</i>` : ""}<span class="mt-sh"></span>${!top ? `<i class="mt-n">${f}</i>` : ""}</span>`;
+    }).join("");
+    return `<div class="mini-odo"><div class="mt-row">${renderRow(u,true)}</div><div class="mt-row">${renderRow(l,false)}</div></div>`;
+  }
+
+  function renderP360Card(title, showBack) {
+    const p = getPat(state.selectedPid);
+    const tabs = [["ozet","Özet"],["tedaviler","Tedaviler"],["odontogram","Odontogram"],["radyoloji","Radyoloji"],["finans","Finans"],["belgeler","Belgeler"]];
+    let body = "";
+    if (state.p360Tab === "ozet") {
+      body = `
+        <div class="p360-grid2">
+          <div class="p360-box">
+            <h4>İletişim</h4>
+            <div class="p360-line">${ic("phone")}<span>${p.phone}</span></div>
+            <div class="p360-line">${ic("mail")}<span>${p.email}</span></div>
+            <div class="p360-line">${ic("pin")}<span>${p.city}</span></div>
+          </div>
+          <div class="p360-box">
+            <h4>Tıbbi Bilgiler</h4>
+            <div class="pill-wrap">
+              ${p.allergy ? `<span class="pill p-bad">${ic("alert")}${p.allergy}</span>` : `<span class="pill p-ok">${ic("check")}Bilinen Alerji Yok</span>`}
+              ${p.conds.map((c) => `<span class="pill p-muted">${c}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="p360-sec">
+          <div class="sec-h"><strong>Aktif Tedavi Planı (${p.plans.length})</strong><button class="link-btn" data-go="treatments">Tüm Planı Gör</button></div>
+          ${p.plans.map((pl) => `
+            <div class="plan-item">
+              <div class="plan-top"><span>${ic("tooth")}<strong>${pl.t}</strong> · ${pl.d}</span><span class="plan-st">${pl.s}</span></div>
+              <div class="prog-track"><span class="prog-fill ${pctCls(pl.p)}"></span></div>
+            </div>`).join("")}
+        </div>
+        <div class="p360-sec">
+          <div class="sec-h"><strong>Odontogram (Hızlı Görünüm)</strong><button class="link-btn" data-go="clinical">Tam Şema</button></div>
+          ${buildMiniOdo(p.teeth)}
+          <div class="odo-leg"><span><i class="sw sw-fill"></i>Dolgu</span><span><i class="sw sw-canal"></i>Kanal</span><span><i class="sw sw-imp"></i>İmplant</span><span><i class="sw sw-plan"></i>Planlanan</span></div>
+        </div>`;
+    } else if (state.p360Tab === "tedaviler") {
+      body = `<div class="stack-sm">${p.plans.map((pl) => `<div class="sub-row"><div><strong>${pl.t}</strong><small>${pl.d}</small></div><span class="pill p-accent">${pl.s}</span></div>`).join("")}<button class="btn-solid w-full" data-go="treatments">Tedavi Planına Git</button></div>`;
+    } else if (state.p360Tab === "odontogram") {
+      body = `${buildMiniOdo(p.teeth)}<p class="muted-txt">Toplam ${Object.keys(p.teeth).length} dişte klinik kayıt izleniyor.</p><button class="btn-solid w-full" data-go="clinical">32 Diş Tam Odontogramı Aç</button>`;
+    } else if (state.p360Tab === "radyoloji") {
+      body = `<div class="sub-row"><div><strong>Panoramik OPG (2026)</strong><small>AI Analiz Hazır · 2 Bulgu</small></div><button class="btn-ghost" data-go="radiology">İncele</button></div><div class="sub-row"><div><strong>Periapikal RVG · Diş 36</strong><small>Kanal Boyu Kontrol</small></div><button class="btn-ghost" data-go="radiology">İncele</button></div>`;
+    } else if (state.p360Tab === "finans") {
+      body = `<div class="p360-grid2"><div class="p360-box"><h5>Açık Bakiye</h5><strong class="big-num">${fmtTL(p.balance)}</strong></div><div class="p360-box"><h5>Ödeme Durumu</h5><strong class="big-num">${p.balance > 0 ? "Taksitli" : "Kapandı"}</strong></div></div><button class="btn-solid w-full" data-go="kasa">Tahsilat Ekranını Aç</button>`;
+    } else {
+      body = `<div class="stack-sm"><div class="sub-row"><div><strong>KVKK & Tedavi Onamı</strong><small>SHA-256 İmzalı</small></div><span class="pill p-ok">Aktif</span></div><div class="sub-row"><div><strong>Anamnez Formu</strong><small>Dijital Güncel</small></div><span class="pill p-info">Tamam</span></div></div>`;
+    }
+
+    return `
+      <section class="panel p360-card">
+        <div class="panel-head">
+          <h3>${title}</h3>
+          ${showBack ? `<button class="btn-xs" data-go="patients">Hasta Listesine Dön</button>` : `<span class="pill p-accent">${p.code}</span>`}
+        </div>
+        <div class="p360-who">
+          <div class="ava ${avaTone(p.id)} ava-lg">${initials(p.name)}</div>
+          <div class="p360-who-meta">
+            <strong>${p.name}</strong>
+            <span>${p.age} yaş · ${p.code}</span>
+            <span class="pill p-ok">${p.status}</span>
+          </div>
+          <div class="p360-acts">
+            <button class="ico-btn" data-go="messages" title="Mesaj Gönder">${ic("msg")}</button>
+            <button class="ico-btn" data-go="clinical" title="Odontogram">${ic("tooth")}</button>
+          </div>
+        </div>
+        <div class="u-tabs">${tabs.map(([k,l]) => `<button class="u-tab ${state.p360Tab===k?"active":""}" data-p360-tab="${k}">${l}</button>`).join("")}</div>
+        <div class="p360-body">${body}</div>
+        <div class="p360-foot">
+          <button class="btn-solid w-full" data-go="clinical">${ic("plus")}Tedavi Ekle</button>
+          <div class="p360-foot-2">
+            <button class="btn-ghost" data-go="calendar">${ic("cal")}Randevu</button>
+            <button class="btn-ghost" data-go="kasa">${ic("coins")}Ödeme Al</button>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderOverview() {
+    const appts = PATIENTS.slice(0, 7).filter((p) => {
+      if (state.apptFilter === "dr1") return p.doctor === "Dr. Onur Demir";
+      if (state.apptFilter === "k1") return p.chair === "Koltuk 1";
+      return true;
+    });
+    return `
+      <div class="top-strip">
+        <div class="kpi-row4">
+          <button class="kpi-tile" data-go="calendar"><span class="kpi-ic ic-ok">${ic("cal")}</span><div><small>Bugünkü Randevu</small><strong>28 <em>/ 36</em></strong></div></button>
+          <button class="kpi-tile" data-go="patients"><span class="kpi-ic ic-ac">${ic("users")}</span><div><small>Aktif Hasta</small><strong>1.248</strong></div></button>
+          <button class="kpi-tile" data-go="treatments"><span class="kpi-ic ic-vi">${ic("tooth")}</span><div><small>Devam Eden Tedavi</small><strong>186</strong></div></button>
+          <button class="kpi-tile" data-go="kasa"><span class="kpi-ic ic-in">${ic("coins")}</span><div><small>Günlük Gelir</small><strong>₺132.500</strong></div></button>
+        </div>
+        <div class="qa-row6">
+          <button class="qa-tile" data-go="patients">${ic("plus")}<span>Yeni Hasta</span></button>
+          <button class="qa-tile" data-go="calendar">${ic("cal")}<span>Randevu</span></button>
+          <button class="qa-tile" data-go="clinical">${ic("tooth")}<span>Tedavi Ekle</span></button>
+          <button class="qa-tile" data-go="kasa">${ic("coins")}<span>Ödeme Al</span></button>
+          <button class="qa-tile" data-go="documents">${ic("file")}<span>Onam / Belge</span></button>
+          <button class="qa-tile" data-go="radiology">${ic("xray")}<span>Radyoloji</span></button>
+        </div>
+      </div>
+      <div class="bento-3">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Günlük Randevular</h3>
+            <div class="seg-mini">
+              <button class="${state.apptFilter==="all"?"on":""}" data-af="all">Tümü (28)</button>
+              <button class="${state.apptFilter==="dr1"?"on":""}" data-af="dr1">Dr. Onur</button>
+              <button class="${state.apptFilter==="k1"?"on":""}" data-af="k1">Koltuk 1</button>
+            </div>
+          </div>
+          <div class="tl-list">
+            ${appts.map((p) => `
+              <div class="tl-item ${state.selectedPid===p.id?"selected":""}" data-pick-pat="${p.id}">
+                <span class="tl-hr">${p.time}</span>
+                <div class="tl-card tone-${p.apTone}">
+                  <span class="tl-rail"></span>
+                  <div class="ava ${avaTone(p.id)}">${initials(p.name)}</div>
+                  <div class="tl-who"><strong>${p.name}</strong><small>${p.proc}</small></div>
+                  <div class="tl-doc"><span>${p.doctor}</span><small>${p.chair}</small></div>
+                  <span class="pill p-${p.apTone}">${p.apStatus}</span>
+                </div>
+              </div>`).join("")}
+          </div>
+        </section>
+        <div class="bento-mid">
+          <section class="panel">
+            <div class="panel-head"><h3>Koltuk / Oda Durumu</h3><span class="pill p-accent">Canlı · Tıkla Değiştir</span></div>
+            <div class="room-3x3">
+              ${ROOMS.map((r, idx) => `
+                <button class="room-box tone-${r.tone}" data-cycle-room="${idx}">
+                  <span class="rm-ic">${ic(r.ic)}</span>
+                  <div><strong>${r.name}</strong><em>${r.state}</em><small>${r.sub}</small></div>
+                </button>`).join("")}
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Bekleyen Hastalar (5)</h3><button class="btn-xs" data-go="calendar">Sıra Yönetimi</button></div>
+            <table class="mini-tbl">
+              <thead><tr><th>#</th><th>Hasta</th><th>İşlem</th><th>Süre</th><th>Durum</th></tr></thead>
+              <tbody>
+                ${PATIENTS.slice(0,5).map((p,i) => `
+                  <tr data-pick-pat="${p.id}" class="${state.selectedPid===p.id?"selected":""}">
+                    <td>${i+1}</td>
+                    <td><div class="who-cell"><span class="ava ${avaTone(p.id)} ava-xs">${initials(p.name)}</span><strong>${p.name}</strong></div></td>
+                    <td>${p.proc.split(" ")[0]}</td>
+                    <td class="mono">${10 + i*7} dk</td>
+                    <td><span class="pill ${i===2?"p-warn":"p-info"}">${i===2?"Çağrılacak":"Bekliyor"}</span></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Acil Uyarılar & Bildirimler</h3><button class="link-btn" data-go="messages">Tümünü Gör</button></div>
+            <div class="stack-xs">
+              <div class="al-row p-bad">${ic("alert")}<span><strong>Alerji Uyarısı:</strong> Ayşe Yılmaz – Penisilin</span><small>10 dk</small></div>
+              <div class="al-row p-warn">${ic("cal")}<span><strong>Geciken Randevu:</strong> Mehmet Kaya (10:30)</span><small>15 dk</small></div>
+              <div class="al-row p-info">${ic("box")}<span><strong>Laboratuvar:</strong> 3 iş emri teslim bekliyor</span><small>28 dk</small></div>
+            </div>
+          </section>
+        </div>
+        ${renderP360Card("Seçili Hasta", true)}
+      </div>`;
+  }
+
+  function renderCalendar() {
+    const hrs = ["09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00"];
+    const chairs = ["Koltuk 1","Koltuk 2","Koltuk 3","Koltuk 4"];
+    return `
+      <div class="sec-bar"><div><h2>Randevular & Koltuk Çizelgesi</h2><p>Çoklu koltuk zaman çizelgesi, hekim renk kodları ve anlık durum yönetimi.</p></div><button class="btn-solid" data-toast="Yeni randevu sihirbazı açıldı">${ic("plus")}Yeni Randevu</button></div>
+      <div class="kpi-row4">
+        <div class="kpi-tile"><span class="kpi-ic ic-ok">${ic("cal")}</span><div><small>Günlük Kapasite</small><strong>28 / 36</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ac">${ic("check")}</span><div><small>Teyitli Randevu</small><strong>24 (%86)</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-vi">${ic("chair")}</span><div><small>Aktif Koltuk</small><strong>3 / 5</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-in">${ic("alert")}</span><div><small>No-Show Riski</small><strong>%2.7</strong></div></div>
+      </div>
+      <section class="panel table-scroll">
+        <table class="cal-matrix">
+          <thead><tr><th>Saat</th>${chairs.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${hrs.map((hr) => `<tr><td class="mono hr-col">${hr}</td>${chairs.map((ch) => {
+              const hit = PATIENTS.find((p) => p.chair === ch && p.time.slice(0,2) === hr.slice(0,2));
+              if (hit) {
+                return `<td><button class="cal-block tone-${hit.apTone}" data-pick-pat="${hit.id}" data-go="patients"><strong>${hit.name}</strong><span>${hit.proc}</span><small>${hit.doctor} · ${hit.apStatus}</small></button></td>`;
+              }
+              return `<td><button class="cal-empty" data-toast="${hr} ${ch} için yeni slot seçildi">+ Müsait Slot</button></td>`;
+            }).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function renderPatients() {
+    let arr = PATIENTS.filter((p) => {
+      const q = state.patQuery.trim().toLowerCase();
+      if (q && !(p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.phone.includes(q))) return false;
+      if (state.patFilter === "alert") return Boolean(p.allergy || p.conds.length);
+      if (state.patFilter === "debt") return p.balance > 0;
+      return true;
+    });
+    if (state.patSort === "za") arr.sort((a,b) => b.name.localeCompare(a.name, "tr"));
+    else if (state.patSort === "bal") arr.sort((a,b) => b.balance - a.balance);
+    else arr.sort((a,b) => a.name.localeCompare(b.name, "tr"));
+
+    return `
+      <div class="sec-bar"><div><h2>Hastalar & Hasta 360°</h2><p>Alfabetik sıralı, tıbbi uyarı rozetli ve canlı 6 sekmeli Hasta 360° inceleme dizini.</p></div><button class="btn-solid" data-toast="Yeni hasta kayıt formu açıldı">${ic("plus")}Yeni Hasta</button></div>
+      <div class="kpi-row4">
+        <div class="kpi-tile"><span class="kpi-ic ic-ac">${ic("users")}</span><div><small>Toplam Hasta</small><strong>1.248</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ok">${ic("check")}</span><div><small>Aktif Tedavide</small><strong>186</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-vi">${ic("alert")}</span><div><small>Tıbbi Uyarılı</small><strong>${PATIENTS.filter((x)=>x.allergy).length} kritik</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-in">${ic("coins")}</span><div><small>Açık Bakiye</small><strong>${fmtTL(PATIENTS.reduce((a,b)=>a+b.balance,0))}</strong></div></div>
+      </div>
+      <div class="split-2">
+        <div class="stack-md">
+          <div class="panel toolbar-card">
+            <input class="txt-in" type="search" placeholder="Hasta adı, telefon veya H-kodu ara..." value="${state.patQuery}" data-pat-search>
+            <div class="seg-mini">
+              <button class="${state.patFilter==="all"?"on":""}" data-pf="all">Tümü</button>
+              <button class="${state.patFilter==="alert"?"on":""}" data-pf="alert">Tıbbi Uyarılı</button>
+              <button class="${state.patFilter==="debt"?"on":""}" data-pf="debt">Açık Bakiye</button>
+            </div>
+            <select class="sel-in" data-pat-sort>
+              <option value="az" ${state.patSort==="az"?"selected":""}>Sırala: Ad (A–Z)</option>
+              <option value="za" ${state.patSort==="za"?"selected":""}>Sırala: Ad (Z–A)</option>
+              <option value="bal" ${state.patSort==="bal"?"selected":""}>Sırala: Açık Bakiye</option>
+            </select>
+          </div>
+          <section class="panel table-scroll">
+            <table class="data-tbl">
+              <thead><tr><th>Hasta</th><th>İletişim</th><th>Bakiye</th><th>Durum</th></tr></thead>
+              <tbody>
+                ${arr.map((p) => `
+                  <tr data-pick-pat="${p.id}" class="${state.selectedPid===p.id?"selected":""}">
+                    <td><div class="who-cell"><span class="ava ${avaTone(p.id)}">${initials(p.name)}</span><div><strong>${p.name}</strong><small>${p.code} · ${p.age} yaş ${p.allergy ? `· <em class="txt-bad">${p.allergy}</em>` : ""}</small></div></div></td>
+                    <td><div class="mono-col"><span>${p.phone}</span><small>${p.city}</small></div></td>
+                    <td class="mono num">${p.balance ? fmtTL(p.balance) : "₺0"}</td>
+                    <td><span class="pill p-ok">${p.status}</span></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </section>
+        </div>
+        ${renderP360Card("Canlı Hasta 360°", false)}
+      </div>`;
+  }
+
+  function renderClinical() {
+    const p = getPat(state.selectedPid);
+    const u = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+    const l = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+    const stNames = { healthy:"Sağlam", filling:"Kompozit Dolgu", canal:"Kanal Tedavisi", implant:"İmplant", crown:"Zirkonyum Kuron", caries:"Çürük Tespit", planned:"Planlandı" };
+    const curSt = state.toothMap[state.selectedTooth] || "healthy";
+    const cell = (f, top) => {
+      const st = state.toothMap[f] || "healthy";
+      return `<button class="odo-btn st-${st} ${state.selectedTooth===f?"sel":""}" data-tooth="${f}">${top?`<em>${f}</em>`:""}<span class="tooth-glyph"></span>${!top?`<em>${f}</em>`:""}</button>`;
+    };
+    return `
+      <div class="sec-bar"><div><h2>Klinik & 32 Diş FDI Odontogram · ${p.name}</h2><p>Herhangi bir dişe tıklayın, durumunu anında güncelleyin ve 6 nokta periodontal ölçümü izleyin.</p></div><span class="pill ${p.allergy?"p-bad":"p-ok"}">${p.allergy || "Tıbbi Uyarı Yok"}</span></div>
+      <div class="split-wide">
+        <section class="panel">
+          <div class="panel-head"><h3>Etkileşimli Daimi Diş Şeması (FDI 11–48)</h3><span class="pill p-accent">Seçili Diş: #${state.selectedTooth}</span></div>
+          <div class="odo-board">
+            <div class="odo-arch-lbl">ÜST ÇENE (Q1 Sağ · Q2 Sol)</div>
+            <div class="odo-16">${u.map((f)=>cell(f,true)).join("")}</div>
+            <div class="odo-midline"></div>
+            <div class="odo-16">${l.map((f)=>cell(f,false)).join("")}</div>
+            <div class="odo-arch-lbl">ALT ÇENE (Q4 Sağ · Q3 Sol)</div>
+          </div>
+          <div class="odo-leg"><span><i class="sw sw-fill"></i>Dolgu</span><span><i class="sw sw-canal"></i>Kanal</span><span><i class="sw sw-imp"></i>İmplant</span><span><i class="sw sw-crown"></i>Kuron</span><span><i class="sw sw-caries"></i>Çürük</span><span><i class="sw sw-plan"></i>Planlı</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Diş #${state.selectedTooth} Klinik İşlem</h3><span class="pill p-info">${stNames[curSt]}</span></div>
+          <p class="muted-txt">Durum seçin (anında şemaya işlenir):</p>
+          <div class="status-grid">
+            ${Object.entries(stNames).map(([k,lbl]) => `<button class="st-pick ${curSt===k?"on":""}" data-set-tooth="${k}">${lbl}</button>`).join("")}
+          </div>
+          <div class="p360-box mt-12">
+            <h4>6 Nokta Periodontal Cep Derinliği (mm)</h4>
+            <div class="perio-6"><span>MB<b>2</b></span><span>B<b>2</b></span><span>DB<b>3</b></span><span>ML<b>2</b></span><span>L<b>2</b></span><span>DL<b>2</b></span></div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderTreatments() {
+    const cols = [
+      ["Önerilen Plan", "p-muted", [{p:"Ahmet Koç",t:"20 Yaş Cerrahi Çekim",d:"Diş 38",v:4200},{p:"Deniz Arslan",t:"Estetik Beyazlatma",d:"Tüm Ark",v:7500}]],
+      ["Onam Bekliyor", "p-warn", [{p:"Mehmet Kaya",t:"Straumann İmplant + Abutment",d:"Diş 46",v:38000},{p:"Emre Çelik",t:"All-on-4 Üst Protez",d:"Üst Çene",v:125000}]],
+      ["Devam Ediyor", "p-accent", [{p:"Ayşe Yılmaz",t:"Kanal Tedavisi (Seans 2/3)",d:"Diş 36",v:8500},{p:"Zeynep Kara",t:"3 Üye Zirkonyum Kuron",d:"Diş 14–16",v:27000},{p:"Selin Aydın",t:"Şeffaf Plak (14/20)",d:"Ortodonti",v:48000}]],
+      ["Tamamlandı", "p-ok", [{p:"Can Arslan",t:"Detartraj & Polisaj",d:"Tüm Ark",v:3200},{p:"Elif Demir",t:"Kompozit Restorasyon",d:"Diş 16",v:4800}]],
+    ];
+    return `
+      <div class="sec-bar"><div><h2>Tedavi Planları & Onam Akışı</h2><p>Onaylanan tedavi havuzu, 1:1 hasta sunumu ve aşama bazlı klinik takip panosu.</p></div><button class="btn-solid" data-toast="1:1 Hasta Sunumu modu açıldı">${ic("spark")}1:1 Hasta Sunumu</button></div>
+      <div class="kanban-4">
+        ${cols.map(([title, badge, items]) => `
+          <div class="panel kanban-col">
+            <div class="panel-head"><h3>${title}</h3><span class="pill ${badge}">${items.length}</span></div>
+            <div class="stack-sm">
+              ${items.map((it) => `
+                <article class="k-card">
+                  <strong>${it.p}</strong>
+                  <p>${it.t}</p>
+                  <div class="k-foot"><span>${it.d}</span><strong class="mono">${fmtTL(it.v)}</strong></div>
+                </article>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  function renderKasa() {
+    const bars = [
+      ["Pzt", 84], ["Sal", 96], ["Çar", 78], ["Per", 112], ["Cum", 132], ["Cmt", 68]
+    ];
+    return `
+      <div class="sec-bar"><div><h2>Finans, 3-Kanallı Kasa & Hekim Hakediş</h2><p>Nakit, POS ve IBAN tahsilat mutabakatı, haftalık ciro trendi ve canlı ödeme defteri.</p></div><button class="btn-solid" data-toast="Yeni tahsilat kaydedildi">${ic("plus")}Tahsilat Gir</button></div>
+      <div class="kpi-row4">
+        <div class="kpi-tile"><span class="kpi-ic ic-vi">${ic("file")}</span><div><small>Günlük Hizmet</small><strong>₺168.000</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ok">${ic("coins")}</span><div><small>Gerçekleşen Tahsilat</small><strong>₺132.500</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-in">${ic("alert")}</span><div><small>Açık Alacak</small><strong>₺35.500</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ac">${ic("chart")}</span><div><small>Tahsilat Oranı</small><strong>%78.9</strong></div></div>
+      </div>
+      <div class="split-2">
+        <div class="stack-md">
+          <section class="panel">
+            <div class="panel-head"><h3>Haftalık Tahsilat Trendi (Bin ₺)</h3><span class="pill p-ok">+18.4% geçen haftaya göre</span></div>
+            <svg class="svg-chart" viewBox="0 0 460 155" role="img" aria-label="Haftalık tahsilat">
+              ${bars.map(([d,v],i) => {
+                const h = Math.round((v/140)*115);
+                const x = 22 + i*72;
+                return `<rect x="${x}" y="${126-h}" width="42" height="${h}" rx="7" class="ch-bar ${i===4?"hi":""}"/><text x="${x+21}" y="${120-h}" text-anchor="middle" class="ch-val">${v}k</text><text x="${x+21}" y="146" text-anchor="middle" class="ch-lbl">${d}</text>`;
+              }).join("")}
+            </svg>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Ödeme Kanalı Dağılımı</h3><span class="pill p-accent">3 Kanal</span></div>
+            <div class="stack-sm">
+              <div><div class="sec-h"><span>Kredi Kartı / POS (9 işlem)</span><strong class="mono">₺52.500 · %40</strong></div><div class="prog-track"><span class="prog-fill pw-40"></span></div></div>
+              <div><div class="sec-h"><span>Banka Havale / IBAN (6 işlem)</span><strong class="mono">₺48.000 · %36</strong></div><div class="prog-track"><span class="prog-fill f2 pw-35"></span></div></div>
+              <div><div class="sec-h"><span>Nakit Kasa (5 işlem)</span><strong class="mono">₺32.000 · %24</strong></div><div class="prog-track"><span class="prog-fill f3 pw-25"></span></div></div>
+            </div>
+          </section>
+        </div>
+        <div class="stack-md">
+          <section class="panel table-scroll">
+            <div class="panel-head"><h3>Hekim Hakediş Özeti</h3><span class="pill p-ok">Canlı</span></div>
+            <table class="data-tbl">
+              <thead><tr><th>Hekim</th><th>Oran</th><th>Ciro</th><th>Hakediş</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Dr. Onur Demir</strong></td><td><span class="pill p-accent">%50</span></td><td class="mono num">₺92.000</td><td class="mono num"><strong>₺46.000</strong></td></tr>
+                <tr><td><strong>Dr. Ayşe Polat</strong></td><td><span class="pill p-accent">%40</span></td><td class="mono num">₺44.000</td><td class="mono num"><strong>₺17.600</strong></td></tr>
+                <tr><td><strong>Dt. Burak Yıldız</strong></td><td><span class="pill p-accent">%40</span></td><td class="mono num">₺32.000</td><td class="mono num"><strong>₺12.800</strong></td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="panel table-scroll">
+            <div class="panel-head"><h3>Son Tahsilat Hareketleri</h3><span class="pill p-muted">Bugün</span></div>
+            <table class="data-tbl">
+              <thead><tr><th>Hasta</th><th>Kanal</th><th>Tutar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Ayşe Yılmaz</strong><small>Kanal & İmplant ön ödeme</small></td><td><span class="pill p-accent">POS</span></td><td class="mono num"><strong>₺52.500</strong></td></tr>
+                <tr><td><strong>Mehmet Kaya</strong><small>İmplant 1. taksit</small></td><td><span class="pill p-info">IBAN</span></td><td class="mono num"><strong>₺48.000</strong></td></tr>
+                <tr><td><strong>Zeynep Kara</strong><small>Zirkonyum kuron</small></td><td><span class="pill p-ok">Nakit</span></td><td class="mono num"><strong>₺32.000</strong></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  function renderStock() {
+    const items = [
+      { n:"Straumann BLX İmplant 4.0×10mm", sku:"IMP-4010", lot:"LOT-2026-A4", skt:"2028-06-30", qty:14, min:5, st:"ok" },
+      { n:"Nanohibrit Kompozit A2 (3M)", sku:"KMP-A2", lot:"LOT-2026-K9", skt:"2027-03-15", qty:3, min:5, st:"bad" },
+      { n:"Artikain Lokal Anestezik (50'li)", sku:"ANE-50", lot:"LOT-2026-L2", skt:"2027-01-20", qty:6, min:6, st:"warn" },
+      { n:"Steril Nitril Eldiven (M)", sku:"ELD-M", lot:"LOT-2026-E1", skt:"2028-12-31", qty:28, min:10, st:"ok" },
+      { n:"Endodontik Eğe Seti ProTaper", sku:"END-PT", lot:"LOT-2026-R7", skt:"2029-05-10", qty:9, min:4, st:"ok" },
+    ];
+    return `
+      <div class="sec-bar"><div><h2>Stok, Sarf & FEFO Lot İzlenebilirliği</h2><p>Son kullanma tarihi öncelikli (FEFO) sıralama, kritik stok alarmı ve implant pasaportu.</p></div><button class="btn-solid" data-toast="Yeni stok girişi eklendi">${ic("plus")}Stok Girişi</button></div>
+      <div class="kpi-row4">
+        <div class="kpi-tile"><span class="kpi-ic ic-ac">${ic("box")}</span><div><small>Toplam Kalem</small><strong>142 SKU</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-vi">${ic("alert")}</span><div><small>Kritik Stok</small><strong>2 Kalem</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ok">${ic("implant")}</span><div><small>İmplant Pasaportu</small><strong>48 Lot</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-in">${ic("flask")}</span><div><small>60 Gün SKT Yakın</small><strong>1 Lot</strong></div></div>
+      </div>
+      <section class="panel table-scroll">
+        <table class="data-tbl">
+          <thead><tr><th>Malzeme</th><th>LOT / Barkod</th><th>SKT (FEFO)</th><th>Stok / Min</th><th>Durum</th></tr></thead>
+          <tbody>
+            ${items.map((x) => `
+              <tr>
+                <td><strong>${x.n}</strong><small class="mono">${x.sku}</small></td>
+                <td class="mono">${x.lot}</td>
+                <td class="mono">${x.skt}</td>
+                <td class="mono"><strong>${x.qty}</strong> / ${x.min}</td>
+                <td><span class="pill p-${x.st}">${x.st==="bad"?"Kritik Sipariş":(x.st==="warn"?"Sınırda":"Yeterli")}</span></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function renderLab() {
+    const stages = [
+      ["Ölçü / STL Tarama", "p-info", [{p:"Burak Şahin",w:"Zirkonyum Köprü (24–26)",l:"Anadolu Dental Lab",due:"2 gün"}]],
+      ["CAD/CAM Tasarım", "p-accent", [{p:"Ayşe Yılmaz",w:"Kişisel İmplant Abutment (46)",l:"ProCad Lab",due:"1 gün"}]],
+      ["Prova Aşaması", "p-warn", [{p:"Zeynep Kara",w:"3 Üye Zirkonyum Kuron (14–16)",l:"Anadolu Dental Lab",due:"Bugün 14:30"}]],
+      ["Kliniğe Teslim", "p-ok", [{p:"Mehmet Kaya",w:"Cerrahi Rehber Plak",l:"ProCad Lab",due:"Teslim Alındı"}]],
+    ];
+    return `
+      <div class="sec-bar"><div><h2>Diş Laboratuvarı & Protez Takibi</h2><p>Dijital STL ölçü, CAD/CAM üretim, prova randevusu ve teslim SLA panosu.</p></div><button class="btn-solid" data-toast="Yeni laboratuvar iş emri oluşturuldu">${ic("plus")}Yeni İş Emri</button></div>
+      <div class="kanban-4">
+        ${stages.map(([t,b,list]) => `
+          <div class="panel kanban-col">
+            <div class="panel-head"><h3>${t}</h3><span class="pill ${b}">${list.length}</span></div>
+            <div class="stack-sm">${list.map((it) => `<article class="k-card"><strong>${it.p}</strong><p>${it.w}</p><div class="k-foot"><span>${it.l}</span><span class="pill ${b}">${it.due}</span></div></article>`).join("")}</div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  function renderRadiology() {
+    const stageCls = ["rad-stage", state.radContrast >= 130 ? "f-hi-c" : (state.radContrast <= 90 ? "f-lo-c" : ""), state.radBright >= 120 ? "f-hi-b" : "", state.radInvert ? "f-inv" : ""].filter(Boolean).join(" ");
+    return `
+      <div class="sec-bar"><div><h2>Radyoloji & AI Destekli PACS Stüdyosu</h2><p>Pearl & Overjet standardında çürük/kemik seviyesi katmanı, Hekim/Hasta modu ve canlı görüntü araçları.</p></div>
+        <div class="seg-mini">
+          <button class="${!state.radPatientMode?"on":""}" data-rad-pm="0">Hekim Modu</button>
+          <button class="${state.radPatientMode?"on":""}" data-rad-pm="1">Hasta Anlatım Modu</button>
+        </div>
+      </div>
+      <div class="split-wide">
+        <section class="rad-dark-panel">
+          <div class="rad-bar">
+            <div class="seg-mini dark-seg">
+              <button class="${state.radMode==="panoramic"?"on":""}" data-rad-mode="panoramic">Panoramik OPG</button>
+              <button class="${state.radMode==="cbct"?"on":""}" data-rad-mode="cbct">CBCT 3D Kesit</button>
+              <button class="${state.radMode==="periapical"?"on":""}" data-rad-mode="periapical">Periapikal RVG</button>
+            </div>
+            <div class="rad-btns">
+              <button class="btn-xs ${state.radAI?"on-ac":""}" data-rad-toggle="ai">${ic("spark")}AI Katmanı: ${state.radAI?"Açık":"Kapalı"}</button>
+              <button class="btn-xs ${state.radInvert?"on-ac":""}" data-rad-toggle="inv">Negatif</button>
+            </div>
+          </div>
+          <div class="${stageCls}">
+            <svg viewBox="0 0 640 260" class="rad-svg-big" role="img" aria-label="Dental radyografi">
+              <defs><radialGradient id="rg" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#1E3A5F" stop-opacity=".45"/><stop offset="100%" stop-color="#040811" stop-opacity=".95"/></radialGradient></defs>
+              <rect width="640" height="260" rx="12" fill="url(#rg)"/>
+              <path d="M70 96 Q320 20 570 96" fill="none" stroke="rgba(210,232,255,.35)" stroke-width="2"/>
+              <path d="M84 176 Q320 242 556 176" fill="none" stroke="rgba(210,232,255,.35)" stroke-width="2"/>
+              ${Array.from({length:14},(_,i)=>{
+                const x = 104 + i*31;
+                const yOff = Math.round(Math.abs(i-6.5)*3);
+                return `<rect x="${x}" y="${58+yOff}" width="20" height="44" rx="7" fill="rgba(224,242,254,.18)" stroke="rgba(224,242,254,.55)"/><rect x="${x}" y="${138-yOff*0.6}" width="20" height="44" rx="7" fill="rgba(224,242,254,.18)" stroke="rgba(224,242,254,.55)"/>`;
+              }).join("")}
+              ${state.radAI ? `
+                <rect x="438" y="130" width="32" height="54" rx="6" fill="rgba(244,63,94,.22)" stroke="#FB7185" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="454" y="122" text-anchor="middle" fill="#FDA4AF" font-size="11" font-weight="700">${state.radPatientMode?"Diş 36 Tedavi Alanı":"36 Endo · %94"}</text>
+                <rect x="160" y="130" width="32" height="54" rx="6" fill="rgba(34,211,238,.20)" stroke="#22D3EE" stroke-width="2"/>
+                <text x="176" y="122" text-anchor="middle" fill="#67E8F9" font-size="11" font-weight="700">${state.radPatientMode?"Diş 46 İmplant":"46 İmplant · 11.4mm"}</text>
+              ` : ""}
+            </svg>
+          </div>
+          <div class="rad-sliders">
+            <label><span>Kontrast (${state.radContrast}%)</span><input type="range" min="70" max="170" value="${state.radContrast}" data-rad-range="contrast"></label>
+            <label><span>Parlaklık (${state.radBright}%)</span><input type="range" min="70" max="150" value="${state.radBright}" data-rad-range="bright"></label>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>AI Radyoloji Bulguları</h3><span class="pill p-accent">2 Tespit</span></div>
+          <div class="stack-sm">
+            <div class="al-row p-bad">${ic("alert")}<div><strong>Diş 36 · Periapikal Lezyon</strong><small>Güven: %94 · Kanal tedavisi devam ediyor</small></div></div>
+            <div class="al-row p-info">${ic("implant")}<div><strong>Diş 46 · Kemik Yüksekliği 11.4 mm</strong><small>Straumann BLX 4.0×10 mm için uygun</small></div></div>
+            <div class="p360-box"><h5>DICOM Arşiv Bilgisi</h5><p class="muted-txt">Çekim: 01.12.2026 · Doz: 0.014 mSv · KVKK Şifreli Yerel Depolama</p></div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderAnalytics() {
+    const heat = [
+      ["Pzt", 88, 92, 74, 65, 50],
+      ["Sal", 95, 86, 82, 70, 60],
+      ["Çar", 78, 90, 85, 62, 55],
+      ["Per", 92, 94, 88, 76, 68],
+      ["Cum", 98, 91, 90, 84, 72],
+      ["Cmt", 72, 68, 60, 45, 30],
+    ];
+    return `
+      <div class="sec-bar"><div><h2>Raporlar & Yönetici BI Analitiği</h2><p>Koltuk doluluk ısı haritası, branş bazlı gelir dağılımı, no-show oranı ve AI tasarruf metrikleri.</p></div><span class="pill p-ok">Son 30 Gün Canlı</span></div>
+      <div class="kpi-row4">
+        <div class="kpi-tile"><span class="kpi-ic ic-ok">${ic("check")}</span><div><small>Tamamlanan Randevu</small><strong>412</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-ac">${ic("chart")}</span><div><small>Tedavi Kabul Oranı</small><strong>%76.4</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-vi">${ic("spark")}</span><div><small>L1 Ücretsiz AI Yanıt</small><strong>%84</strong></div></div>
+        <div class="kpi-tile"><span class="kpi-ic ic-in">${ic("coins")}</span><div><small>Aylık Toplam Ciro</small><strong>₺2.48M</strong></div></div>
+      </div>
+      <div class="split-2">
+        <section class="panel">
+          <div class="panel-head"><h3>Koltuk Doluluk Isı Haritası (%)</h3><span class="pill p-accent">Koltuk 1–5</span></div>
+          <div class="heat-grid">
+            <div class="heat-row head"><span>Gün</span><span>K1</span><span>K2</span><span>K3</span><span>K4</span><span>K5</span></div>
+            ${heat.map((r) => `<div class="heat-row"><strong>${r[0]}</strong>${r.slice(1).map((v) => `<span class="h-cell ${v>=90?"h-hi":(v>=75?"h-mid":"h-lo")}">${v}%</span>`).join("")}</div>`).join("")}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Tedavi Branşı Gelir Payı</h3><span class="pill p-info">Aralık 2026</span></div>
+          <div class="stack-sm">
+            <div><div class="sec-h"><span>İmplantoloji & Cerrahi</span><strong class="mono">₺942.000 · %38</strong></div><div class="prog-track"><span class="prog-fill pw-40"></span></div></div>
+            <div><div class="sec-h"><span>Estetik & Zirkonyum Protez</span><strong class="mono">₺669.000 · %27</strong></div><div class="prog-track"><span class="prog-fill f2 pw-25"></span></div></div>
+            <div><div class="sec-h"><span>Endodonti & Restoratif</span><strong class="mono">₺471.000 · %19</strong></div><div class="prog-track"><span class="prog-fill f3 pw-20"></span></div></div>
+            <div><div class="sec-h"><span>Ortodonti & Şeffaf Plak</span><strong class="mono">₺398.000 · %16</strong></div><div class="prog-track"><span class="prog-fill pw-15"></span></div></div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderMessages() {
+    const convIds = [1, 2, 5, 9];
+    const p = getPat(state.msgPid);
+    const msgs = MESSAGES[state.msgPid] || [];
+    return `
+      <div class="sec-bar"><div><h2>Omnichannel Mesajlaşma (16 Dil + RTL)</h2><p>WhatsApp Business ve Instagram DM tek gelen kutusunda; AI taslak yanıtları ve canlı hasta bağlamıyla.</p></div><span class="pill p-ok">L1 Autopilot Aktif (%84)</span></div>
+      <div class="inbox-3">
+        <section class="panel inbox-list">
+          <div class="panel-head"><h3>Konuşmalar</h3><span class="pill p-accent">${convIds.length}</span></div>
+          ${convIds.map((pid) => {
+            const c = getPat(pid);
+            const arr = MESSAGES[pid] || [];
+            const last = arr[arr.length - 1];
+            return `<button class="conv-btn ${state.msgPid===pid?"on":""}" data-pick-msg="${pid}">
+              <span class="ava ${avaTone(c.id)}">${initials(c.name)}</span>
+              <div class="conv-meta"><strong>${c.name}</strong><small>${last ? last.txt.slice(0,48) + "…" : ""}</small></div>
+              <span class="pill p-info">${last && last.ch==="Instagram"?"IG":"WA"}</span>
+            </button>`;
+          }).join("")}
+        </section>
+        <section class="panel inbox-chat">
+          <div class="panel-head">
+            <div class="who-cell"><span class="ava ${avaTone(p.id)}">${initials(p.name)}</span><div><strong>${p.name}</strong><small>${p.phone}</small></div></div>
+            <button class="btn-xs" data-pick-pat="${p.id}" data-go="patients">Hasta 360°</button>
+          </div>
+          <div class="chat-feed">
+            ${msgs.map((m) => `<div class="bubble ${m.dir}">${m.txt}<small>${m.ts} · ${m.ch}</small></div>`).join("")}
+          </div>
+          <div class="ai-drafts">
+            <button class="chip-btn" data-insert-msg="Randevunuz onaylanmıştır, sizi zamanında bekliyoruz.">${ic("spark")}Randevu Teyit</button>
+            <button class="chip-btn" data-insert-msg="Geçmiş olsun, işlem sonrası ilk 2 saat sıcak tüketmemenizi öneririz.">${ic("spark")}Post-Op 2 Saat</button>
+          </div>
+          <form class="chat-form" data-send-msg>
+            <input class="txt-in" name="body" placeholder="Hastaya yanıt yazın..." required>
+            <button class="btn-solid" type="submit">Gönder</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Hasta Bağlamı</h3><span class="pill p-ok">${p.code}</span></div>
+          <div class="stack-sm">
+            <div class="p360-box"><h5>Sıradaki Randevu</h5><strong>${p.time} · ${p.proc}</strong><small>${p.doctor} · ${p.chair}</small></div>
+            <div class="p360-box"><h5>Tıbbi Uyarı</h5><strong>${p.allergy || "Yok"}</strong></div>
+            <div class="p360-box"><h5>Bakiye</h5><strong class="mono">${fmtTL(p.balance)}</strong></div>
+            <button class="btn-ghost w-full" data-go="calendar">Randevuyu Değiştir</button>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderDocuments() {
+    return `
+      <div class="sec-bar"><div><h2>Belgeler, KVKK Onam & Zero-PHI Hasta Portalı</h2><p>SHA-256 mühürlü dijital tedavi onamları, tek kullanımlık hasta bağlantıları ve epikriz şablonları.</p></div><button class="btn-solid" data-toast="Tek kullanımlık Zero-PHI portal bağlantısı kopyalandı">${ic("shield")}Yeni Portal Linki Üret</button></div>
+      <div class="split-2">
+        <section class="panel table-scroll">
+          <div class="panel-head"><h3>Dijital Onam & KVKK Belgeleri</h3><span class="pill p-ok">SHA-256 Doğrulandı</span></div>
+          <table class="data-tbl">
+            <thead><tr><th>Hasta</th><th>Belge Türü</th><th>Durum</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ayşe Yılmaz</strong></td><td>Endodonti & İmplant Tedavi Onamı</td><td><span class="pill p-ok">İmzalandı</span></td></tr>
+              <tr><td><strong>Mehmet Kaya</strong></td><td>Cerrahi İmplant Aydınlatılmış Onam</td><td><span class="pill p-warn">İmza Bekliyor</span></td></tr>
+              <tr><td><strong>Zeynep Kara</strong></td><td>Protetik Restorasyon & KVKK Formu</td><td><span class="pill p-ok">İmzalandı</span></td></tr>
+              <tr><td><strong>Emre Çelik</strong></td><td>All-on-4 Sedasyon & Cerrahi Onam</td><td><span class="pill p-ok">İmzalandı</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Zero-PHI Hasta Portalı Linkleri</h3><span class="pill p-accent">K2-60 Güvenlik</span></div>
+          <div class="stack-sm">
+            <div class="sub-row"><div><strong>Ayşe Yılmaz · Tedavi Yol Haritası</strong><small>24 saat geçerli · Tek kullanımlık token</small></div><button class="btn-xs" data-toast="Bağlantı kopyalandı">Kopyala</button></div>
+            <div class="sub-row"><div><strong>Mehmet Kaya · Dijital Anamnez</strong><small>Bekliyor · Telefonda imzaya hazır</small></div><button class="btn-xs" data-toast="WhatsApp ile gönderildi">Gönder</button></div>
+            <div class="al-row p-info">${ic("shield")}<span>Portal bağlantılarında URL içinde hasta kimliği (PHI) bulunmaz; tüm imzalar denetim kaydına işlenir.</span></div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderSettings() {
+    return `
+      <div class="sec-bar"><div><h2>Ayarlar, Şube & KVKK Veri Konumu</h2><p>Klinik çalışma saatleri, randevu slot aralığı, 16 dil otomasyonu ve güvenlik ayarları.</p></div><button class="btn-solid" data-toast="Klinik ayarları kaydedildi">${ic("check")}Ayarları Kaydet</button></div>
+      <div class="split-2">
+        <section class="panel">
+          <div class="panel-head"><h3>Klinik & Çalışma Politikası</h3><span class="pill p-accent">Merkez Şube</span></div>
+          <div class="stack-sm">
+            <div class="sub-row"><div><strong>Klinik Adı</strong><small>DentaCore Ağız ve Diş Sağlığı Polikliniği</small></div><span class="pill p-ok">Aktif</span></div>
+            <div class="sub-row"><div><strong>Randevu Slot Aralığı</strong><small>15 dk standart · 5 dk sterilizasyon payı</small></div><span class="mono">15 dk</span></div>
+            <div class="sub-row"><div><strong>Çalışma Saatleri</strong><small>Pzt–Cum 09:00–19:00 · Cmt 09:00–15:00</small></div><span class="pill p-info">6 Gün</span></div>
+            <div class="sub-row"><div><strong>Çoklu Dil & RTL</strong><small>TR, EN, AR, DE, FR, RU, FA + 9 dil</small></div><span class="pill p-accent">16 Dil</span></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>Veri Konumu & Güvenlik Şeffaflığı</h3><span class="pill p-ok">2FA + Passkey</span></div>
+          <div class="stack-sm">
+            <div class="sub-row"><div><strong>Birincil Veritabanı</strong><small>PostgreSQL 17 · Şifreli Yedekleme</small></div><span class="pill p-ok">Çevrimiçi</span></div>
+            <div class="sub-row"><div><strong>Çevrimdışı Kasa (Go-Book)</strong><small>AES-GCM 5 dk otomatik kilit</small></div><span class="pill p-info">Korumalı</span></div>
+            <div class="sub-row"><div><strong>Denetim Kaydı</strong><small>SHA-256 değiştirilemez zincir</small></div><span class="pill p-ok">Doğrulandı</span></div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderMain() {
+    switch (state.tab) {
+      case "calendar": return renderCalendar();
+      case "patients": return renderPatients();
+      case "clinical": return renderClinical();
+      case "treatments": return renderTreatments();
+      case "kasa": return renderKasa();
+      case "stock": return renderStock();
+      case "lab": return renderLab();
+      case "radiology": return renderRadiology();
+      case "analytics": return renderAnalytics();
+      case "messages": return renderMessages();
+      case "documents": return renderDocuments();
+      case "settings": return renderSettings();
+      default: return renderOverview();
+    }
+  }
+
+  function renderNavItems() {
+    return TABS.map(([k, lbl, iconK, idx, badge]) => `
+      <button class="nav-btn ${state.tab===k?"active":""}" data-tab="${k}" title="${lbl}">
+        ${CFG.arch === "arch-editorial" ? `<span class="nav-idx">${idx}</span>` : ""}
+        ${ic(iconK)}
+        <span class="nav-lbl">${lbl}</span>
+        ${badge ? `<span class="nav-badge">${badge}</span>` : ""}
+      </button>`).join("");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("dc-toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function paint() {
+    const app = document.getElementById("app-root");
+    const isTop = CFG.arch === "arch-topnav" || CFG.arch === "arch-ipad";
+    const isAi = CFG.num === "18";
+    const isBraun = CFG.num === "13";
+
+    const brand = `<div class="brand-lock"><span class="brand-mark">${ic("tooth")}</span><div><strong>DentaCore</strong><small>Merkez Şube</small></div></div>`;
+    const topbar = `
+      <header class="topbar">
+        ${isTop ? brand : `<div class="tb-date">${ic("cal")}<strong>1 Aralık 2026, Salı</strong><span class="tb-today">Bugün</span></div>`}
+        <div class="tb-search">${ic("search")}<input type="search" placeholder="Hasta, TC, telefon, randevu ara..." data-global-q><kbd>Ctrl + K</kbd></div>
+        <div class="tb-right">
+          ${isAi ? `<span class="pill p-accent">${ic("spark")}Nova AI Aktif</span>` : ""}
+          ${isBraun ? `<span class="led-chip"><i class="led-dot"></i>5/5 Ünit Çevrimiçi</span>` : ""}
+          <button class="ico-btn" data-go="messages" aria-label="Bildirimler">${ic("bell")}</button>
+          <div class="clinic-pill"><strong>Dr. Onur Demir</strong><small>Klinik Yöneticisi</small></div>
+        </div>
+      </header>`;
+
+    const navHtml = isTop
+      ? `<nav class="top-nav-strip" aria-label="Modül sekmeleri">${renderNavItems()}</nav>`
+      : `<aside class="sidebar" aria-label="Klinik menüsü">
+          ${brand}
+          <div class="side-nav">${renderNavItems()}</div>
+          <div class="side-foot"><span class="ava av-1">OD</span><div><strong>Dr. Onur Demir</strong><small>Klinik Yöneticisi</small></div></div>
+        </aside>`;
+
+    const specDrawer = state.specOpen ? `
+      <section class="spec-drawer">
+        <div class="spec-cols">
+          <div>
+            <h4>Tasarım Konsepti #${CFG.num} · ${CFG.name}</h4>
+            <p>${CFG.tagline}</p>
+            <p><strong>Öne Çıkan İmza:</strong> ${CFG.signature}</p>
+            <div class="pill-wrap">${CFG.repos.map((r)=>`<span class="pill p-accent">${r}</span>`).join("")}</div>
+          </div>
+          <div>
+            <h4>Renk Tokenları & Mimari</h4>
+            <div class="swatch-row">
+              ${[["Zemin",CFG.tokens.bg,"tk-bg"],["Yüzey",CFG.tokens.surface,"tk-sf"],["Menü",CFG.tokens.nav_bg,"tk-nv"],["Ana Vurgu",CFG.tokens.accent,"tk-ac"],["İkincil",CFG.tokens.accent2,"tk-a2"],["Mürekkep",CFG.tokens.ink,"tk-in"]].map(([n,c,cls])=>`<span class="tok-chip"><i class="${cls}"></i><b>${n}</b><code>${c}</code></span>`).join("")}
+            </div>
+            <p class="muted-txt mt-8"><strong>Yerleşim:</strong> ${CFG.arch_label} · <strong>Tipografi:</strong> ${CFG.font_display.split(",")[0].replace(/'/g,"")} + ${CFG.font_body.split(",")[0].replace(/'/g,"")}</p>
+          </div>
+        </div>
+      </section>` : "";
+
+    app.innerHTML = `
+      <div class="pres-ribbon">
+        <div class="pres-left">
+          <a class="pres-home" href="index.html">← Tüm 20 Tasarım Vitrini</a>
+          <span class="pres-badge">Tasarım ${CFG.num} / 20</span>
+          <strong>${CFG.name}</strong>
+          <span class="pres-sub">${CFG.arch_label}</span>
+        </div>
+        <div class="pres-right">
+          <button class="pres-btn ${state.specOpen?"on":""}" data-toggle-spec>${ic("spark")}Tasarım Raporu</button>
+          <a class="pres-btn" href="${CFG.prev}">← Önceki</a>
+          <a class="pres-btn" href="${CFG.next}">Sonraki →</a>
+        </div>
+      </div>
+      ${specDrawer}
+      <div class="workspace ${CFG.arch}">
+        ${!isTop ? navHtml : ""}
+        <div class="ws-col">
+          ${topbar}
+          ${isTop ? navHtml : ""}
+          <main class="ws-main">${renderMain()}</main>
+        </div>
+      </div>
+      <div id="dc-toast" class="dc-toast" role="status" aria-live="polite"></div>`;
+
+    bindEvents();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+      state.tab = b.dataset.tab;
+      paint();
+    }));
+    document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.pickPat) state.selectedPid = Number(b.dataset.pickPat);
+      state.tab = b.dataset.go;
+      paint();
+    }));
+    document.querySelectorAll("[data-pick-pat]").forEach((el) => el.addEventListener("click", () => {
+      if (el.dataset.go) return;
+      state.selectedPid = Number(el.dataset.pickPat);
+      state.toothMap = Object.assign({}, getPat(state.selectedPid).teeth);
+      paint();
+    }));
+    document.querySelectorAll("[data-p360-tab]").forEach((b) => b.addEventListener("click", () => {
+      state.p360Tab = b.dataset.p360Tab;
+      paint();
+    }));
+    document.querySelectorAll("[data-af]").forEach((b) => b.addEventListener("click", () => {
+      state.apptFilter = b.dataset.af;
+      paint();
+    }));
+    document.querySelectorAll("[data-pf]").forEach((b) => b.addEventListener("click", () => {
+      state.patFilter = b.dataset.pf;
+      paint();
+    }));
+    const ps = document.querySelector("[data-pat-search]");
+    if (ps) ps.addEventListener("input", (e) => { state.patQuery = e.target.value; paint(); const el = document.querySelector("[data-pat-search]"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+    const pso = document.querySelector("[data-pat-sort]");
+    if (pso) pso.addEventListener("change", (e) => { state.patSort = e.target.value; paint(); });
+
+    document.querySelectorAll("[data-cycle-room]").forEach((b) => b.addEventListener("click", () => {
+      const r = ROOMS[Number(b.dataset.cycleRoom)];
+      const seq = [["Boş","ok"],["Hazırlanıyor","warn"],["Dolu","bad"]];
+      const cur = seq.findIndex((x) => x[0] === r.state);
+      const nxt = seq[(cur + 1) % seq.length];
+      r.state = nxt[0]; r.tone = nxt[1];
+      paint();
+      showToast(`${r.name}: ${r.state}`);
+    }));
+    document.querySelectorAll("[data-tooth]").forEach((b) => b.addEventListener("click", () => {
+      state.selectedTooth = Number(b.dataset.tooth);
+      paint();
+    }));
+    document.querySelectorAll("[data-set-tooth]").forEach((b) => b.addEventListener("click", () => {
+      state.toothMap[state.selectedTooth] = b.dataset.setTooth;
+      paint();
+      showToast(`Diş #${state.selectedTooth} güncellendi`);
+    }));
+    document.querySelectorAll("[data-rad-mode]").forEach((b) => b.addEventListener("click", () => { state.radMode = b.dataset.radMode; paint(); }));
+    document.querySelectorAll("[data-rad-pm]").forEach((b) => b.addEventListener("click", () => { state.radPatientMode = b.dataset.radPm === "1"; paint(); }));
+    document.querySelectorAll("[data-rad-toggle]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.radToggle === "ai") state.radAI = !state.radAI;
+      else state.radInvert = !state.radInvert;
+      paint();
+    }));
+    document.querySelectorAll("[data-rad-range]").forEach((inp) => inp.addEventListener("input", (e) => {
+      if (inp.dataset.radRange === "contrast") state.radContrast = Number(e.target.value);
+      else state.radBright = Number(e.target.value);
+      paint();
+    }));
+    document.querySelectorAll("[data-pick-msg]").forEach((b) => b.addEventListener("click", () => { state.msgPid = Number(b.dataset.pickMsg); paint(); }));
+    document.querySelectorAll("[data-insert-msg]").forEach((b) => b.addEventListener("click", () => {
+      const f = document.querySelector("[data-send-msg] input");
+      if (f) { f.value = b.dataset.insertMsg; f.focus(); }
+    }));
+    const mf = document.querySelector("[data-send-msg]");
+    if (mf) mf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = mf.querySelector("input").value.trim();
+      if (!val) return;
+      (MESSAGES[state.msgPid] = MESSAGES[state.msgPid] || []).push({ dir:"out", txt:val, ts:"Şimdi", ch:"Klinik" });
+      paint();
+      showToast("Mesaj konuşmaya eklendi");
+    });
+    const ts = document.querySelector("[data-toggle-spec]");
+    if (ts) ts.addEventListener("click", () => { state.specOpen = !state.specOpen; paint(); });
+    document.querySelectorAll("[data-toast]").forEach((b) => b.addEventListener("click", () => showToast(b.dataset.toast)));
+    const gq = document.querySelector("[data-global-q]");
+    if (gq) gq.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && gq.value.trim()) {
+        state.patQuery = gq.value.trim();
+        state.tab = "patients";
+        paint();
+      }
+    });
+  }
+
+  paint();
+})();
+</script>
+</body>
+</html>
