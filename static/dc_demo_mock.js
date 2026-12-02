@@ -130,7 +130,7 @@
     },
     documents: {
       1: [
-        { id: 1501, category: "xray", stage: "panoramic", filename: "Panoramik OPG (H-1001)", mime: "image/webp", size_bytes: 94208, qc_verdict: "ok", is_pdf: false, is_xray: true, download_url: "/static/landing-panoramic.webp", note: "Diş 36 implant osteointegrasyonu stabil, Diş 26 kanal dolumu homojen.", created_at: atDay(-12, 10) },
+        { id: 1501, category: "xray", stage: "panoramic", filename: "Panoramik OPG (H-1001)", mime: "image/webp", size_bytes: 94208, qc_verdict: "ok", is_pdf: false, is_xray: true, download_url: "./static/landing-panoramic.webp", note: "Diş 36 implant osteointegrasyonu stabil, Diş 26 kanal dolumu homojen.", created_at: atDay(-12, 10) },
         { id: 1502, category: "document", stage: "tedavi_plani", filename: "dentacore_tedavi_plani_H1001_demo.pdf", mime: "application/pdf", size_bytes: 24576, qc_verdict: "ok", is_pdf: true, is_xray: false, download_url: makeDemoPdfBlobUrl("Tedavi Plani Ozeti", "Ayse Demir", "Dis 36 implant kontrolu ve Dis 16 dolgu plani"), created_at: atDay(-3, 14) },
       ],
     },
