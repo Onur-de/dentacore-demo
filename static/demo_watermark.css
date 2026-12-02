@@ -16,14 +16,14 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1, 8px);
-  padding: var(--space-1, 8px) var(--space-2, 16px);
+  gap: 8px;
+  padding: 2px 12px;
   background: var(--dc-demo-bg);
   color: var(--dc-demo-fg);
   border-bottom: 1px solid var(--dc-demo-border);
   font-family: var(--dc-demo-font);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-size: 0.72rem;
+  line-height: 1.25;
   text-align: center;
 }
 .dc-demo-pill {
@@ -64,8 +64,8 @@ html, body {
   .dc-demo-bar, .dc-demo-pill { border: 1px solid CanvasText; }
 }
 .dc-demo-bar ~ #root .shell {
-  min-height: calc(100dvh - 40px);
+  min-height: calc(100dvh - 28px);
 }
 .dc-demo-bar ~ #root .side {
-  height: calc(100dvh - 40px);
+  height: calc(100dvh - 28px);
 }

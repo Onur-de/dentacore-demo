@@ -117,7 +117,7 @@
         { id: 509, tooth_fdi: 46, surface: "D", surfaces: ["D"], status: "planned", procedure: "Diş Taşı Temizliği", procedure_name: "Diş Taşı Temizliği", note: "16:00 seansı planlandı", created_at: atDay(-1, 15) },
       ],
     },
-    perio: { 1: [{ id: 601, exam_date: todayYmd, tooth_fdi: 36, pd_mb: 2, pd_b: 2, pd_db: 3, pd_ml: 2, pd_l: 2, pd_dl: 2, bop: false, plaque: false, mobility: 0, furcation: 0, note: "Sağlıklı peri-implant doku" }] },
+    perio: { 1: [{ id: 601, exam_date: todayYmd, tooth_fdi: 36, pd_mb: 2, pd_b: 2, pd_db: 3, pd_ml: 2, pd_l: 2, pd_dl: 2, mean_pd: 2.2, max_pd: 3, bop_pct: 8, plaque_pct: 12, doctor_name: "Dt. Ahmet Yılmaz", doctor_approved: true, bop: false, plaque: false, mobility: 0, furcation: 0, note: "Sağlıklı peri-implant doku" }] },
     medicalAlerts: {
       1: {
         primary_pinned: true,
@@ -187,6 +187,10 @@
         { id: 801, direction: "in", body: "Merhaba, bugünkü 10:00 implant kontrolümü onaylıyorum.", layer: null, intent: "confirm", created_at: atDay(0, 8, 15) },
         { id: 802, direction: "out", body: "Randevunuz onaylandı. Kliniğimizde görüşmek üzere sağlıklı günler dileriz.", layer: "L1-kural", intent: "randevu_onay", created_at: atDay(0, 8, 15) },
       ],
+      2: [
+        { id: 807, direction: "in", body: "11:00 kanal tedavisi 2. seansım için yoldayım.", layer: null, intent: "confirm", created_at: atDay(0, 10, 35) },
+        { id: 808, direction: "out", body: "Teşekkürler Mehmet Bey, Dt. Selin Karahan Koltuk 2'de sizi bekliyor.", layer: "L1-kural", intent: "randevu_onay", created_at: atDay(0, 10, 36) },
+      ],
       4: [
         { id: 803, direction: "in", body: "Hi, is my 15:00 consultation confirmed?", layer: null, intent: "appointment_check", created_at: atDay(0, 9, 40) },
         { id: 804, direction: "out", body: "Hello! Your consultation at 15:00 today is confirmed. We look forward to welcoming you.", layer: "L2-sablon", intent: "randevu_onay", created_at: atDay(0, 9, 40) },
@@ -212,16 +216,19 @@
       { id: 3, name: "plan_followup", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Kliniğimizde oluşturulan tedavi planınız hakkında bilgi almak isterseniz yazabilirsiniz." },
     ],
     inventory: [
-      { id: 1001, name: "Titanyum İmplant 4.0×10mm", sku: "IMP-4010", unit: "adet", qty: 14, min_qty: 5, unit_cost_kurus: 420000, lot_no: "LOT-2026-A4", expiry_date: "2028-06-30", category: "İmplant" },
-      { id: 1002, name: "Nanohibrit Kompozit A2", sku: "KMP-A2", unit: "şırınga", qty: 3, min_qty: 5, unit_cost_kurus: 85000, lot_no: "LOT-2026-K9", expiry_date: "2027-03-15", category: "Dolgu" },
-      { id: 1003, name: "Steril Nitril Eldiven (M)", sku: "ELD-M", unit: "kutu", qty: 28, min_qty: 10, unit_cost_kurus: 14500, lot_no: "LOT-2026-E1", expiry_date: "2028-12-31", category: "Sarf" },
+      { id: 1001, name: "Titanyum İmplant 4.0×10mm", sku: "IMP-4010", unit: "adet", qty: 14, min_qty: 5, low: false, unit_cost: 4200, unit_cost_kurus: 420000, value: 58800, lot_no: "LOT-2026-A4", lot_number: "LOT-2026-A4", expiry_date: "2028-06-30", category: "İmplant" },
+      { id: 1002, name: "Nanohibrit Kompozit A2", sku: "KMP-A2", unit: "şırınga", qty: 3, min_qty: 5, low: true, unit_cost: 850, unit_cost_kurus: 85000, value: 2550, lot_no: "LOT-2026-K9", lot_number: "LOT-2026-K9", expiry_date: "2027-03-15", category: "Dolgu" },
+      { id: 1003, name: "Steril Nitril Eldiven (M)", sku: "ELD-M", unit: "kutu", qty: 28, min_qty: 10, low: false, unit_cost: 145, unit_cost_kurus: 14500, value: 4060, lot_no: "LOT-2026-E1", lot_number: "LOT-2026-E1", expiry_date: "2028-12-31", category: "Sarf" },
     ],
     labOrders: [
       { id: 1101, patient_id: 3, patient: "Zeynep Arslan", patient_name: "Zeynep Arslan", lab_name: "Anadolu Dental Lab", work_type: "Zirkonyum 3 Üye Kron", procedure_type: "Zirkonyum 3 Üye Kron", shade_color: "A1", status: "sent", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 4800, cost_kurus: 480000, tooth_fdi: "11-12-13" },
       { id: 1102, patient_id: 1, patient: "Ayşe Demir", patient_name: "Ayşe Demir", lab_name: "Anadolu Dental Lab", work_type: "İmplant Abutment", procedure_type: "İmplant Abutment", shade_color: "A2", status: "delivered", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 3200, cost_kurus: 320000, tooth_fdi: "36" },
       { id: 1103, patient_id: 4, patient: "Oliver Bennett", patient_name: "Oliver Bennett", lab_name: "Estetik Seramik Lab", work_type: "Porselen Laminate", procedure_type: "Porselen Laminate", shade_color: "BL2", status: "rehearsal", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 6500, cost_kurus: 650000, tooth_fdi: "21-22" },
     ],
-    implants: [{ id: 1201, patient_id: 1, patient: "Ayşe Demir", tooth_fdi: 36, brand: "Straumann", model: "BLX 4.0×10", lot_no: "LOT-2026-A4", serial_no: "SN-99104", placed_at: todayYmd }],
+    implants: [
+      { id: 1201, patient_id: 1, patient: "Ayşe Demir", patient_name: "Ayşe Demir", tooth_fdi: 36, brand: "Straumann", model: "BLX 4.0×10", lot_no: "LOT-2026-A4", lot_number: "LOT-2026-A4", serial_no: "SN-99104", serial_number: "SN-99104", expiry_date: "2028-06-30", uts_barcode: "8699000123456", uts_notification_status: "not_connected_prepared", placed_at: todayYmd },
+      { id: 1202, patient_id: 4, patient: "Oliver Bennett", patient_name: "Oliver Bennett", tooth_fdi: 46, brand: "Nobel Biocare", model: "Active 4.3×11.5", lot_no: "LOT-2026-N8", lot_number: "LOT-2026-N8", serial_no: "SN-44821", serial_number: "SN-44821", expiry_date: "2028-11-15", uts_barcode: "8699000654321", uts_notification_status: "not_connected_prepared", placed_at: todayYmd },
+    ],
     payments: [
       { id: 1301, patient_id: 1, patient: "Ayşe Demir", amount: 18500, method: "POS", note: "İmplant 1. taksit", created_at: atDay(0, 10, 30) },
       { id: 1302, patient_id: 2, patient: "Mehmet Kaya", amount: 6500, method: "CASH", note: "Kanal tedavisi", created_at: atDay(0, 11, 45) },
@@ -660,7 +667,7 @@
     }
     if (path === "/app/api/implants") {
       if (method === "POST") { const rec = { id: ++state.nextId, ...body, placed_at: todayYmd }; state.implants.unshift(rec); return jsonResp(rec); }
-      return jsonResp({ uts_live_connected: false, uts_honesty_notice_tr: "Demo modunda ÜTS canlı bağlantısı kapalıdır; kayıtlar örnek lot/seri pasaportunu gösterir.", items: state.implants });
+      return jsonResp({ uts_live_connected: false, uts_honesty_notice_tr: "Demo modunda ÜTS canlı bağlantısı kapalıdır; kayıtlar örnek lot/seri pasaportunu gösterir.", items: state.implants, records: state.implants });
     }
     if (path === "/app/api/staff") return jsonResp(state.staff);
     if (path === "/app/api/audit") return jsonResp(state.audit);
