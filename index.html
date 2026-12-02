@@ -7,14 +7,17 @@
 <meta name="dc-static-demo" content="1">
 <title>DentaCore: Diş klinikleri için randevu, hasta kaydı ve mesaj yönetimi</title>
 <meta name="description" content="Diş klinikleri için kendi sunucunuzda çalışan yazılım: randevu ve bekleme listesi, dijital anamnez, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar.">
+<link rel="canonical" href="https://dentacore.com.tr/">
+<link rel="alternate" hreflang="x-default" href="https://dentacore.com.tr/">
+<link rel="alternate" hreflang="tr" href="https://dentacore.com.tr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onur-de.github.io/dentacore-demo/">
-<meta property="og:title" content="DentaCore (Etkileşimli Demo): Diş klinikleri için hasta ve randevu yönetimi">
+<meta property="og:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
 <meta property="og:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa, stok ve laboratuvar. Kendi sunucunuzda çalışır.">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DentaCore (Etkileşimli Demo): Diş klinikleri için hasta ve randevu yönetimi">
+<meta name="twitter:title" content="DentaCore: Diş klinikleri için hasta ve randevu yönetimi">
 <meta name="twitter:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa ve stok.">
 <meta name="twitter:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="theme-color" content="#071F36">
@@ -26,10 +29,85 @@ html, body { overflow-x: clip; }
 button:active, a:active { transform: translateY(1px); }</style>
 <link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="stylesheet" href="./static/landing.css">
+<link rel="stylesheet" href="./static/demo_watermark.css">
 <link rel="preload" as="font" href="./static/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./static/inter-latin-ext.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./static/jakarta-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./static/jakarta-latin-ext.woff2" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dentacore.com.tr/#organization",
+      "name": "DentaCore",
+      "url": "https://dentacore.com.tr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dentacore.com.tr/static/icon-512.png"
+      },
+      "description": "Diş klinikleri için kendi sunucularında çalışabilen hasta iletişimi ve klinik yönetim yazılımı."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dentacore.com.tr/#software",
+      "name": "DentaCore",
+      "url": "https://dentacore.com.tr/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Dental Clinic Management",
+      "operatingSystem": "Web, Linux (Docker)",
+      "inLanguage": ["tr","en","de","ar","ru","fr","nl","es","it","fa","az","uk","bg","ro","el","he"],
+      "publisher": { "@id": "https://dentacore.com.tr/#organization" },
+      "description": "Randevu ve bekleme listesi, Hasta 360°, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar yönetimi.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "TRY",
+        "price": "3500",
+        "description": "Tek paket abonelik: 3.500 TL + KDV / ay. Tüm modüller ve sınırsız kullanıcı dahildir."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dentacore.com.tr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WhatsApp numaramız değişir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mevcut hat, Meta WhatsApp Cloud API geçiş koşulları (işletme doğrulaması ve uygulama kaydının kaldırılması) sağlandığında taşınabilir; uygun olmayan hatlarda ayrı kurumsal numara tanımlanır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yapay zeka teşhis koyar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Teşhis, ilaç önerisi ve hekim onaysız fiyat çıkış filtresinde engellenir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hasta verisi nerede saklanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kendi sunucunuzda. Telefon ve anamnez şifreli tutulur, kart açılışları kaydedilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kurulum nasıl yapılır, ek ücret var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kendi sunucunuza Docker ile kurulur; tüm modüller ve sınırsız kullanıcı aylık 3.500 TL + KDV tek pakete dahildir."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script type="application/json" id="site-config">
 {
   "company": "DentaCore Yazılım ve Sağlık Teknolojileri",
@@ -42,12 +120,12 @@ button:active, a:active { transform: translateY(1px); }</style>
 </script>
 </head>
 <body>
-<div class="dc-demo-bar" role="region" aria-label="Demo uyarısı" data-testid="hosted-demo-watermark"><span class="dc-demo-pill">Demo · Örnek veri</span><span>Bu ekran etkileşimli tanıtım demosudur; gerçek hasta verisi içermez.</span><a class="dc-demo-link" href="./app.html">Şifresiz Panele Gir</a></div>
+<div class="dc-demo-bar" role="region" aria-label="Demo uyarısı" data-testid="hosted-demo-watermark"><span class="dc-demo-pill">DentaCore v7.0 Demo</span><span>Şifresiz etkileşimli tanıtım ve klinik yönetim paneli önizlemesi (örnek veridir).</span><a class="dc-demo-link" href="./app.html#/overview">Canlı Paneli Aç</a><a class="dc-demo-link" href="./app.html#/integrations">Entegrasyon Merkezi</a></div>
 <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
 
 <header class="site-nav">
   <div class="wrap nav-in">
-    <a class="brand" href="./index.html">
+    <a class="brand" href="/">
       <img src="./static/favicon.svg" alt="" width="34" height="34">
       <span>DentaCore</span>
     </a>
@@ -59,7 +137,7 @@ button:active, a:active { transform: translateY(1px); }</style>
       <a href="#sss">SSS</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ghost" href="./app.html">Giriş Yap</a>
+      <a class="btn btn-ghost" href="./app.html#/overview">Giriş Yap</a>
       <a class="btn btn-cta" href="#demo">Demo Talep Et</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menüyü aç">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -74,7 +152,7 @@ button:active, a:active { transform: translateY(1px); }</style>
       <a href="#fiyat">Fiyatlandırma</a>
       <a href="#sss">SSS</a>
       <div class="mobile-menu-cta">
-        <a class="btn btn-ghost" href="./app.html">Giriş Yap</a>
+        <a class="btn btn-ghost" href="./app.html#/overview">Giriş Yap</a>
         <a class="btn btn-cta" href="#demo">Demo Talep Et</a>
       </div>
     </div>
@@ -89,7 +167,7 @@ button:active, a:active { transform: translateY(1px); }</style>
         <h1 class="dc-hero-stagger dc-d1">Diş Klinikleri İçin <span class="h1-accent">Tek Klinik Platformu</span></h1>
         <p class="lead dc-hero-stagger dc-d2">Randevu, Hasta 360°, odontogram, radyoloji, finans, stok ve mesajlar tek ekranda.</p>
         <div class="hero-cta dc-hero-stagger dc-d3">
-          <a class="btn btn-cta btn-lg" href="./app.html">Canlı Demoyu İncele <svg class="ico-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+          <a class="btn btn-cta btn-lg" href="./app.html#/overview">Canlı Demoyu İncele <svg class="ico-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
           <a class="btn btn-outline btn-lg" href="#demo">Demo Talep Et</a>
         </div>
         <ul class="hero-checks dc-hero-stagger dc-d4">
@@ -526,6 +604,7 @@ button:active, a:active { transform: translateY(1px); }</style>
   </div>
 </footer>
 
+<script src="./static/dc_demo_mock.js"></script>
 <script src="./static/landing.js" defer></script>
 </body>
 </html>
