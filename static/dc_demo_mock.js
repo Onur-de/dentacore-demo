@@ -9,10 +9,16 @@
   } catch {}
   try {
     if ("serviceWorker" in navigator && navigator.serviceWorker) {
+      if (typeof navigator.serviceWorker.getRegistrations === "function") {
+        navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+      }
       Object.defineProperty(navigator.serviceWorker, "register", {
         configurable: true,
         value: () => Promise.resolve({ scope: "./", unregister: () => Promise.resolve(true) }),
       });
+    }
+    if (typeof caches !== "undefined" && caches && typeof caches.keys === "function") {
+      caches.keys().then((ks) => ks.filter((k) => k.startsWith("dentacore-")).forEach((k) => caches.delete(k))).catch(() => {});
     }
   } catch {}
 
@@ -85,20 +91,31 @@
       { id: 6, name: "Şükrü Çağlar İğdır", display_name: "Şükrü Çağlar İğdır", birth_date: "1986-01-27", lang: "tr", channel: "ig", active: true, raw_phone: "+905365550881", phone: "+90 5** *** 08 81", email: "sukru.demo@ornek.test", city: "İstanbul / Üsküdar", balance: 3200, red_flag: false, created_at: atDay(-1, 16), last_appt: atDay(1, 10) },
     ],
     appointments: [
-      { id: 11, starts_at: atDay(0, 10, 0), duration_min: 45, treatment: "İmplant Üst Yapı Kontrol", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "wa", patient_id: 1, patient: "Ayşe Demir", doctor: "Dt. Ahmet Yılmaz", red_flag: true },
-      { id: 12, starts_at: atDay(0, 11, 0), duration_min: 60, treatment: "Kanal Tedavisi (2. Seans)", chair: "2", status: "confirmed", fsm_state: "IN_CHAIR", seat_readiness: "IN_USE", source: "panel", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dt. Selin Karahan", red_flag: false },
+      { id: 10, starts_at: atDay(0, 9, 0), duration_min: 45, treatment: "Kanal Tedavisi (1. Seans)", chair: "1", status: "done", fsm_state: "COMPLETED", seat_readiness: "READY", source: "wa", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
+      { id: 18, starts_at: atDay(0, 9, 0), duration_min: 45, treatment: "Kompozit Dolgu", chair: "2", status: "done", fsm_state: "COMPLETED", seat_readiness: "READY", source: "panel", patient_id: 6, patient: "Şükrü Çağlar İğdır", doctor: "Dt. Selin Karahan", red_flag: false },
+      { id: 11, starts_at: atDay(0, 10, 0), duration_min: 45, treatment: "İmplant Üst Yapı Kontrol", chair: "1", status: "in_chair", fsm_state: "IN_CHAIR", seat_readiness: "IN_USE", source: "wa", patient_id: 1, patient: "Ayşe Demir", doctor: "Dt. Ahmet Yılmaz", red_flag: true },
+      { id: 12, starts_at: atDay(0, 11, 0), duration_min: 60, treatment: "Kanal Tedavisi (2. Seans)", chair: "2", status: "in_chair", fsm_state: "IN_CHAIR", seat_readiness: "IN_USE", source: "panel", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dt. Selin Karahan", red_flag: false },
+      { id: 19, starts_at: atDay(0, 10, 0), duration_min: 30, treatment: "Ortodonti Kontrol", chair: "3", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "panel", patient_id: 3, patient: "Zeynep Arslan", doctor: "Dt. Mert Arslan", red_flag: false },
       { id: 13, starts_at: atDay(0, 13, 30), duration_min: 45, treatment: "Zirkonyum Prova", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "ig", patient_id: 3, patient: "Zeynep Arslan", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
-      { id: 14, starts_at: atDay(0, 15, 0), duration_min: 60, treatment: "All-on-4 Consultation (EN)", chair: "2", status: "booked", fsm_state: "REQUESTED", seat_readiness: "NOT_READY", source: "wa", patient_id: 4, patient: "Oliver Bennett", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
-      { id: 15, starts_at: atDay(0, 16, 30), duration_min: 30, treatment: "Diş Taşı Temizliği", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Selin Karahan", red_flag: false },
+      { id: 20, starts_at: atDay(0, 14, 0), duration_min: 45, treatment: "Diş Çekimi & Kontrol", chair: "3", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "wa", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dt. Mert Arslan", red_flag: false },
+      { id: 14, starts_at: atDay(0, 15, 0), duration_min: 60, treatment: "All-on-4 Consultation (EN)", chair: "2", status: "booked", fsm_state: "REQUESTED", seat_readiness: "NOT_READY", source: "wa", patient_id: 4, patient: "Oliver Bennett", doctor: "Dt. Selin Karahan", red_flag: false },
+      { id: 15, starts_at: atDay(0, 16, 0), duration_min: 30, treatment: "Diş Taşı Temizliği", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
       { id: 16, starts_at: atDay(1, 10, 0), duration_min: 45, treatment: "Estetik Kompozit Dolgu", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "ig", patient_id: 6, patient: "Şükrü Çağlar İğdır", doctor: "Dt. Selin Karahan", red_flag: false },
     ],
     odontogram: {
       1: [
-        { id: 501, tooth_fdi: 36, surface: "FULL", status: "treated", procedure: "İmplant Yerleştirme", note: "Osteointegrasyon sorunsuz", created_at: atDay(-40, 11) },
-        { id: 502, tooth_fdi: 16, surface: "O", status: "planned", procedure: "Kompozit Dolgu", note: "Kontrol sonrası planlandı", created_at: atDay(-2, 10) },
+        { id: 501, tooth_fdi: 36, surface: "FULL", surfaces: ["O", "M"], status: "implant", procedure: "İmplant Yerleştirme", procedure_name: "İmplant Yerleştirme", note: "Osteointegrasyon sorunsuz", created_at: atDay(-40, 11) },
+        { id: 502, tooth_fdi: 16, surface: "O", surfaces: ["O"], status: "planned", procedure: "Kompozit Dolgu", procedure_name: "Kompozit Dolgu", note: "Kontrol sonrası planlandı", created_at: atDay(-2, 10) },
+        { id: 505, tooth_fdi: 26, surface: "O", surfaces: ["O", "D"], status: "root_canal", procedure: "Kanal Tedavisi", procedure_name: "Kanal Tedavisi", note: "Apex kontrolü tamamlandı", created_at: atDay(-18, 14) },
+        { id: 506, tooth_fdi: 14, surface: "O", surfaces: ["O"], status: "caries", procedure: "Dentin Çürüğü Tespiti", procedure_name: "Dentin Çürüğü Tespiti", note: "Bitewing doğrulaması yapıldı", created_at: atDay(-1, 9) },
       ],
-      2: [{ id: 503, tooth_fdi: 46, surface: "M", status: "treated", procedure: "Kanal Tedavisi", note: "Kök kanal dolumu tamam", created_at: atDay(-10, 12) }],
-      3: [{ id: 504, tooth_fdi: 11, surface: "FULL", status: "planned", procedure: "Zirkonyum Kron", note: "Renk A1 seçildi", created_at: atDay(-5, 14) }],
+      2: [{ id: 503, tooth_fdi: 46, surface: "M", surfaces: ["M", "O"], status: "treated", procedure: "Kanal Tedavisi", procedure_name: "Kanal Tedavisi", note: "Kök kanal dolumu tamam", created_at: atDay(-10, 12) }],
+      3: [{ id: 504, tooth_fdi: 11, surface: "FULL", surfaces: ["B", "L"], status: "crown", procedure: "Zirkonyum Kron", procedure_name: "Zirkonyum Kron", note: "Renk A1 seçildi", created_at: atDay(-5, 14) }],
+      5: [
+        { id: 507, tooth_fdi: 36, surface: "O", surfaces: ["O", "M"], status: "root_canal", procedure: "Kanal Tedavisi (1. Seans)", procedure_name: "Kanal Tedavisi (1. Seans)", note: "Kanal genişletme tamamlandı", created_at: atDay(0, 9) },
+        { id: 508, tooth_fdi: 16, surface: "O", surfaces: ["O"], status: "treated", procedure: "Kompozit Dolgu", procedure_name: "Kompozit Dolgu", note: "Oklüzal restorasyon", created_at: atDay(-12, 11) },
+        { id: 509, tooth_fdi: 46, surface: "D", surfaces: ["D"], status: "planned", procedure: "Diş Taşı Temizliği", procedure_name: "Diş Taşı Temizliği", note: "16:00 seansı planlandı", created_at: atDay(-1, 15) },
+      ],
     },
     perio: { 1: [{ id: 601, exam_date: todayYmd, tooth_fdi: 36, pd_mb: 2, pd_b: 2, pd_db: 3, pd_ml: 2, pd_l: 2, pd_dl: 2, bop: false, plaque: false, mobility: 0, furcation: 0, note: "Sağlıklı peri-implant doku" }] },
     medicalAlerts: {
@@ -157,6 +174,8 @@
       pmsLogs: [
         { id: 1, provider: "medicasimple", event_type: "patient.upserted", entity_type: "patient", local_id: 1, status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 15), updated_at: atDay(0, 9, 15) },
         { id: 2, provider: "medicasimple", event_type: "appointment.synced", entity_type: "appointment", local_id: 11, status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 30), updated_at: atDay(0, 9, 30) },
+        { id: 3, provider: "medicasimple", event_type: "treatment.planned", entity_type: "odontogram", local_id: 502, status: "pending", attempts: 0, last_error: "", created_at: atDay(0, 10, 5), updated_at: atDay(0, 10, 5) },
+        { id: 4, provider: "medicasimple", event_type: "invoice.export", entity_type: "payment", local_id: 1301, status: "dead", attempts: 3, last_error: "Uzak sunucu zaman aşımı (demo)", created_at: atDay(0, 8, 45), updated_at: atDay(0, 9, 0) },
       ],
       voiceCalls: [
         { id: 1, provider: "livekit", status: "completed", transferred_to_human: false, duration_sec: 74, summary: "Örnek Demo Çağrı: Hasta yarın 14:00 muayene slotu sordu, canlı takvimden önerildi.", created_at: atDay(0, 9, 45) },
@@ -177,8 +196,16 @@
         { id: 806, direction: "out", body: "Evet, 13:30 randevunuz koltuk 1 için hazırdır.", layer: "L1-kural", intent: "randevu_onay", created_at: atDay(0, 10, 10) },
       ],
     },
-    alerts: [{ id: 901, severity: "WARN", kind: "postop", title: "Post-op 24 sa kontrolü", detail: "Ayşe Demir — hafif hassasiyet bildirimi (ağrı: 4/10)", patient_id: 1, created_at: atDay(0, 9, 0), acked: false }],
-    waitlist: [{ id: 951, patient_id: 6, patient: "Şükrü Çağlar İğdır", treatment: "Estetik Dolgu", priority_score: 88, status: "waiting", created_at: atDay(-1, 11) }],
+    alerts: [
+      { id: 901, severity: "HIGH", kind: "allergy", title: "Alerji & Post-op", detail: "Ayşe Demir — Penisilin alerjisi, 24 sa kontrolü", patient_id: 1, created_at: atDay(0, 9, 0), acked: false },
+      { id: 902, severity: "WARN", kind: "delay", title: "Koltuk K-2", detail: "Mehmet Kaya — kanal tedavisi 10 dk uzadı", patient_id: 2, created_at: atDay(0, 10, 45), acked: false },
+      { id: 903, severity: "INFO", kind: "stock", title: "Kritik Stok", detail: "Nanohibrit Kompozit A2: 3 şırınga (min: 5)", patient_id: null, created_at: atDay(0, 8, 30), acked: false },
+    ],
+    waitlist: [
+      { id: 951, patient_id: 6, patient: "Şükrü Çağlar İğdır", treatment: "Estetik Dolgu", priority: "urgent", priority_score: 94, wait_min: 14, status: "waiting", created_at: atDay(0, 9, 45) },
+      { id: 952, patient_id: 3, patient: "Zeynep Arslan", treatment: "Zirkonyum Prova", priority: "high", priority_score: 82, wait_min: 9, status: "waiting", created_at: atDay(0, 10, 0) },
+      { id: 953, patient_id: 4, patient: "Oliver Bennett", treatment: "Implant Consult", priority: "normal", priority_score: 70, wait_min: 5, status: "waiting", created_at: atDay(0, 10, 15) },
+    ],
     templates: [
       { id: 1, name: "appointment_reminder", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Sayın hastamız, {{1}} tarihli saat {{2}} randevunuzu hatırlatırız." },
       { id: 2, name: "postop_2h", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Geçmiş olsun. {{1}} sonrası ilk 2 saat durumunuzu paylaşabilirsiniz." },
@@ -190,8 +217,9 @@
       { id: 1003, name: "Steril Nitril Eldiven (M)", sku: "ELD-M", unit: "kutu", qty: 28, min_qty: 10, unit_cost_kurus: 14500, lot_no: "LOT-2026-E1", expiry_date: "2028-12-31", category: "Sarf" },
     ],
     labOrders: [
-      { id: 1101, patient_id: 3, patient: "Zeynep Arslan", lab_name: "Anadolu Dental Lab", work_type: "Zirkonyum 3 Üye Kron", status: "IN_PROGRESS", sent_date: todayYmd, due_date: todayYmd, cost_kurus: 480000, tooth_fdi: "11-12-13" },
-      { id: 1102, patient_id: 1, patient: "Ayşe Demir", lab_name: "Anadolu Dental Lab", work_type: "İmplant Abutment", status: "DELIVERED", sent_date: todayYmd, due_date: todayYmd, cost_kurus: 320000, tooth_fdi: "36" },
+      { id: 1101, patient_id: 3, patient: "Zeynep Arslan", patient_name: "Zeynep Arslan", lab_name: "Anadolu Dental Lab", work_type: "Zirkonyum 3 Üye Kron", procedure_type: "Zirkonyum 3 Üye Kron", shade_color: "A1", status: "sent", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 4800, cost_kurus: 480000, tooth_fdi: "11-12-13" },
+      { id: 1102, patient_id: 1, patient: "Ayşe Demir", patient_name: "Ayşe Demir", lab_name: "Anadolu Dental Lab", work_type: "İmplant Abutment", procedure_type: "İmplant Abutment", shade_color: "A2", status: "delivered", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 3200, cost_kurus: 320000, tooth_fdi: "36" },
+      { id: 1103, patient_id: 4, patient: "Oliver Bennett", patient_name: "Oliver Bennett", lab_name: "Estetik Seramik Lab", work_type: "Porselen Laminate", procedure_type: "Porselen Laminate", shade_color: "BL2", status: "rehearsal", is_delayed: false, sent_date: todayYmd, due_date: todayYmd, cost: 6500, cost_kurus: 650000, tooth_fdi: "21-22" },
     ],
     implants: [{ id: 1201, patient_id: 1, patient: "Ayşe Demir", tooth_fdi: 36, brand: "Straumann", model: "BLX 4.0×10", lot_no: "LOT-2026-A4", serial_no: "SN-99104", placed_at: todayYmd }],
     payments: [
@@ -279,6 +307,7 @@
   }
 
   function route(path, searchParams, method, body) {
+    let m;
     if (path === "/auth/me") return jsonResp({ csrf: "demo-csrf-token", user: state.user, scope: "full", clinic: state.settings.name, clinic_id: 1, home_clinic_id: 1, idle_seconds: 3600 });
     if (path === "/auth/login") return jsonResp({ ok: true, csrf: "demo-csrf-token", scope: "full", user: state.user });
     if (path === "/auth/logout" || path === "/auth/sessions/revoke-all") return jsonResp({ ok: true, demo_note: "Demo oturumu yenilendi" });
@@ -313,7 +342,12 @@
     }
     if (path === "/api/v1/integrations/pms/test" && method === "POST") return jsonResp({ ok: true, provider: "medicasimple", status: "configured" });
     if (path === "/api/v1/integrations/pms/logs" && method === "GET") return jsonResp({ items: state.integrations.pmsLogs });
-    if (path === "/api/v1/integrations/pms/health" && method === "GET") return jsonResp({ ok: true, clinic_id: 1, pending: 0, processing: 0, stale_processing: 0, failed: 0, dead: 0, synced: state.integrations.pmsLogs.length });
+    if ((m = path.match(/^\/api\/v1\/integrations\/pms\/outbox\/(\d+)\/requeue$/)) && method === "POST") {
+      const hit = state.integrations.pmsLogs.find((x) => x.id === Number(m[1]));
+      if (hit) { hit.status = "pending"; hit.last_error = ""; hit.updated_at = new Date().toISOString(); }
+      return jsonResp({ ok: true, id: Number(m[1]), status: "pending" });
+    }
+    if (path === "/api/v1/integrations/pms/health" && method === "GET") return jsonResp({ ok: true, clinic_id: 1, pending: state.integrations.pmsLogs.filter((x) => x.status === "pending").length, processing: 0, stale_processing: 0, failed: 0, dead: state.integrations.pmsLogs.filter((x) => x.status === "dead").length, synced: state.integrations.pmsLogs.filter((x) => x.status === "synced").length });
 
     if (path === "/api/v1/integrations/meta/embedded-signup-config" && method === "GET") {
       return jsonResp({
@@ -328,7 +362,7 @@
       return jsonResp({ ok: true, approved: true, meta_review_status: "pending_meta_review" });
     }
     if (path === "/api/v1/integrations/meta/test" && method === "POST") return jsonResp({ ok: true, status: "configured" });
-    let m = path.match(/^\/api\/v1\/integrations\/meta\/(whatsapp|instagram)$/);
+    m = path.match(/^\/api\/v1\/integrations\/meta\/(whatsapp|instagram)$/);
     if (m) {
       const ch = m[1];
       const cur = state.integrations.meta[ch];
@@ -438,15 +472,16 @@
     // Core Klinik Panel Rotaları
     if (path === "/app/api/overview") {
       const tod = state.appointments.filter((a) => a.starts_at.slice(0, 10) === todayYmd);
-      const conf = tod.filter((a) => a.status === "confirmed").length;
+      const conf = tod.filter((a) => a.status === "confirmed" || a.status === "in_chair" || a.status === "done").length;
       const paid = state.payments.reduce((acc, u) => acc + u.amount, 0);
+      const todayPaid = state.payments.filter((u) => u.created_at.slice(0, 10) === todayYmd).reduce((acc, u) => acc + u.amount, 0);
       return jsonResp({
-        today: { appointments: tod.length, confirmed: conf, occupancy: Math.min(95, tod.length * 14) },
+        today: { appointments: tod.length, capacity: 16, confirmed: conf, occupancy: Math.min(95, Math.round((tod.length / 16) * 100)), revenue_try: todayPaid },
         attendance_30d: { done: 142, noshow: 4, noshow_rate: 2.7 },
         tokens_30d: { replies: 318, llm_free_pct: 84, tokens: 12400 },
-        counts: { alerts: state.alerts.filter((a) => !a.acked).length, waitlist: state.waitlist.length, refills: 1, low_stock: state.inventory.filter((a) => a.qty <= a.min_qty).length, postop_alarms: 1 },
-        finance: { month_paid: paid, month_billed: 57200, receivable: 18200 },
-        month: { paid_try: paid, billed_try: 57200, receivable_try: 18200 },
+        counts: { patients: state.patients.length, active_patients: 148, active_treatments: 24, unread_messages: 3, alerts: state.alerts.filter((a) => !a.acked).length, waitlist: state.waitlist.length, refills: 1, low_stock: state.inventory.filter((a) => a.qty <= a.min_qty).length, postop_alarms: 1 },
+        finance: { today_paid: todayPaid, today_billed: 32500, month_paid: paid + 109500, month_billed: 186000, receivable: 37500 },
+        month: { paid_try: paid + 109500, billed_try: 186000, receivable_try: 37500 },
         series: Array.from({ length: 14 }, (_, idx) => ({ day: shortDay(idx - 13), msgs: 14 + (idx * 5) % 19, appts: 5 + (idx * 3) % 7 })),
       });
     }
