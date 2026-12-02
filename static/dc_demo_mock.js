@@ -418,8 +418,9 @@
         sms.sender_title = body.sender_title ?? sms.sender_title;
         sms.username = body.username ?? sms.username;
         sms.iys_brand_code = body.iys_brand_code ?? sms.iys_brand_code;
-        if (body.api_key) sms.has_api_key = true;
-        sms.active = Boolean(body.active && sms.provider !== "disabled" && sms.sender_title);
+        if (body.clear_api_key) sms.has_api_key = false;
+        else if (body.api_key) sms.has_api_key = true;
+        sms.active = Boolean(body.active && sms.provider !== "disabled" && sms.sender_title && sms.has_api_key);
         sms.status = sms.active ? "configured" : "not_configured";
         return jsonResp({ ok: true, ...sms });
       }
@@ -584,6 +585,7 @@
         attendance_30d: { done: 142, noshow: 4, noshow_rate: 2.7 },
         tokens_30d: { replies: 318, llm_free_pct: 84, tokens: 12400 },
         counts: { patients: state.patients.length, active_patients: 148, active_treatments: 24, unread_messages: 3, alerts: state.alerts.filter((a) => !a.acked).length, waitlist: state.waitlist.length, refills: 1, low_stock: state.inventory.filter((a) => a.qty <= a.min_qty).length, postop_alarms: 1 },
+        month: { billed_try: 186000, paid_try: paid + 109500 },
         finance: { today_paid: todayPaid, today_billed: 32500, month_paid: paid + 109500, month_billed: 186000, receivable: 37500 },
         month: { paid_try: paid + 109500, billed_try: 186000, receivable_try: 37500 },
         series: Array.from({ length: 14 }, (_, idx) => ({ day: shortDay(idx - 13), msgs: 14 + (idx * 5) % 19, appts: 5 + (idx * 3) % 7 })),
@@ -622,7 +624,7 @@
       const slice = pool.slice(0, lim);
       const nextCid = hasMore && slice.length ? slice[slice.length - 1].id : null;
       const items = slice.map((a) => ({
-        id: a.id, display_name: a.name, patient_code: `H-${1000 + a.id}`, phone: maskPhone(a.raw_phone || a.phone), birth_date: a.birth_date || "", active: a.active, balance: a.balance, red_flag: a.red_flag, city: a.city,
+        id: a.id, display_name: a.name, patient_code: `H-${1000 + a.id}`, phone: maskPhone(a.raw_phone || a.phone), birth_date: a.birth_date || "", active: a.active, balance: a.balance, red_flag: Boolean(a.red_flag), last_appt: a.last_appt || null, city: a.city,
       }));
       return jsonResp({ query_normalized: q, tokens: q ? q.split(/\s+/) : [], limit: lim, has_more: hasMore, next_cursor_id: nextCid, total_pool: state.patients.length, working_set_exempt: false, items });
     }
