@@ -130,7 +130,7 @@
     },
     documents: {
       1: [
-        { id: 1501, category: "xray", stage: "panoramic", filename: "opg_panoramik_ornek_demo.svg", mime: "image/svg+xml", size_bytes: 18432, qc_verdict: "ok", is_pdf: false, is_xray: true, download_url: demoXraySvg, created_at: atDay(-12, 10) },
+        { id: 1501, category: "xray", stage: "panoramic", filename: "Panoramik OPG (H-1001)", mime: "image/webp", size_bytes: 94208, qc_verdict: "ok", is_pdf: false, is_xray: true, download_url: "/static/landing-panoramic.webp", note: "Diş 36 implant osteointegrasyonu stabil, Diş 26 kanal dolumu homojen.", created_at: atDay(-12, 10) },
         { id: 1502, category: "document", stage: "tedavi_plani", filename: "dentacore_tedavi_plani_H1001_demo.pdf", mime: "application/pdf", size_bytes: 24576, qc_verdict: "ok", is_pdf: true, is_xray: false, download_url: makeDemoPdfBlobUrl("Tedavi Plani Ozeti", "Ayse Demir", "Dis 36 implant kontrolu ve Dis 16 dolgu plani"), created_at: atDay(-3, 14) },
       ],
     },
@@ -234,7 +234,16 @@
       { id: 1302, patient_id: 2, patient: "Mehmet Kaya", amount: 6500, method: "CASH", note: "Kanal tedavisi", created_at: atDay(0, 11, 45) },
       { id: 1303, patient_id: 3, patient: "Zeynep Arslan", amount: 14000, method: "IBAN", note: "Zirkonyum ön ödeme", created_at: atDay(-1, 15, 0) },
     ],
-    closings: [{ id: 1401, period_date: todayYmd, cash_kurus: 650000, pos_kurus: 1850000, iban_kurus: 1400000, status: "OPEN", closed_by: "Dt. Ahmet Yılmaz" }],
+    closings: [{ id: 1401, closing_date: todayYmd, opening_balance: 5000, cash_in: 6500, card_in: 18500, bank_in: 14000, closing_balance: 11500, physical_counted: 11500, diff: 0, closed_by_name: "Dt. Ahmet Yılmaz" }],
+    expenses: [
+      { id: 1601, category: "Laboratuvar", description: "Anadolu Dental Lab hakediş", amount: 4800, method: "havale", paid_at: atDay(0, 11, 0), supplier_name: "Anadolu Dental Lab" },
+      { id: 1602, category: "Sarf", description: "Kompozit ve steril eldiven alımı", amount: 2450, method: "kart", paid_at: atDay(-1, 14, 0), supplier_name: "Medikal Depo A.Ş." },
+    ],
+    ussQueue: [
+      { id: 1701, patient_id: 1, payload_type: "islem", status: "NOT_CONFIGURED", created_at: atDay(0, 10, 20) },
+    ],
+    consents: {},
+    installments: {},
     unknownClasses: [],
     capTokens: [],
     audit: [
@@ -248,20 +257,54 @@
       legal_name: "Örnek Ağız ve Diş Sağlığı Ltd.",
       slug: "ornek-demo",
       city: "İstanbul",
-      address: "Örnek Cad. No:10 (Demo)",
+      address: "Örnek Cad. No:10 Kadıköy (Demo)",
       phone: "+90 216 555 01 01",
-      chairs: 3,
+      chairs: 5,
       work_minutes: 600,
+      slot_step_min: 15,
+      buffer_min: 5,
+      default_lang: "tr",
+      forfeit_deposit_on_noshow: true,
+      working_hours_json: JSON.stringify({ mon_fri: ["09:00", "19:00"], sat: ["09:00", "15:00"], sun: null }),
+      data_residency_label: "Türkiye · PostgreSQL 17 (Demo Ön İzleme)",
+      pilot_min_l2_enabled: false,
       wa_phone_id: "DEMO_DRY_RUN",
       ig_handle: "@ornek_demo",
       google_review_url: "",
       autopilot_name: "DentaCore Asistan",
+      ai_custom_rules_json: JSON.stringify({ tone: "profesyonel", share_price_ranges: true, custom_instructions: "Randevudan 15 dk önce klinikte olmayı hatırlat." }),
     },
   };
+  state.integrations.sms = { provider: "netgsm", sender_title: "DENTACORE", username: "", has_api_key: false, iys_brand_code: "", active: false, status: "not_configured" };
+
+  // 10.000 - 100.000 hasta stres testi destegi (?stress=10000)
+  try {
+    const stressN = Math.min(100000, Math.max(0, Number(new URLSearchParams(window.location.search || "").get("stress") || 0)));
+    if (stressN > state.patients.length) {
+      const fNames = ["Ahmet", "Mehmet", "Ayşe", "Fatma", "Zeynep", "Emre", "Burak", "Selin", "Deniz", "Ceren", "Can", "Ece", "Murat", "Elif", "Kerem", "Buse"];
+      const lNames = ["Yılmaz", "Kaya", "Demir", "Çelik", "Şahin", "Yıldız", "Arslan", "Öztürk", "Aydın", "Özdemir", "Koç", "Kurt", "Aslan", "Çetin", "Kara", "Aksoy"];
+      const cities = ["İstanbul / Kadıköy", "İstanbul / Beşiktaş", "Ankara / Çankaya", "İzmir / Karşıyaka", "Bursa / Nilüfer"];
+      for (let i = state.patients.length + 1; i <= stressN; i += 1) {
+        const nm = `${fNames[i % fNames.length]} ${lNames[(i * 7) % lNames.length]} #${i}`;
+        state.patients.push({
+          id: i, name: nm, display_name: nm, birth_date: `19${70 + (i % 35)}-0${1 + (i % 9)}-${10 + (i % 18)}`,
+          lang: "tr", channel: i % 3 === 0 ? "ig" : "wa", active: i % 19 !== 0,
+          raw_phone: `+9053${String(10000000 + i).slice(-8)}`, phone: `+90 5** *** ${String(i).padStart(4, "0").slice(-4)}`,
+          email: `hasta${i}@ornek.test`, city: cities[i % cities.length], balance: (i % 5 === 0) ? (i % 12) * 500 : 0,
+          red_flag: i % 41 === 0, created_at: atDay(-(i % 120), 10), last_appt: null,
+        });
+      }
+      state.nextId = Math.max(state.nextId, stressN + 1000);
+    }
+  } catch {}
 
   const jsonResp = (data, status = 200) => new Response(JSON.stringify(data), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+  const textResp = (txt, mime = "text/plain; charset=utf-8") => new Response(txt, {
+    status: 200,
+    headers: { "Content-Type": mime },
   });
 
   const parseBody = (init) => {
@@ -275,6 +318,7 @@
     const wa = state.integrations.meta.whatsapp;
     const ig = state.integrations.meta.instagram;
     const vc = state.integrations.voice;
+    const sms = state.integrations.sms;
     const pmsSt = !pms.enabled ? "disabled" : (pms.last_verified_at ? "verified" : (pms.base_url && (pms.has_api_key || pms.has_webhook_secret) ? "configured" : "queued_only"));
     const waSt = wa.active && wa.last_verified_at ? "verified" : (wa.active && wa.external_account_id ? "configured" : "not_configured");
     const igSt = ig.active && ig.last_verified_at ? "verified" : (ig.active && ig.external_account_id ? "configured" : "not_configured");
@@ -283,11 +327,11 @@
       clinic_id: 1,
       cards: [
         { id: "medicasimple", category: "clinical", title: "MedicaSimple / PMS Köprüsü", status: pmsSt, mode: pms.mode, last_sync_at: pms.last_sync_at, last_verified_at: pms.last_verified_at },
-        { id: "enabiz_uss", category: "clinical", title: "e-Nabız / USS Hazırlık", status: "planned", queued_items: 0 },
+        { id: "enabiz_uss", category: "clinical", title: "e-Nabız / USS Hazırlık", status: "planned", queued_items: state.ussQueue.length },
         { id: "whatsapp", category: "messaging", title: "WhatsApp Business", status: waSt, coexistence_enabled: wa.coexistence_enabled, ai_auto_reply_enabled: wa.ai_auto_reply_enabled, templates_approved: wa.default_templates_approved, last_verified_at: wa.last_verified_at },
         { id: "instagram", category: "messaging", title: "Instagram (Meta)", status: igSt, ai_auto_reply_enabled: ig.ai_auto_reply_enabled, last_verified_at: ig.last_verified_at },
         { id: "voice_ai", category: "voice", title: "Sesli AI Resepsiyonist", status: vcSt, voice_provider: vc.voice_provider, cross_border_mechanism: vc.cross_border_mechanism, total_calls: state.integrations.voiceCalls.length, handoffs: 1 },
-        { id: "sms", category: "messaging", title: "SMS", status: "not_configured" },
+        { id: "sms", category: "messaging", title: "SMS", status: sms.status || "not_configured" },
         { id: "pacs_dicom", category: "radiology", title: "Röntgen / DICOM Karantina", status: "local_only" },
         { id: "eimza", category: "documents", title: "PDF Belge Taslakları", status: "local_only" },
         { id: "efatura", category: "billing", title: "e-Fatura / e-Arşiv", status: "planned" },
@@ -318,16 +362,18 @@
     if (path === "/auth/me") return jsonResp({ csrf: "demo-csrf-token", user: state.user, scope: "full", clinic: state.settings.name, clinic_id: 1, home_clinic_id: 1, idle_seconds: 3600 });
     if (path === "/auth/login") return jsonResp({ ok: true, csrf: "demo-csrf-token", scope: "full", user: state.user });
     if (path === "/auth/logout" || path === "/auth/sessions/revoke-all") return jsonResp({ ok: true, demo_note: "Demo oturumu yenilendi" });
-    if (path === "/auth/totp/setup") return jsonResp({ secret: "DEMO-ONLY-TOTP", otpauth_uri: "otpauth://totp/DentaCore:demo", recovery_codes: ["DEMO-0001", "DEMO-0002"] });
-    if (path === "/auth/totp/enable") return jsonResp({ ok: true });
+    if (path === "/auth/totp/setup") return jsonResp({ secret: "DEMO-ONLY-TOTP", otpauth_uri: "otpauth://totp/DentaCore:demo", recovery_codes: ["DEMO-0001", "DEMO-0002", "DEMO-0003"] });
+    if (path === "/auth/totp/enable") return jsonResp({ ok: true, recovery_codes: ["DEMO-0001", "DEMO-0002", "DEMO-0003"] });
+    if (path.startsWith("/auth/webauthn/")) return jsonResp({ ok: false, detail: "Passkey / WebAuthn yalnızca canlı HTTPS sunucuda etkindir (demo önizleme)." }, 400);
     if (path === "/lead" || path === "/api/campaigns/track") return jsonResp({ ok: true, status: "DEMO_PREVIEW", message: "Demo modunda önizleme kaydedildi." });
 
     // v7.0 Entegrasyon Merkezi
     if (path === "/api/v1/integrations/overview" && method === "GET") return jsonResp(buildIntegrationsOverview());
     if (path === "/api/v1/integrations/pms" && method === "GET") {
       const pms = state.integrations.pms;
+      const prov = searchParams.get("provider") || pms.provider;
       const st = !pms.enabled ? "disabled" : (pms.last_verified_at ? "verified" : (pms.base_url && (pms.has_api_key || pms.has_webhook_secret) ? "configured" : "queued_only"));
-      return jsonResp({ ...pms, status: st });
+      return jsonResp({ ...pms, provider: prov, status: st });
     }
     if (path === "/api/v1/integrations/pms" && method === "PUT") {
       const pms = state.integrations.pms;
@@ -348,6 +394,45 @@
       return jsonResp({ ok: true, provider: body.provider || "medicasimple", one_time_secret: `whsec_demo_${rand}`, masked: `••••••••${rand.slice(-4)}` });
     }
     if (path === "/api/v1/integrations/pms/test" && method === "POST") return jsonResp({ ok: true, provider: "medicasimple", status: "configured" });
+    if (path === "/api/v1/integrations/pms/sync" && method === "POST") {
+      const ev = { id: ++state.nextId, provider: body.provider || "medicasimple", event_type: "manual.batch_sync", entity_type: "patient", local_id: 1, status: "pending", attempts: 0, last_error: "", created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+      state.integrations.pmsLogs.unshift(ev);
+      return jsonResp({ ok: true, queued: 1, provider: ev.provider });
+    }
+    if (path === "/api/v1/integrations/pms/export.csv") {
+      const csv = "\ufeffid,hasta,telefon,sehir,bakiye\n" + state.patients.slice(0, 50).map((p) => `${p.id},"${p.name}","${maskPhone(p.raw_phone || p.phone)}","${p.city || ""}",${p.balance || 0}`).join("\n");
+      return textResp(csv, "text/csv; charset=utf-8");
+    }
+    if (path === "/api/v1/integrations/pms/calendar.ics") {
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DentaCore v7.0//TR", ...state.appointments.slice(0, 30).map((a) => `BEGIN:VEVENT\r\nUID:dc-${a.id}@demo\r\nSUMMARY:${a.patient} - ${a.treatment}\r\nEND:VEVENT`), "END:VCALENDAR"].join("\r\n");
+      return textResp(ics, "text/calendar; charset=utf-8");
+    }
+    if (path.startsWith("/app/api/export/") && path.endsWith(".csv")) {
+      const csv = "\ufefftarih,aciklama,tutar,kanal\n" + state.payments.map((p) => `${p.created_at.slice(0, 10)},"${p.patient} - ${p.note}",${p.amount},${p.method}`).join("\n");
+      return textResp(csv, "text/csv; charset=utf-8");
+    }
+    if (path === "/api/v1/integrations/sms") {
+      const sms = state.integrations.sms;
+      if (method === "PUT") {
+        sms.provider = body.provider || sms.provider;
+        sms.sender_title = body.sender_title ?? sms.sender_title;
+        sms.username = body.username ?? sms.username;
+        sms.iys_brand_code = body.iys_brand_code ?? sms.iys_brand_code;
+        if (body.api_key) sms.has_api_key = true;
+        sms.active = Boolean(body.active && sms.provider !== "disabled" && sms.sender_title);
+        sms.status = sms.active ? "configured" : "not_configured";
+        return jsonResp({ ok: true, ...sms });
+      }
+      return jsonResp(sms);
+    }
+    if (path === "/api/v1/uss/queue") {
+      if (method === "POST") {
+        const it = { id: ++state.nextId, patient_id: body.patient_id || 1, payload_type: body.payload_type || "muayene", status: "NOT_CONFIGURED", created_at: new Date().toISOString() };
+        state.ussQueue.unshift(it);
+        return jsonResp({ ok: true, id: it.id, status: "NOT_CONFIGURED" });
+      }
+      return jsonResp({ kts_certified: false, show_send_button: false, status_mode: "NOT_CONFIGURED", items: state.ussQueue });
+    }
     if (path === "/api/v1/integrations/pms/logs" && method === "GET") return jsonResp({ items: state.integrations.pmsLogs });
     if ((m = path.match(/^\/api\/v1\/integrations\/pms\/outbox\/(\d+)\/requeue$/)) && method === "POST") {
       const hit = state.integrations.pmsLogs.find((x) => x.id === Number(m[1]));
@@ -362,7 +447,14 @@
         whatsapp_connected: Boolean(state.integrations.meta.whatsapp.active),
         instagram_connected: Boolean(state.integrations.meta.instagram.active),
         default_templates_approved: Boolean(state.integrations.meta.whatsapp.default_templates_approved),
+        coexistence_heartbeat: { status: "ok", warning: "" },
       });
+    }
+    if (path === "/api/v1/integrations/meta/embedded-signup/exchange" && method === "POST") {
+      state.integrations.meta.whatsapp.active = true;
+      state.integrations.meta.whatsapp.external_account_id = "demo_phone_id_v4";
+      state.integrations.meta.whatsapp.last_verified_at = new Date().toISOString();
+      return jsonResp({ ok: true, channel: "whatsapp", status: "verified" });
     }
     if (path === "/api/v1/integrations/meta/approve-templates" && method === "POST") {
       state.integrations.meta.whatsapp.default_templates_approved = true;
@@ -413,6 +505,7 @@
       const ok = vc.voice_provider !== "disabled" && Boolean(vc.sip_domain) && Boolean(vc.transfer_phone_e164);
       return jsonResp({ ok, missing_fields: ok ? [] : ["voice_provider (disabled)"], detail: ok ? "Hazır" : "Sesli AI pilotta kapalıdır." });
     }
+    if (path === "/api/v1/voice/erasure/by-phone" && method === "POST") return jsonResp({ ok: true, anonymized_count: 1 });
     if (path === "/api/v1/voice/calls" && method === "GET") return jsonResp({ calls: state.integrations.voiceCalls });
 
     if (path === "/api/v1/ai/conversational/turn" && method === "POST") {
@@ -443,7 +536,11 @@
     // v7.0 Hasta 360 Radyoloji & PDF Belgeleri
     if ((m = path.match(/^\/api\/v1\/patients\/(\d+)\/documents$/)) && method === "GET") {
       const pid = Number(m[1]);
-      return jsonResp({ patient_id: pid, documents: state.documents[pid] || [] });
+      const kind = searchParams.get("kind") || "all";
+      let docs = state.documents[pid] || [];
+      if (kind === "xray") docs = docs.filter((d) => d.is_xray && !d.is_pdf);
+      else if (kind === "pdf") docs = docs.filter((d) => d.is_pdf);
+      return jsonResp({ patient_id: pid, documents: docs });
     }
     if ((m = path.match(/^\/api\/v1\/patients\/(\d+)\/documents\/generate-pdf$/)) && method === "POST") {
       const pid = Number(m[1]);
@@ -501,18 +598,35 @@
     if ((m = path.match(/^\/api\/v1\/appointments\/(\d+)\/seat-readiness$/)) && method === "POST") {
       const ap = state.appointments.find((n) => n.id === Number(m[1]));
       if (ap && body.seat_readiness) ap.seat_readiness = body.seat_readiness;
-      return jsonResp({ ok: true, id: Number(m[1]), seat_readiness: ap ? ap.seat_readiness : "READY" });
+      return jsonResp({ ok: true, id: Number(m[1]), seat_readiness: ap ? ap.seat_readiness : "READY", appointment: { id: Number(m[1]), seat_readiness: ap ? ap.seat_readiness : "READY" } });
     }
     if (path === "/api/v1/outbox/unknown-classes") return jsonResp({ items: state.unknownClasses, open_count: state.unknownClasses.length });
-    if (path === "/api/v1/outbox/drain-status") return jsonResp({ pending: 0, processing: 0, dead: 0, ok: true });
+    if ((m = path.match(/^\/api\/v1\/outbox\/unknown-classes\/(\d+)\/resolve$/)) && method === "POST") {
+      state.unknownClasses = state.unknownClasses.filter((x) => x.id !== Number(m[1]));
+      return jsonResp({ ok: true });
+    }
+    if (path === "/api/v1/outbox/drain-status") return jsonResp({ draining: false, in_flight: 0, pgbouncer_mode: "transaction", pending: 0, processing: 0, dead: 0, ok: true });
+    if ((m = path.match(/^\/api\/v1\/encounters\/(\d+)\/outbox$/))) return jsonResp({ encounter_id: Number(m[1]), effects: [] });
+    if ((m = path.match(/^\/api\/v1\/encounters\/(\d+)\/outbox\/process$/)) && method === "POST") return jsonResp({ ok: true, processed: 0 });
+    if ((m = path.match(/^\/api\/v1\/outbox\/(\d+)\/reconcile$/)) && method === "POST") return jsonResp({ ok: true, id: Number(m[1]), status: "reconciled" });
     if (path === "/api/v1/patients/search" && method === "POST") {
       const q = String(body.q || "").trim().toLowerCase();
-      const items = state.patients.filter((a) => !q || a.name.toLowerCase().includes(q) || `h-${1000 + a.id}`.includes(q)).map((a) => ({
-        id: a.id, display_name: a.name, birth_date: a.birth_date || "", active: a.active, balance: a.balance, red_flag: a.red_flag, city: a.city,
+      const lim = Math.max(1, Math.min(25, Number(body.limit || 25)));
+      const cid = body.cursor_id ? Number(body.cursor_id) : null;
+      let pool = state.patients.filter((a) => !q || a.name.toLowerCase().includes(q) || `h-${1000 + a.id}`.includes(q) || String(a.id) === q || (a.raw_phone && a.raw_phone.includes(q)));
+      if (!q) {
+        pool = pool.slice().sort((a, b) => b.id - a.id);
+        if (cid) pool = pool.filter((a) => a.id < cid);
+      }
+      const hasMore = pool.length > lim;
+      const slice = pool.slice(0, lim);
+      const nextCid = hasMore && slice.length ? slice[slice.length - 1].id : null;
+      const items = slice.map((a) => ({
+        id: a.id, display_name: a.name, patient_code: `H-${1000 + a.id}`, phone: maskPhone(a.raw_phone || a.phone), birth_date: a.birth_date || "", active: a.active, balance: a.balance, red_flag: a.red_flag, city: a.city,
       }));
-      return jsonResp({ query_normalized: q, tokens: q ? [q] : [], limit: 25, working_set_exempt: false, items });
+      return jsonResp({ query_normalized: q, tokens: q ? q.split(/\s+/) : [], limit: lim, has_more: hasMore, next_cursor_id: nextCid, total_pool: state.patients.length, working_set_exempt: false, items });
     }
-    if (path === "/app/api/patients" && method === "GET") return jsonResp(state.patients.map((p) => ({ ...p, phone: maskPhone(p.raw_phone || p.phone) })));
+    if (path === "/app/api/patients" && method === "GET") return jsonResp(state.patients.slice(0, 200).map((p) => ({ ...p, phone: maskPhone(p.raw_phone || p.phone) })));
     if (path === "/app/api/patients" && method === "POST") {
       const rawPh = String(body.phone || "+905325550999").trim();
       const pat = { id: ++state.nextId, name: body.name || "Yeni Demo Hasta", display_name: body.name || "Yeni Demo Hasta", birth_date: body.birth_date || "", lang: body.lang || "tr", channel: "wa", active: true, raw_phone: rawPh, phone: maskPhone(rawPh), email: "", city: "İstanbul", balance: 0, red_flag: false, created_at: new Date().toISOString(), last_appt: null };
@@ -544,11 +658,16 @@
       const pid = Number(m[1]);
       const recs = state.odontogram[pid] || (state.odontogram[pid] = []);
       if (method === "POST") {
-        const rec = { id: ++state.nextId, tooth_fdi: Number(body.tooth_fdi || 11), surface: body.surface || "O", status: body.status || "planned", procedure: body.procedure || "Kontrol", note: body.note || "", created_at: new Date().toISOString() };
+        const proc = body.procedure_name || body.procedure || "Kontrol";
+        const surfs = Array.isArray(body.surfaces) && body.surfaces.length ? body.surfaces : [body.surface || "O"];
+        const amt = Number(body.amount || 0);
+        const rec = { id: ++state.nextId, tooth_fdi: Number(body.tooth_fdi || 11), surface: body.surface || surfs[0] || "O", surfaces: surfs, status: body.status || "planned", procedure: proc, procedure_name: proc, amount_try: amt, note: body.note || "", created_at: new Date().toISOString() };
         recs.unshift(rec);
         return jsonResp(rec);
       }
-      return jsonResp({ patient_id: pid, clinic_id: 1, records: recs, summary: { total_records: recs.length, treated_count: recs.filter((a) => a.status === "treated").length, planned_count: recs.filter((a) => a.status === "planned").length } });
+      const treatedSet = new Set(["treated", "implant", "crown", "root_canal"]);
+      const plannedSet = new Set(["planned", "caries", "extraction"]);
+      return jsonResp({ patient_id: pid, clinic_id: 1, records: recs, summary: { total_records: recs.length, treated_count: recs.filter((a) => treatedSet.has(a.status)).length, planned_count: recs.filter((a) => plannedSet.has(a.status)).length } });
     }
     if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/odontogram\/(\d+)$/))) {
       const pid = Number(m[1]);
@@ -567,16 +686,32 @@
     if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/periodontal$/))) {
       const pid = Number(m[1]);
       const exs = state.perio[pid] || (state.perio[pid] = []);
-      if (method === "POST") { const rec = { id: ++state.nextId, exam_date: todayYmd, ...body }; exs.unshift(rec); return jsonResp(rec); }
+      if (method === "POST") {
+        const teeth = Array.isArray(body.teeth) ? body.teeth : [];
+        const pds = teeth.flatMap((t) => [t.pd_mb, t.pd_b, t.pd_db, t.pd_ml, t.pd_l, t.pd_dl].map(Number).filter((x) => Number.isFinite(x) && x > 0));
+        const meanPd = pds.length ? Number((pds.reduce((a, b) => a + b, 0) / pds.length).toFixed(1)) : 2.1;
+        const maxPd = pds.length ? Math.max(...pds) : 3;
+        const bopPct = teeth.length ? Math.round((teeth.filter((t) => t.bop).length / teeth.length) * 100) : 0;
+        const plqPct = teeth.length ? Math.round((teeth.filter((t) => t.plaque).length / teeth.length) * 100) : 0;
+        const rec = { id: ++state.nextId, exam_date: todayYmd, mean_pd: meanPd, max_pd: maxPd, bop_pct: bopPct, plaque_pct: plqPct, doctor_name: state.user.full_name, doctor_approved: Boolean(body.doctor_approved), ...body };
+        exs.unshift(rec);
+        return jsonResp(rec);
+      }
       return jsonResp({ exams: exs, comparison_with_previous: null });
     }
     if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/medical-alerts$/))) {
       const pid = Number(m[1]);
       if (method === "POST") {
-        const cur = state.medicalAlerts[pid] || { primary_pinned: true, summary_state: "PRESENT", summary_label_tr: "UYARI VAR", has_conflict: false, expired_count: 0, alerts: [] };
-        cur.alerts.push({ id: ++state.nextId, ...body, verified_at: new Date().toISOString() });
-        state.medicalAlerts[pid] = cur;
-        return jsonResp(cur);
+        const isNone = body.alert_state === "NONE";
+        if (isNone) {
+          state.medicalAlerts[pid] = { primary_pinned: true, summary_state: "NONE", summary_label_tr: "BİLDİRİLEN UYARI YOK", has_conflict: false, expired_count: 0, alerts: [] };
+        } else {
+          const cur = state.medicalAlerts[pid] || { primary_pinned: true, summary_state: "PRESENT", summary_label_tr: "UYARI VAR", has_conflict: false, expired_count: 0, alerts: [] };
+          cur.summary_state = "PRESENT";
+          cur.alerts.push({ id: ++state.nextId, ...body, verified_at: new Date().toISOString() });
+          state.medicalAlerts[pid] = cur;
+        }
+        return jsonResp(state.medicalAlerts[pid]);
       }
       return jsonResp(state.medicalAlerts[pid] || { primary_pinned: true, summary_state: "NONE", summary_label_tr: "BİLDİRİLEN UYARI YOK", has_conflict: false, expired_count: 0, alerts: [] });
     }
@@ -588,21 +723,74 @@
       const balK = Math.round(((pat && pat.balance) || 0) * 100);
       return jsonResp({ patient_id: pid, alias_patient_ids: [pid], entries: pays.map((u) => ({ id: u.id, entry_type: "COLLECTION", amount_kurus: Math.round(u.amount * 100), payment_channel: u.method, entry_date: todayYmd, note: u.note })), net_charge_kurus: sumK + balK, total_collected_kurus: sumK, balance_kurus: balK, by_channel: { CASH: 0, POS: sumK, IBAN: 0 } });
     }
-    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/(installments|treatment-consents)$/))) return jsonResp(method === "POST" ? { id: ++state.nextId, ok: true, status: "CREATED" } : []);
-    if (path === "/app/api/appointments" && method === "GET") return jsonResp(state.appointments);
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/treatment-consents$/))) {
+      const pid = Number(m[1]);
+      const list = state.consents[pid] || (state.consents[pid] = []);
+      if (method === "POST") {
+        const id = ++state.nextId;
+        const rec = { id, status: "pending", document_version: "v7.0-onam", total_amount: 12500, content_sha256: `demo_sha256_${id}a9b8c7d6e5`, sign_url: `${window.location.origin}/form/tedavi-onay/demo-${id}`, created_at: new Date().toISOString() };
+        list.unshift(rec);
+        return jsonResp({ ...rec, ok: true });
+      }
+      return jsonResp(list);
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/installments$/))) {
+      const pid = Number(m[1]);
+      const list = state.installments[pid] || (state.installments[pid] = []);
+      if (method === "POST") {
+        const cnt = Math.max(1, Number(body.installment_count || 3));
+        const tot = Number(body.total_amount || 0);
+        const each = Number((tot / cnt).toFixed(2));
+        for (let i = 1; i <= cnt; i += 1) {
+          list.push({ id: ++state.nextId, patient_id: pid, installment_no: i, total_installments: cnt, due_date: body.first_due_date || todayYmd, amount: each, paid_amount: 0, remaining_amount: each, status: "pending" });
+        }
+        return jsonResp({ ok: true, count: cnt });
+      }
+      return jsonResp(list);
+    }
+    if ((m = path.match(/^\/app\/api\/installments\/(\d+)\/pay$/)) && method === "POST") {
+      const iid = Number(m[1]);
+      for (const arr of Object.values(state.installments)) {
+        const hit = arr.find((x) => x.id === iid);
+        if (hit) { hit.paid_amount = hit.amount; hit.remaining_amount = 0; hit.status = "paid"; }
+      }
+      return jsonResp({ ok: true, id: iid, status: "paid" });
+    }
+    if (path === "/app/api/appointments" && method === "GET") {
+      const sParam = searchParams.get("start");
+      const eParam = searchParams.get("end");
+      if (sParam && eParam) {
+        const sMs = Date.parse(sParam);
+        const eMs = Date.parse(eParam);
+        if (Number.isFinite(sMs) && Number.isFinite(eMs)) {
+          return jsonResp(state.appointments.filter((a) => {
+            const t = Date.parse(a.starts_at);
+            return t >= sMs && t < eMs;
+          }));
+        }
+      }
+      return jsonResp(state.appointments);
+    }
     if (path === "/app/api/appointments" && method === "POST") {
-      const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
-      const ap = { id: ++state.nextId, starts_at: body.starts_at || atDay(0, 17, 0), duration_min: Number(body.duration_min || 30), treatment: body.treatment || "Kontrol", chair: String(body.chair || "1"), status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: pat.id, patient: pat.name, doctor: "Dt. Ahmet Yılmaz", red_flag: pat.red_flag };
+      let pat = body.patient_id ? state.patients.find((a) => a.id === Number(body.patient_id)) : null;
+      if (!pat && body.name) {
+        const rawPh = String(body.phone || "+905325550900").trim();
+        pat = { id: ++state.nextId, name: String(body.name).trim(), display_name: String(body.name).trim(), raw_phone: rawPh, phone: maskPhone(rawPh), lang: "tr", channel: "wa", active: true, balance: 0, red_flag: false, city: "İstanbul", created_at: new Date().toISOString() };
+        state.patients.unshift(pat);
+      }
+      if (!pat) pat = state.patients[0];
+      const doc = body.doctor_id ? state.staff.find((s) => s.id === Number(body.doctor_id)) : null;
+      const ap = { id: ++state.nextId, starts_at: body.starts_at || atDay(0, 17, 0), duration_min: Number(body.duration_min || 30), treatment: body.treatment || "Kontrol", chair: String(body.chair || "1"), status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: body.source || "panel", patient_id: pat.id, patient: pat.name, doctor: doc ? doc.full_name : "Dt. Ahmet Yılmaz", red_flag: pat.red_flag };
       state.appointments.push(ap);
       return jsonResp(ap);
     }
     if ((m = path.match(/^\/app\/api\/appointments\/(\d+)\/status$/)) && method === "POST") {
       const ap = state.appointments.find((n) => n.id === Number(m[1]));
       if (ap && body.status) ap.status = body.status;
-      return jsonResp({ ok: true });
+      return jsonResp({ ok: true, status: body.status });
     }
     if (path === "/app/api/conversations") {
-      return jsonResp(state.patients.map((t) => {
+      return jsonResp(state.patients.slice(0, 40).map((t) => {
         const msgs = state.messages[t.id] || [];
         const last = msgs[msgs.length - 1];
         return { id: t.id, display_name: t.name, channel: t.channel, lang: t.lang, last_at: last ? last.created_at : null, last_layer: last ? last.layer : null, last_intent: last ? last.intent : null, last_delivery_status: last ? "SENT" : null, last_delivery_error: null, msg_count: msgs.length, last_body: last ? last.body : null, last_dir: last ? last.direction : null };
@@ -623,38 +811,74 @@
       return jsonResp({ ok: true });
     }
     if (path === "/app/api/waitlist") return jsonResp(state.waitlist);
+    if ((m = path.match(/^\/app\/api\/waitlist\/(\d+)\/remove$/)) && method === "POST") {
+      state.waitlist = state.waitlist.filter((w) => w.id !== Number(m[1]));
+      return jsonResp({ ok: true });
+    }
     if (path === "/app/api/templates") return jsonResp(state.templates);
     if (path === "/app/api/kasa") {
-      const paid = state.payments.reduce((acc, a) => acc + a.amount, 0);
-      return jsonResp({ billed: 57200, paid, receivable: Math.max(0, 57200 - paid), methods: [{ method: "POS", total: 18500, count: 1 }, { method: "IBAN", total: 14000, count: 1 }, { method: "CASH", total: 6500, count: 1 }], entries: state.payments, shares: [{ full_name: "Dt. Ahmet Yılmaz", share_pct: 50, billed: 32500, share_try: 16250 }, { full_name: "Dt. Selin Karahan", share_pct: 40, billed: 24700, share_try: 9880 }] });
+      const paid = state.payments.reduce((acc, a) => acc + Number(a.amount || 0), 0);
+      const byM = {};
+      state.payments.forEach((p) => {
+        const k = p.method === "kart" ? "POS" : (p.method === "nakit" ? "CASH" : (p.method === "havale" ? "IBAN" : (p.method || "POS")));
+        if (!byM[k]) byM[k] = { method: k, total: 0, amount: 0, count: 0 };
+        byM[k].total += Number(p.amount || 0);
+        byM[k].amount += Number(p.amount || 0);
+        byM[k].count += 1;
+      });
+      const billed = Math.max(57200, paid);
+      return jsonResp({ billed, paid, receivable: Math.max(0, billed - paid), methods: Object.values(byM), entries: state.payments, shares: [{ full_name: "Dt. Ahmet Yılmaz", share_pct: 50, billed: 32500, share_try: 16250 }, { full_name: "Dt. Selin Karahan", share_pct: 40, billed: 24700, share_try: 9880 }] });
     }
     if (path === "/app/api/payments" && method === "POST") {
       const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
-      const rec = { id: ++state.nextId, patient_id: pat.id, patient: pat.name, amount: Number(body.amount || 0), method: body.method || "POS", note: body.note || "Demo tahsilat", created_at: new Date().toISOString() };
+      const amt = Number(body.amount || 0);
+      const rec = { id: ++state.nextId, patient_id: pat.id, patient: pat.name, amount: amt, method: body.method || "POS", note: body.note || "Demo tahsilat", created_at: new Date().toISOString() };
       state.payments.unshift(rec);
+      pat.balance = Math.max(0, Number(pat.balance || 0) - amt);
       return jsonResp(rec);
     }
     if (path === "/app/api/kasa/closings") {
       if (method === "POST") {
-        const cl = { id: ++state.nextId, period_date: todayYmd, cash_kurus: 650000, pos_kurus: 1850000, iban_kurus: 1400000, status: "CLOSED", closed_by: state.user.full_name };
+        const openB = Number(body.opening_balance || 0);
+        const phys = Number(body.physical_counted || 0);
+        const cl = { id: ++state.nextId, closing_date: body.closing_date || todayYmd, opening_balance: openB, cash_in: 6500, card_in: 18500, bank_in: 14000, closing_balance: openB + 6500, physical_counted: phys, diff: phys - (openB + 6500), closed_by_name: state.user.full_name };
         state.closings.unshift(cl);
         return jsonResp(cl);
       }
       return jsonResp(state.closings);
     }
+    if (path === "/app/api/doctors/revenue-report") {
+      return jsonResp([
+        { doctor_id: 1, full_name: "Dt. Ahmet Yılmaz", share_pct: 50, owned_patients_count: 82, performed_procedures_count: 64, gross_billed: 98000, discount_total: 4500, net_billed: 93500, doctor_hakedis: 46750, clinic_share: 46750 },
+        { doctor_id: 2, full_name: "Dt. Selin Karahan", share_pct: 40, owned_patients_count: 66, performed_procedures_count: 48, gross_billed: 64000, discount_total: 2000, net_billed: 62000, doctor_hakedis: 24800, clinic_share: 37200 },
+      ]);
+    }
+    if (path === "/app/api/expenses") return jsonResp(state.expenses);
     if (path === "/app/api/inventory") {
-      if (method === "POST") { const rec = { id: ++state.nextId, ...body, qty: Number(body.qty || 1), min_qty: Number(body.min_qty || 1) }; state.inventory.unshift(rec); return jsonResp(rec); }
+      if (method === "POST") {
+        const qty = Number(body.qty || 1);
+        const minQ = Number(body.min_qty || 1);
+        const uc = Number(body.unit_cost || 0);
+        const rec = { id: ++state.nextId, ...body, qty, min_qty: minQ, unit_cost: uc, value: Number((qty * uc).toFixed(2)), low: qty <= minQ, lot_number: body.lot_number || body.lot_no || "" };
+        state.inventory.unshift(rec);
+        return jsonResp(rec);
+      }
       return jsonResp(state.inventory);
     }
     if ((m = path.match(/^\/app\/api\/inventory\/(\d+)\/move$/)) && method === "POST") {
       const it = state.inventory.find((n) => n.id === Number(m[1]));
-      if (it) it.qty = Math.max(0, it.qty + Number(body.delta || 0));
+      if (it) {
+        it.qty = Math.max(0, Number(it.qty || 0) + Number(body.delta || 0));
+        it.low = it.qty <= Number(it.min_qty || 0);
+        it.value = Number((it.qty * Number(it.unit_cost || 0)).toFixed(2));
+      }
       return jsonResp(it || { ok: true });
     }
     if (path === "/app/api/lab-orders") {
       if (method === "POST") {
         const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
-        const rec = { id: ++state.nextId, patient_id: pat.id, patient: pat.name, lab_name: body.lab_name || "Demo Lab", work_type: body.work_type || "Kron", status: "ORDERED", sent_date: todayYmd, due_date: todayYmd, cost_kurus: 300000 };
+        const cost = Number(body.cost || 3000);
+        const rec = { id: ++state.nextId, patient_id: pat.id, patient: pat.name, patient_name: pat.name, lab_name: body.lab_name || "Anadolu Dental Lab", work_type: body.procedure_type || body.work_type || "Kron", procedure_type: body.procedure_type || body.work_type || "Kron", tooth_fdi: body.tooth_fdi || "11", shade_color: body.shade_color || "A2", status: "sent", is_delayed: false, sent_date: todayYmd, due_date: body.due_date || todayYmd, cost, cost_kurus: Math.round(cost * 100) };
         state.labOrders.unshift(rec);
         return jsonResp(rec);
       }
@@ -666,17 +890,48 @@
       return jsonResp(lo || { ok: true });
     }
     if (path === "/app/api/implants") {
-      if (method === "POST") { const rec = { id: ++state.nextId, ...body, placed_at: todayYmd }; state.implants.unshift(rec); return jsonResp(rec); }
-      return jsonResp({ uts_live_connected: false, uts_honesty_notice_tr: "Demo modunda ÜTS canlı bağlantısı kapalıdır; kayıtlar örnek lot/seri pasaportunu gösterir.", items: state.implants, records: state.implants });
+      if (method === "POST") {
+        const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
+        const hasUts = Boolean(String(body.uts_barcode || "").trim());
+        const rec = { id: ++state.nextId, ...body, patient_name: pat.name, patient: pat.name, uts_notification_status: hasUts ? "not_connected_prepared" : "missing_barcode", placed_at: todayYmd };
+        state.implants.unshift(rec);
+        return jsonResp(rec);
+      }
+      const lotQ = String(searchParams.get("lot") || "").trim().toLowerCase();
+      const filtered = lotQ
+        ? state.implants.filter((x) => `${x.lot_number || ""} ${x.serial_number || ""} ${x.uts_barcode || ""}`.toLowerCase().includes(lotQ))
+        : state.implants;
+      return jsonResp({ uts_live_connected: false, uts_honesty_notice_tr: "Demo modunda ÜTS canlı bağlantısı kapalıdır; kayıtlar örnek lot/seri pasaportunu gösterir.", items: filtered, records: filtered });
     }
     if (path === "/app/api/staff") return jsonResp(state.staff);
     if (path === "/app/api/audit") return jsonResp(state.audit);
+    if (path === "/app/api/settings/ai-rules" && method === "POST") {
+      state.settings.ai_custom_rules_json = JSON.stringify(body);
+      return jsonResp({ ok: true });
+    }
     if (path === "/app/api/settings") { if (method === "POST") Object.assign(state.settings, body); return jsonResp(state.settings); }
-    if (path === "/api/v1/morning-huddle") return jsonResp({ day: todayYmd, query_count: 1, chair_utilization_pct: 70, active_appointments: 5, confirmed_appointments: 4, dr3_alert_patients_today: 1, open_obligations: 1, delayed_labs: 0, skt_expiring_60d: 1, open_satisfaction: 0 });
-    if (path === "/api/v1/ai/governance/status") return jsonResp({ mode: "draft_shadow", shadow_days_completed: 7, gate_passed: true, clinician_board_signed: false, can_exit_7d_shadow_to_autonomous: false });
+    if (path === "/api/v1/morning-huddle") return jsonResp({ day: todayYmd, query_count: 1, chair_utilization_pct: 70, active_appointments: 5, confirmed_appointments: 4, dr3_alert_patients_today: 1, open_obligations: 1, delayed_labs: 0, skt_expiring_60d: 1, open_satisfaction_closures: 0 });
+    if (path === "/api/v1/ai/governance/status") return jsonResp({
+      karar_9_status: "SHADOW_VERIFIED",
+      can_open_shadow_mode: true,
+      can_exit_7d_shadow_to_autonomous: false,
+      latest_run: { gate_passed: true, clinician_board_signed: false, model_version: "dc-v7.0-tr-local", holdout_count: 120, eval_count: 340, redteam_count: 48, e2e_journeys_count: 14, shadow_mode_days_completed: 7, created_at: atDay(0, 8, 0) },
+    });
     if (path === "/api/v1/capability-tokens") {
-      if (method === "POST") { const tk = { id: `demo-cap-${++state.nextId}`, patient_id: body.patient_id || 1, purpose: body.purpose || "anamnesis", status: "ACTIVE", created_at: new Date().toISOString() }; state.capTokens.unshift(tk); return jsonResp(tk); }
+      if (method === "POST") {
+        const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
+        const cid = `cap_demo_${++state.nextId}`;
+        const exp = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+        const tk = { id: cid, capability_id: cid, patient_id: pat.id, patient_name: pat.name, purpose: body.purpose || "patient_roadmap", status: "ACTIVE", portal_url: `/portal/cap#cap=${cid}`, expires_at: exp, created_at: new Date().toISOString() };
+        state.capTokens.unshift(tk);
+        return jsonResp(tk);
+      }
       return jsonResp({ items: state.capTokens });
+    }
+    if ((m = path.match(/^\/api\/v1\/capability-tokens\/([^/]+)\/revoke$/)) && method === "POST") {
+      const hit = state.capTokens.find((x) => x.capability_id === m[1] || x.id === m[1]);
+      if (hit) hit.status = "REVOKED";
+      return jsonResp({ ok: true, status: "REVOKED" });
     }
     return null;
   }
