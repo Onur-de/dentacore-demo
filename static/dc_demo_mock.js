@@ -80,6 +80,8 @@
     staff: [
       { id: 1, email: "demo@klinik.example", full_name: "Dt. Ahmet Yılmaz", role: "owner", job_title: "Başhekim", share_pct: 50, totp_enabled: true, active: true, whatsapp: true },
       { id: 2, email: "hekim@klinik.example", full_name: "Dt. Selin Karahan", role: "doctor", job_title: "Endodonti Uzmanı", share_pct: 40, totp_enabled: true, active: true, whatsapp: true },
+      { id: 4, email: "mert@klinik.example", full_name: "Dt. Mert Arslan", role: "doctor", job_title: "Ortodonti Uzmanı", share_pct: 40, totp_enabled: true, active: true, whatsapp: true },
+      { id: 5, email: "zeynep@klinik.example", full_name: "Dt. Zeynep Aydın", role: "doctor", job_title: "Restoratif & Estetik", share_pct: 38, totp_enabled: true, active: true, whatsapp: true },
       { id: 3, email: "sekreter@klinik.example", full_name: "Merve Aydın", role: "secretary", job_title: "Hasta Koordinatörü", share_pct: 0, totp_enabled: false, active: true, whatsapp: false },
     ],
     patients: [
@@ -101,6 +103,9 @@
       { id: 20, starts_at: atDay(0, 14, 0), duration_min: 45, treatment: "Diş Çekimi & Kontrol", chair: "3", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "wa", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dt. Mert Arslan", red_flag: false },
       { id: 14, starts_at: atDay(0, 15, 0), duration_min: 60, treatment: "All-on-4 Consultation (EN)", chair: "2", status: "booked", fsm_state: "REQUESTED", seat_readiness: "NOT_READY", source: "wa", patient_id: 4, patient: "Oliver Bennett", doctor: "Dt. Selin Karahan", red_flag: false },
       { id: 15, starts_at: atDay(0, 16, 0), duration_min: 30, treatment: "Diş Taşı Temizliği", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "panel", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
+      { id: 21, starts_at: atDay(0, 9, 0), duration_min: 30, treatment: "Diş Taşı Temizliği", chair: "4", status: "done", fsm_state: "COMPLETED", seat_readiness: "READY", source: "wa", patient_id: 2, patient: "Mehmet Kaya", doctor: "Dt. Zeynep Aydın", red_flag: false },
+      { id: 22, starts_at: atDay(0, 11, 0), duration_min: 45, treatment: "Estetik Dolgu", chair: "4", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "READY", source: "ig", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Zeynep Aydın", red_flag: false },
+      { id: 23, starts_at: atDay(0, 14, 0), duration_min: 30, treatment: "Beyazlatma Kontrol", chair: "4", status: "booked", fsm_state: "REQUESTED", seat_readiness: "READY", source: "panel", patient_id: 1, patient: "Ayşe Demir", doctor: "Dt. Zeynep Aydın", red_flag: false },
       { id: 16, starts_at: atDay(1, 10, 0), duration_min: 45, treatment: "Estetik Kompozit Dolgu", chair: "1", status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: "ig", patient_id: 6, patient: "Şükrü Çağlar İğdır", doctor: "Dt. Selin Karahan", red_flag: false },
     ],
     odontogram: {
@@ -173,10 +178,10 @@
         active: false,
       },
       pmsLogs: [
-        { id: 1, provider: "medicasimple", event_type: "patient.upserted", entity_type: "patient", local_id: 1, status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 15), updated_at: atDay(0, 9, 15) },
-        { id: 2, provider: "medicasimple", event_type: "appointment.synced", entity_type: "appointment", local_id: 11, status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 30), updated_at: atDay(0, 9, 30) },
-        { id: 3, provider: "medicasimple", event_type: "treatment.planned", entity_type: "odontogram", local_id: 502, status: "pending", attempts: 0, last_error: "", created_at: atDay(0, 10, 5), updated_at: atDay(0, 10, 5) },
-        { id: 4, provider: "medicasimple", event_type: "invoice.export", entity_type: "payment", local_id: 1301, status: "dead", attempts: 3, last_error: "Uzak sunucu zaman aşımı (demo)", created_at: atDay(0, 8, 45), updated_at: atDay(0, 9, 0) },
+        { id: 1, provider: "medicasimple", event_type: "patient.upserted", entity_type: "patient", local_id: 1, patient_id: 1, patient_name: "Ayşe Demir", patient_code: "#H-1001", owner: "Sistem", status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 15), updated_at: atDay(0, 9, 15) },
+        { id: 2, provider: "medicasimple", event_type: "appointment.synced", entity_type: "appointment", local_id: 11, patient_id: 1, patient_name: "Ayşe Demir", patient_code: "#H-1001", owner: "Sekreter", status: "synced", attempts: 1, last_error: "", created_at: atDay(0, 9, 30), updated_at: atDay(0, 9, 30) },
+        { id: 3, provider: "medicasimple", event_type: "treatment.planned", entity_type: "odontogram", local_id: 502, patient_id: 3, patient_name: "Zeynep Arslan", patient_code: "#H-1003", owner: "Dt. Ahmet", status: "pending", attempts: 0, last_error: "", created_at: atDay(0, 10, 5), updated_at: atDay(0, 10, 5) },
+        { id: 4, provider: "medicasimple", event_type: "invoice.export", entity_type: "payment", local_id: 1301, patient_id: 4, patient_name: "Oliver Bennett", patient_code: "#H-1004", owner: "Sistem", status: "dead", attempts: 3, last_error: "Uzak sunucu zaman aşımı (demo)", created_at: atDay(0, 8, 45), updated_at: atDay(0, 9, 0) },
       ],
       voiceCalls: [
         { id: 1, provider: "livekit", status: "completed", transferred_to_human: false, duration_sec: 74, summary: "Örnek Demo Çağrı: Hasta yarın 14:00 muayene slotu sordu, canlı takvimden önerildi.", created_at: atDay(0, 9, 45) },
