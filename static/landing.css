@@ -60,7 +60,7 @@
   --border-field: rgba(140, 202, 245, 0.42);
   --scrim-modal: rgba(4, 15, 29, 0.76);
 
-  --grad-hero-bg: linear-gradient(120deg, rgba(7, 31, 54, 0.94) 0%, rgba(11, 53, 91, 0.74) 44%, rgba(12, 68, 114, 0.38) 76%, rgba(7, 31, 54, 0.70) 100%);
+  --grad-hero-bg: linear-gradient(120deg, rgba(7, 31, 54, 0.96) 0%, rgba(11, 53, 91, 0.88) 48%, rgba(12, 68, 114, 0.68) 78%, rgba(7, 31, 54, 0.86) 100%);
   --grad-hero-bottom: linear-gradient(180deg, rgba(7, 31, 54, 0.06) 0%, rgba(14, 37, 67, 0.0) 64%, #0E2543 100%);
   --grad-hero-aura: radial-gradient(58% 66% at 72% 38%, rgba(56, 205, 248, 0.20) 0%, rgba(31, 214, 208, 0.08) 44%, transparent 74%);
   --grad-cta: linear-gradient(135deg, #1FD6D0 0%, #2CBEE4 100%);

@@ -1,4 +1,4 @@
-/* DentaCore v7.0 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
+/* DentaCore v8.0 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
 (() => {
   "use strict";
   try { localStorage.setItem("dc_has_session", "1"); } catch {}
@@ -44,7 +44,7 @@
       return map[ch] || " ";
     });
     const lines = [
-      "DentaCore v7.0 — Ornek Klinik Belge (Demo)",
+      "DentaCore v8.0 — Ornek Klinik Belge (Demo)",
       `Belge: ${clean(title)}`,
       `Hasta: ${clean(patientName)}`,
       `Tarih: ${todayYmd}`,
@@ -71,7 +71,7 @@
   }
 
   const demoXraySvg = "data:image/svg+xml;utf8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><rect width="640" height="320" fill="#06182B"/><text x="320" y="155" fill="#7CE8DC" font-family="sans-serif" font-size="18" text-anchor="middle">DentaCore v7.0 Demo Panoramik OPG Onizleme</text><text x="320" y="185" fill="#94A3B8" font-family="sans-serif" font-size="13" text-anchor="middle">Ornek veri — gercek hasta goruntusu degildir</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><rect width="640" height="320" fill="#06182B"/><text x="320" y="155" fill="#7CE8DC" font-family="sans-serif" font-size="18" text-anchor="middle">DentaCore v8.0 Demo Panoramik OPG Onizleme</text><text x="320" y="185" fill="#94A3B8" font-family="sans-serif" font-size="13" text-anchor="middle">Ornek veri — gercek hasta goruntusu degildir</text></svg>'
   );
 
   const state = {
@@ -139,7 +139,7 @@
       pms: {
         provider: "medicasimple",
         mode: "webhook",
-        base_url: "https://api.medicasimple.com/v1",
+        base_url: "https://api.medicasimple.com",
         has_api_key: false,
         api_key_tail: "",
         has_webhook_secret: true,
@@ -326,16 +326,15 @@
     return {
       clinic_id: 1,
       cards: [
-        { id: "medicasimple", category: "clinical", title: "MedicaSimple / PMS Köprüsü", status: pmsSt, mode: pms.mode, last_sync_at: pms.last_sync_at, last_verified_at: pms.last_verified_at },
-        { id: "enabiz_uss", category: "clinical", title: "e-Nabız / USS Hazırlık", status: "planned", queued_items: state.ussQueue.length },
-        { id: "whatsapp", category: "messaging", title: "WhatsApp Business", status: waSt, coexistence_enabled: wa.coexistence_enabled, ai_auto_reply_enabled: wa.ai_auto_reply_enabled, templates_approved: wa.default_templates_approved, last_verified_at: wa.last_verified_at },
-        { id: "instagram", category: "messaging", title: "Instagram (Meta)", status: igSt, ai_auto_reply_enabled: ig.ai_auto_reply_enabled, last_verified_at: ig.last_verified_at },
-        { id: "voice_ai", category: "voice", title: "Sesli AI Resepsiyonist", status: vcSt, voice_provider: vc.voice_provider, cross_border_mechanism: vc.cross_border_mechanism, total_calls: state.integrations.voiceCalls.length, handoffs: 1 },
-        { id: "sms", category: "messaging", title: "SMS", status: sms.status || "not_configured" },
-        { id: "pacs_dicom", category: "radiology", title: "Röntgen / DICOM Karantina", status: "local_only" },
-        { id: "eimza", category: "documents", title: "PDF Belge Taslakları", status: "local_only" },
-        { id: "efatura", category: "billing", title: "e-Fatura / e-Arşiv", status: "planned" },
-        { id: "muhasebe", category: "billing", title: "Muhasebe (CSV)", status: "planned" },
+        { id: "medicasimple", category: "clinical", title: "MedicaSimple / PMS Köprüsü", subtitle: "Resmi REST API adaptörü, imzalı webhook ve CSV/iCal çift yönlü senkron", status: pmsSt, mode: pms.mode, last_sync_at: pms.last_sync_at, last_verified_at: pms.last_verified_at },
+        { id: "whatsapp", category: "messaging", title: "WhatsApp Business", subtitle: "Cloud API, Coexistence ve 24 sa konuşan AI", status: waSt, coexistence_enabled: wa.coexistence_enabled, ai_auto_reply_enabled: wa.ai_auto_reply_enabled, templates_approved: wa.default_templates_approved, last_verified_at: wa.last_verified_at },
+        { id: "instagram", category: "messaging", title: "Instagram (Meta)", subtitle: "DM ve konuşan AI randevu", status: igSt, ai_auto_reply_enabled: ig.ai_auto_reply_enabled, last_verified_at: ig.last_verified_at },
+        { id: "conversational_ai", category: "messaging", title: "Konuşan Yapay Zeka", subtitle: "24 sa penceresi doğal Türkçe yanıtlama ve canlı takvim", status: (wa.ai_auto_reply_enabled || ig.ai_auto_reply_enabled) ? "local_engine" : "disabled" },
+        { id: "voice_ai", category: "voice", title: "Sesli AI Resepsiyonist", subtitle: "Netgsm/Verimor SIP (TR LiveKit veya KVKK m.9 mekanizması ile açılır)", status: vcSt, voice_provider: vc.voice_provider, cross_border_mechanism: vc.cross_border_mechanism, total_calls: state.integrations.voiceCalls.length, handoffs: 1 },
+        { id: "sms", category: "messaging", title: "SMS", subtitle: "Randevu ve güvenlik bildirim SMS (Netgsm / İleti Merkezi / Mutlucell)", status: sms.status || "not_configured" },
+        { id: "pacs_dicom", category: "radiology", title: "Röntgen / DICOM Karantina", subtitle: "Yerel şifreli medya yükleme ve karantina", status: "local_only" },
+        { id: "local_cash_csv", category: "billing", title: "Yerel Kasa & CSV Dışa Aktarım", subtitle: "Kasa defteri, tahsilat takibi ve UTF-8 BOM CSV dışa aktarım", status: "local_only" },
+        { id: "local_consent_pdf", category: "documents", title: "Yerel Dijital Onam & PDF", subtitle: "BSD ReportLab Türkçe PDF onam ve hasta belge arşivi", status: "local_only" },
       ],
       toggles: {
         medicasimple_sync: Boolean(pms.enabled && pms.sync_patients && pms.sync_appointments),
@@ -400,12 +399,46 @@
       return jsonResp({ ok: true, queued: 1, provider: ev.provider });
     }
     if (path === "/api/v1/integrations/pms/export.csv") {
-      const csv = "\ufeffid,hasta,telefon,sehir,bakiye\n" + state.patients.slice(0, 50).map((p) => `${p.id},"${p.name}","${maskPhone(p.raw_phone || p.phone)}","${p.city || ""}",${p.balance || 0}`).join("\n");
+      const ent = String(searchParams.get("entity") || "patients").toLowerCase();
+      if (ent === "appointments") {
+        const csv = "\ufeffid,hasta,hekim,islem,koltuk,baslangic,sure_dk,durum\n" + state.appointments.map((a) => `${a.id},"${a.patient}","${a.doctor}","${a.treatment}","${a.chair}","${a.starts_at}",${a.duration_min},"${a.status}"`).join("\n");
+        return textResp(csv, "text/csv; charset=utf-8");
+      }
+      if (ent === "treatments") {
+        const rows = [];
+        Object.entries(state.odontogram).forEach(([pid, recs]) => {
+          const pat = state.patients.find((x) => x.id === Number(pid));
+          (recs || []).forEach((r) => rows.push(`${r.id},"${pat ? pat.name : pid}",${r.tooth_fdi},"${r.surface || ""}","${r.procedure_name || r.procedure || ""}","${r.status}","${r.created_at || ""}"`));
+        });
+        return textResp("\ufeffid,hasta,dis_fdi,yuzey,islem,durum,tarih\n" + rows.join("\n"), "text/csv; charset=utf-8");
+      }
+      if (ent === "payments") {
+        const csv = "\ufeffid,hasta,tutar_tl,kanal,aciklama,tarih\n" + state.payments.map((p) => `${p.id},"${p.patient}",${Number(p.amount || 0).toFixed(2)},"${p.method}","${p.note || ""}","${p.created_at}"`).join("\n");
+        return textResp(csv, "text/csv; charset=utf-8");
+      }
+      const csv = "\ufeffid,hasta,telefon,sehir,bakiye_tl\n" + state.patients.slice(0, 50).map((p) => `${p.id},"${p.name}","${maskPhone(p.raw_phone || p.phone)}","${p.city || ""}",${Number(p.balance || 0).toFixed(2)}`).join("\n");
       return textResp(csv, "text/csv; charset=utf-8");
     }
     if (path === "/api/v1/integrations/pms/calendar.ics") {
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DentaCore v7.0//TR", ...state.appointments.slice(0, 30).map((a) => `BEGIN:VEVENT\r\nUID:dc-${a.id}@demo\r\nSUMMARY:${a.patient} - ${a.treatment}\r\nEND:VEVENT`), "END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DentaCore v8.0//TR", ...state.appointments.slice(0, 30).map((a) => `BEGIN:VEVENT\r\nUID:dc-${a.id}@demo\r\nSUMMARY:${a.patient} - ${a.treatment}\r\nEND:VEVENT`), "END:VCALENDAR"].join("\r\n");
       return textResp(ics, "text/calendar; charset=utf-8");
+    }
+    if (path === "/app/api/backup/status" && method === "GET") {
+      return jsonResp({ ok: true, mode: "demo_preview", engine: "PostgreSQL 17 + pg_dump -Fc + Fernet + HMAC-SHA256", hmac_configured: true, pitr_enabled: false, last_backup_at: atDay(0, 3, 0), last_rpo_s: 0.466, last_rto_s: 1.981, backups: [{ id: "dc-demo-latest", created_at: atDay(0, 3, 0), size_bytes: 1090148, verified: true }] });
+    }
+    if (path === "/app/api/backup/create" && method === "POST") {
+      return jsonResp({ ok: true, mode: "demo_preview", backup_id: `dc-demo-${Date.now()}`, sha256_verified: true, detail: "Demo modunda şifreli yedek simülasyonu doğrulandı." });
+    }
+    if (path === "/app/api/backup/restore-test" && method === "POST") {
+      return jsonResp({ ok: true, mode: "demo_preview", manifest_verified: true, rto_s: 1.981, detail: "Demo modunda geri yükleme bütünlüğü doğrulandı." });
+    }
+    if (path === "/app/api/patients/check-duplicate") {
+      const ph = String(searchParams.get("phone") || body.phone || "").replace(/\D+/g, "");
+      const matches = ph.length >= 4 ? state.patients.filter((p) => String(p.raw_phone || "").replace(/\D+/g, "").endsWith(ph.slice(-7))).slice(0, 5) : [];
+      return jsonResp({ duplicate: matches.length > 0, matches: matches.map((p) => ({ id: p.id, name: p.name, phone: maskPhone(p.raw_phone || p.phone) })) });
+    }
+    if (path === "/app/api/patients/import-csv" && method === "POST") {
+      return jsonResp({ ok: true, imported: 1, skipped: 0, invalid: 0, detail: "Demo modunda UTF-8 BOM / Türkçe Excel (;) CSV aktarımı doğrulandı." });
     }
     if (path.startsWith("/app/api/export/") && path.endsWith(".csv")) {
       const csv = "\ufefftarih,aciklama,tutar,kanal\n" + state.payments.map((p) => `${p.created_at.slice(0, 10)},"${p.patient} - ${p.note}",${p.amount},${p.method}`).join("\n");
@@ -585,7 +618,6 @@
         attendance_30d: { done: 142, noshow: 4, noshow_rate: 2.7 },
         tokens_30d: { replies: 318, llm_free_pct: 84, tokens: 12400 },
         counts: { patients: state.patients.length, active_patients: 148, active_treatments: 24, unread_messages: 3, alerts: state.alerts.filter((a) => !a.acked).length, waitlist: state.waitlist.length, refills: 1, low_stock: state.inventory.filter((a) => a.qty <= a.min_qty).length, postop_alarms: 1 },
-        month: { billed_try: 186000, paid_try: paid + 109500 },
         finance: { today_paid: todayPaid, today_billed: 32500, month_paid: paid + 109500, month_billed: 186000, receivable: 37500 },
         month: { paid_try: paid + 109500, billed_try: 186000, receivable_try: 37500 },
         series: Array.from({ length: 14 }, (_, idx) => ({ day: shortDay(idx - 13), msgs: 14 + (idx * 5) % 19, appts: 5 + (idx * 3) % 7 })),
@@ -730,7 +762,7 @@
       const list = state.consents[pid] || (state.consents[pid] = []);
       if (method === "POST") {
         const id = ++state.nextId;
-        const rec = { id, status: "pending", document_version: "v7.0-onam", total_amount: 12500, content_sha256: `demo_sha256_${id}a9b8c7d6e5`, sign_url: `${window.location.origin}/form/tedavi-onay/demo-${id}`, created_at: new Date().toISOString() };
+        const rec = { id, status: "pending", document_version: "v8.0-onam", total_amount: 12500, content_sha256: `demo_sha256_${id}a9b8c7d6e5`, sign_url: `${window.location.origin}/form/tedavi-onay/demo-${id}`, created_at: new Date().toISOString() };
         list.unshift(rec);
         return jsonResp({ ...rec, ok: true });
       }
@@ -917,7 +949,7 @@
       karar_9_status: "SHADOW_VERIFIED",
       can_open_shadow_mode: true,
       can_exit_7d_shadow_to_autonomous: false,
-      latest_run: { gate_passed: true, clinician_board_signed: false, model_version: "dc-v7.0-tr-local", holdout_count: 120, eval_count: 340, redteam_count: 48, e2e_journeys_count: 14, shadow_mode_days_completed: 7, created_at: atDay(0, 8, 0) },
+      latest_run: { gate_passed: true, clinician_board_signed: false, model_version: "dc-v8.0-tr-local", holdout_count: 120, eval_count: 340, redteam_count: 48, e2e_journeys_count: 14, shadow_mode_days_completed: 7, created_at: atDay(0, 8, 0) },
     });
     if (path === "/api/v1/capability-tokens") {
       if (method === "POST") {

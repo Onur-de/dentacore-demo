@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="dc-static-demo" content="1">
 <title>DentaCore: Diş klinikleri için randevu, hasta kaydı ve mesaj yönetimi</title>
 <meta name="description" content="Diş klinikleri için kendi sunucunuzda çalışan yazılım: randevu ve bekleme listesi, dijital anamnez, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar.">
 <link rel="canonical" href="https://dentacore.com.tr/">
@@ -21,6 +19,7 @@
 <meta name="twitter:description" content="Randevu, Hasta 360°, odontogram, radyoloji, 16 dilde hasta mesajları, kasa ve stok.">
 <meta name="twitter:image" content="https://onur-de.github.io/dentacore-demo/static/og-dentacore.png">
 <meta name="theme-color" content="#071F36">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./static/apple-touch-icon.png">
 <style>/* DentaCore tanıtım temel kuralları (nonce-CSP uyumlu) */
@@ -28,8 +27,7 @@ html, body { overflow-x: clip; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 button:active, a:active { transform: translateY(1px); }</style>
 <link rel="preload" as="image" href="./static/landing-hero-bg.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
-<link rel="stylesheet" href="./static/landing.css?v=f1f2d0f7dd">
-<link rel="stylesheet" href="./static/demo_watermark.css?v=f1f2d0f7dd">
+<link rel="stylesheet" href="./static/landing.css?v=a46fbcce20">
 <link rel="preload" as="font" href="./static/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./static/inter-latin-ext.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./static/jakarta-latin.woff2" type="font/woff2" crossorigin>
@@ -59,12 +57,14 @@ button:active, a:active { transform: translateY(1px); }</style>
       "operatingSystem": "Web, Linux (Docker)",
       "inLanguage": ["tr","en","de","ar","ru","fr","nl","es","it","fa","az","uk","bg","ro","el","he"],
       "publisher": { "@id": "https://dentacore.com.tr/#organization" },
-      "description": "Randevu ve bekleme listesi, Hasta 360°, odontogram, radyoloji, 16 dilde WhatsApp ve Instagram mesajları, kasa, stok ve laboratuvar yönetimi.",
+      "description": "Mevcut Medicasimple/PMS yazılımınızı bırakmadan 7/24 WhatsApp, Instagram ve Sesli AI Resepsiyonist, tek-tuş aktarım, Hasta 360°, odontogram, şifreli röntgen arşivi, yerel kasa/CSV ve stok yönetimi.",
       "offers": {
-        "@type": "Offer",
+        "@type": "AggregateOffer",
         "priceCurrency": "TRY",
-        "price": "3500",
-        "description": "Tek paket abonelik: 3.500 TL + KDV / ay. Tüm modüller ve sınırsız kullanıcı dahildir."
+        "lowPrice": "3900",
+        "highPrice": "8900",
+        "offerCount": "3",
+        "description": "3 şeffaf paket: Başlangıç (1-2 koltuk) 3.900 TL, Klinik Pro (3-5 koltuk) 5.900 TL, Poliklinik (6+ koltuk) 8.900 TL + KDV / ay."
       }
     },
     {
@@ -76,7 +76,7 @@ button:active, a:active { transform: translateY(1px); }</style>
           "name": "WhatsApp numaramız değişir mi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mevcut hat, Meta WhatsApp Cloud API geçiş koşulları (işletme doğrulaması ve uygulama kaydının kaldırılması) sağlandığında taşınabilir; uygun olmayan hatlarda ayrı kurumsal numara tanımlanır."
+            "text": "Uygun hatlarda Meta WhatsApp Coexistence ile mevcut numara korunabilir; uygun olmayan hatlarda ayrı kurumsal numara tanımlanır."
           }
         },
         {
@@ -89,18 +89,18 @@ button:active, a:active { transform: translateY(1px); }</style>
         },
         {
           "@type": "Question",
-          "name": "Hasta verisi nerede saklanır?",
+          "name": "Hasta verisi nerede saklanır? Mevcut Medicasimple hesabımız ne olur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kendi sunucunuzda. Telefon ve anamnez şifreli tutulur, kart açılışları kaydedilir."
+            "text": "Pilot-Min Türkiye lokasyonlu izole VPS veya Kurumsal On-Premise sunucunuzda saklanır. Telefon ve anamnez Fernet ile şifrelenir. e-Nabız ve resmi faturalar mevcut Medicasimple/SBYS yazılımınız üzerinden devam eder; DentaCore tek tuşla hasta, randevu, tedavi ve tahsilat aktarır."
           }
         },
         {
           "@type": "Question",
-          "name": "Kurulum nasıl yapılır, ek ücret var mı?",
+          "name": "Kurulum nasıl yapılır, paket fiyatları nedir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kendi sunucunuza Docker ile kurulur; tüm modüller ve sınırsız kullanıcı aylık 3.500 TL + KDV tek pakete dahildir."
+            "text": "Docker ile 15 dakikada kurulur. Aylık paketler: Başlangıç (1-2 koltuk) 3.900 TL, Klinik Pro (3-5 koltuk) 5.900 TL, Poliklinik (6+ koltuk) 8.900 TL + KDV / ay."
           }
         }
       ]
@@ -113,14 +113,17 @@ button:active, a:active { transform: translateY(1px); }</style>
   "company": "DentaCore Yazılım ve Sağlık Teknolojileri",
   "address": "İstanbul, Türkiye",
   "email": "iletisim@dentacore.com.tr",
-  "phone": "",
+  "phone": "+90 (Kurulum öncesi iletisim@dentacore.com.tr)",
   "whatsapp": "",
-  "leadEndpoint": ""
+  "leadEndpoint": "/lead"
 }
 </script>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="./static/demo_watermark.css?v=a46fbcce20">
 </head>
 <body>
-<div class="dc-demo-bar" role="region" aria-label="Demo uyarısı" data-testid="hosted-demo-watermark"><span class="dc-demo-pill">DentaCore v7.0 Demo</span><span>Şifresiz etkileşimli tanıtım ve klinik yönetim paneli önizlemesi (örnek veridir).</span><a class="dc-demo-link" href="./app.html#/overview">Canlı Paneli Aç</a><a class="dc-demo-link" href="./app.html#/integrations">Entegrasyon Merkezi</a></div>
+<div class="dc-demo-bar" role="region" aria-label="Demo uyarısı" data-testid="hosted-demo-watermark"><span class="dc-demo-pill">DentaCore v8.0 Demo</span><span>Şifresiz etkileşimli tanıtım ve klinik yönetim paneli önizlemesi (örnek veridir).</span><a class="dc-demo-link" href="./app.html#/overview">Canlı Paneli Aç</a></div>
+
 <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
 
 <header class="site-nav">
@@ -478,28 +481,28 @@ button:active, a:active { transform: translateY(1px); }</style>
     <div class="wrap">
       <div class="price-shell g12 dc-reveal">
         <div class="s-5 price-main">
-          <h2 id="fiyat-h">Fiyat</h2>
-          <p class="price-num"><b>3.500 TL</b> <span>+ KDV / ay</span></p>
-          <p class="price-sub">Tek paket, sınırsız kullanıcı, kurulum dahil.</p>
+          <h2 id="fiyat-h">Fiyatlar</h2>
+          <p class="price-num"><b>3.900 TL</b> <span>+ KDV / ay</span></p>
+          <p class="price-sub">Pro 5.900 TL, Poliklinik 8.900 TL.</p>
           <a class="btn btn-cta btn-lg" href="#demo">Demo Talep Et</a>
         </div>
         <div class="s-7 price-light">
           <div class="pl-grid">
             <div class="pl-item">
               <span class="pl-ico is-teal" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v5H4zM4 13h16v5H4z"/></svg></span>
-              <div><strong>Kendi sunucunuzda</strong><span>Docker kurulumu.</span></div>
+              <div><strong>Sunucunuzda</strong><span>Docker kurulumu.</span></div>
             </div>
             <div class="pl-item">
               <span class="pl-ico is-sky" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></span>
-              <div><strong>Sınırsız kullanıcı</strong><span>Hekim, sekreter, yönetici.</span></div>
+              <div><strong>Medicasimple</strong><span>Tek-tuş aktarım.</span></div>
             </div>
             <div class="pl-item">
               <span class="pl-ico is-ice" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16"/></svg></span>
-              <div><strong>Tüm modüller</strong><span>Takvim, odontogram, kasa.</span></div>
+              <div><strong>Klinik ve Kasa</strong><span>Takvim, odontogram.</span></div>
             </div>
             <div class="pl-item">
               <span class="pl-ico is-ok" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg></span>
-              <div><strong>Şifreli yedek</strong><span>SHA-256 erişim kaydı.</span></div>
+              <div><strong>Şifreli yedek</strong><span>İmzalı doğrulama.</span></div>
             </div>
           </div>
         </div>
@@ -604,7 +607,7 @@ button:active, a:active { transform: translateY(1px); }</style>
   </div>
 </footer>
 
-<script src="./static/dc_demo_mock.js?v=f1f2d0f7dd"></script>
-<script src="./static/landing.js?v=f1f2d0f7dd" defer></script>
+<script src="./static/dc_demo_mock.js?v=a46fbcce20"></script>
+<script src="./static/landing.js?v=a46fbcce20" defer></script>
 </body>
 </html>
