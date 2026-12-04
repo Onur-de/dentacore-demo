@@ -338,7 +338,7 @@
     } else if (k === "radyoloji") {
       const box = el("div", "p360-xray");
       const im = document.createElement("img");
-      im.src = document.querySelector("#rad-main-img")?.getAttribute("src") || "/static/landing-panoramic.webp";
+      im.src = document.querySelector("#rad-main-img")?.getAttribute("src") || "./static/landing-panoramic.webp";
       im.alt = "Ayşe Demir panoramik röntgen";
       box.appendChild(im);
       const cap = el("div", "p360-li");

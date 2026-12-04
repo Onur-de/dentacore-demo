@@ -1,4 +1,4 @@
-/* DentaCore v8.0 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
+/* DentaCore v9.0 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
 (() => {
   "use strict";
   try { localStorage.setItem("dc_has_session", "1"); } catch {}
@@ -44,7 +44,7 @@
       return map[ch] || " ";
     });
     const lines = [
-      "DentaCore v8.0 — Ornek Klinik Belge (Demo)",
+      "DentaCore v9.0 — Ornek Klinik Belge (Demo)",
       `Belge: ${clean(title)}`,
       `Hasta: ${clean(patientName)}`,
       `Tarih: ${todayYmd}`,
@@ -71,7 +71,7 @@
   }
 
   const demoXraySvg = "data:image/svg+xml;utf8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><rect width="640" height="320" fill="#06182B"/><text x="320" y="155" fill="#7CE8DC" font-family="sans-serif" font-size="18" text-anchor="middle">DentaCore v8.0 Demo Panoramik OPG Onizleme</text><text x="320" y="185" fill="#94A3B8" font-family="sans-serif" font-size="13" text-anchor="middle">Ornek veri — gercek hasta goruntusu degildir</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><rect width="640" height="320" fill="#06182B"/><text x="320" y="155" fill="#7CE8DC" font-family="sans-serif" font-size="18" text-anchor="middle">DentaCore v9.0 Demo Panoramik OPG Onizleme</text><text x="320" y="185" fill="#94A3B8" font-family="sans-serif" font-size="13" text-anchor="middle">Ornek veri — gercek hasta goruntusu degildir</text></svg>'
   );
 
   const state = {
@@ -89,6 +89,7 @@
       { id: 4, name: "Oliver Bennett", display_name: "Oliver Bennett", birth_date: "1983-11-30", lang: "en", channel: "wa", active: true, raw_phone: "+447700900412", phone: "+44 7*** *** 412", email: "oliver.demo@example.test", city: "London (Health Tourism)", balance: 18500, red_flag: false, created_at: atDay(-7, 15), last_appt: atDay(0, 15) },
       { id: 5, name: "Elif Çelik", display_name: "Elif Çelik", birth_date: "1991-06-19", lang: "tr", channel: "wa", active: true, raw_phone: "+905355550115", phone: "+90 5** *** 01 15", email: "elif.demo@ornek.test", city: "İstanbul / Ataşehir", balance: 0, red_flag: false, created_at: atDay(-3, 9), last_appt: atDay(0, 16) },
       { id: 6, name: "Şükrü Çağlar İğdır", display_name: "Şükrü Çağlar İğdır", birth_date: "1986-01-27", lang: "tr", channel: "ig", active: true, raw_phone: "+905365550881", phone: "+90 5** *** 08 81", email: "sukru.demo@ornek.test", city: "İstanbul / Üsküdar", balance: 3200, red_flag: false, created_at: atDay(-1, 16), last_appt: atDay(1, 10) },
+      { id: 7, name: "Canan Öztürk", display_name: "Canan Öztürk", birth_date: "1992-07-11", lang: "tr", channel: "wa", active: true, raw_phone: "+905375550442", phone: "+90 5** *** 04 42", email: "canan.demo@ornek.test", city: "İstanbul / Maltepe", balance: 0, red_flag: false, created_at: atDay(0, 9), last_appt: null },
     ],
     appointments: [
       { id: 10, starts_at: atDay(0, 9, 0), duration_min: 45, treatment: "Kanal Tedavisi (1. Seans)", chair: "1", status: "done", fsm_state: "COMPLETED", seat_readiness: "READY", source: "wa", patient_id: 5, patient: "Elif Çelik", doctor: "Dt. Ahmet Yılmaz", red_flag: false },
@@ -206,9 +207,9 @@
       { id: 903, severity: "INFO", kind: "stock", title: "Kritik Stok", detail: "Nanohibrit Kompozit A2: 3 şırınga (min: 5)", patient_id: null, created_at: atDay(0, 8, 30), acked: false },
     ],
     waitlist: [
-      { id: 951, patient_id: 6, patient: "Şükrü Çağlar İğdır", treatment: "Estetik Dolgu", priority: "urgent", priority_score: 94, wait_min: 14, status: "waiting", created_at: atDay(0, 9, 45) },
-      { id: 952, patient_id: 3, patient: "Zeynep Arslan", treatment: "Zirkonyum Prova", priority: "high", priority_score: 82, wait_min: 9, status: "waiting", created_at: atDay(0, 10, 0) },
-      { id: 953, patient_id: 4, patient: "Oliver Bennett", treatment: "Implant Consult", priority: "normal", priority_score: 70, wait_min: 5, status: "waiting", created_at: atDay(0, 10, 15) },
+      { id: 951, patient_id: 7, patient: "Canan Öztürk", treatment: "Acil Ağrı Muayenesi", priority: "urgent", status: "arrived", doctor_name: "Dt. Selin Karahan", chair: "2", priority_score: 94, wait_min: 14, arrived_at: new Date(Date.now() - 14 * 60000).toISOString(), earliest: atDay(0, 9, 45), created_at: new Date(Date.now() - 25 * 60000).toISOString() },
+      { id: 952, patient_id: 3, patient: "Zeynep Arslan", treatment: "Zirkonyum Prova", priority: "high", status: "arrived", doctor_name: "Dt. Ahmet Yılmaz", chair: "1", priority_score: 82, wait_min: 9, arrived_at: new Date(Date.now() - 9 * 60000).toISOString(), earliest: atDay(0, 10, 0), created_at: new Date(Date.now() - 20 * 60000).toISOString() },
+      { id: 953, patient_id: 4, patient: "Oliver Bennett", treatment: "Implant Consult", priority: "normal", status: "waiting", doctor_name: "Dt. Selin Karahan", chair: "2", priority_score: 70, wait_min: 5, arrived_at: null, earliest: atDay(0, 10, 15), created_at: new Date(Date.now() - 5 * 60000).toISOString() },
     ],
     templates: [
       { id: 1, name: "appointment_reminder", category: "UTILITY", lang: "tr", status: "APPROVED", body: "Sayın hastamız, {{1}} tarihli saat {{2}} randevunuzu hatırlatırız." },
@@ -352,7 +353,11 @@
         ical_export_url: "/api/v1/integrations/pms/calendar.ics",
         csv_export_url: "/api/v1/integrations/pms/export.csv",
       },
-      sync_stats: { synced: state.integrations.pmsLogs.length, pending: 0, dead: 0 },
+      sync_stats: {
+        synced: state.integrations.pmsLogs.filter((x) => x.status === "synced").length,
+        pending: state.integrations.pmsLogs.filter((x) => x.status === "pending").length,
+        dead: state.integrations.pmsLogs.filter((x) => x.status === "dead").length,
+      },
     };
   }
 
@@ -367,6 +372,30 @@
     if (path === "/lead" || path === "/api/campaigns/track") return jsonResp({ ok: true, status: "DEMO_PREVIEW", message: "Demo modunda önizleme kaydedildi." });
 
     // v7.0 Entegrasyon Merkezi
+    if (path === "/api/v1/integrations/diagnostics" && method === "GET") {
+      const pms = state.integrations.pms;
+      const wa = state.integrations.meta.whatsapp;
+      const ig = state.integrations.meta.instagram;
+      const vc = state.integrations.voice;
+      const sms = state.integrations.sms;
+      return jsonResp({
+        ok: true,
+        clinic_id: 1,
+        checked_at: new Date().toISOString(),
+        total_latency_ms: 14.2,
+        checks: [
+          { id: "medicasimple", title: "MedicaSimple / PMS", ok: Boolean(pms.enabled && pms.base_url), status: pms.enabled ? "configured" : "disabled", latency_ms: 4.1, detail: "Anlık event uyandırma (<200 ms iç tetikleme + 2.0 sn emniyet taraması, devre kesici kapalı)" },
+          { id: "whatsapp", title: "WhatsApp Cloud API", ok: Boolean(wa.active), status: wa.active ? "verified" : "not_configured", detail: wa.active ? "Canlı doğrulandı" : "Kuruluma hazır (BYO Meta WABA)" },
+          { id: "instagram", title: "Instagram DM", ok: Boolean(ig.active), status: ig.active ? "verified" : "not_configured", detail: ig.active ? "Canlı doğrulandı" : "Kuruluma hazır (60 gün token yenileme)" },
+          { id: "voice", title: "Sesli AI / Arama", ok: Boolean(vc.active && vc.voice_provider !== "disabled"), status: vc.active ? "configured" : "not_configured", detail: vc.active ? "Aktif" : "Pilotta kapalı (KVKK m.9 korumalı)" },
+          { id: "sms", title: "BYO TR SMS", ok: Boolean(sms.active), status: sms.active ? "configured" : "not_configured", detail: sms.active ? "Aktif" : "Netgsm / İleti Merkezi / Mutlucell hazır" },
+          { id: "omniroute", title: "OmniRoute / LLM Geçidi", ok: true, status: "local_only", latency_ms: 3.4, detail: "Demo önizleme (L1/L2 deterministik motor aktif)" },
+          { id: "pdf_consent", title: "Elektronik Onam & PDF (BSD)", ok: true, status: "ready", latency_ms: 2.8, detail: "ReportLab DejaVuSans Türkçe + deterministik SHA-256" },
+          { id: "radiology", title: "Röntgen / DICOM Karantina", ok: true, status: "local_only", latency_ms: 1.9, detail: "Fernet şifreli medya + magic-byte karantina" },
+          { id: "local_kasa", title: "Yerel Kasa (Nakit/POS/IBAN)", ok: true, status: "ready", latency_ms: 1.2, detail: "3-kanallı kasa + UTF-8 BOM CSV" },
+        ],
+      });
+    }
     if (path === "/api/v1/integrations/overview" && method === "GET") return jsonResp(buildIntegrationsOverview());
     if (path === "/api/v1/integrations/pms" && method === "GET") {
       const pms = state.integrations.pms;
@@ -420,7 +449,7 @@
       return textResp(csv, "text/csv; charset=utf-8");
     }
     if (path === "/api/v1/integrations/pms/calendar.ics") {
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DentaCore v8.0//TR", ...state.appointments.slice(0, 30).map((a) => `BEGIN:VEVENT\r\nUID:dc-${a.id}@demo\r\nSUMMARY:${a.patient} - ${a.treatment}\r\nEND:VEVENT`), "END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DentaCore v9.0//TR", ...state.appointments.slice(0, 30).map((a) => `BEGIN:VEVENT\r\nUID:dc-${a.id}@demo\r\nSUMMARY:${a.patient} - ${a.treatment}\r\nEND:VEVENT`), "END:VCALENDAR"].join("\r\n");
       return textResp(ics, "text/calendar; charset=utf-8");
     }
     if (path === "/app/api/backup/status" && method === "GET") {
@@ -844,7 +873,49 @@
       if (al) al.acked = true;
       return jsonResp({ ok: true });
     }
-    if (path === "/app/api/waitlist") return jsonResp(state.waitlist);
+    if (path === "/app/api/waitlist") {
+      if (method === "POST") {
+        const pat = state.patients.find((p) => p.id === Number(body.patient_id)) || state.patients[0];
+        const nowIso = new Date().toISOString();
+        const item = {
+          id: ++state.nextId,
+          patient_id: pat.id,
+          patient: pat.name,
+          treatment: body.treatment || "Muayene",
+          priority: body.priority || "normal",
+          status: body.arrived ? "arrived" : "waiting",
+          doctor_name: body.doctor_name || "",
+          chair: body.chair || "1",
+          note: body.note || "",
+          wait_min: 0,
+          arrived_at: body.arrived ? nowIso : null,
+          earliest: nowIso,
+          created_at: nowIso,
+        };
+        state.waitlist.unshift(item);
+        return jsonResp({ id: item.id, status: item.status, arrived_at: item.arrived_at });
+      }
+      return jsonResp(state.waitlist.map((w) => {
+        const base = w.arrived_at || w.created_at;
+        const mins = base ? Math.max(0, Math.floor((Date.now() - Date.parse(base)) / 60000)) : Number(w.wait_min || 0);
+        return { ...w, wait_min: Number.isFinite(mins) ? mins : Number(w.wait_min || 0) };
+      }));
+    }
+    if ((m = path.match(/^\/app\/api\/waitlist\/(\d+)\/checkin$/)) && method === "POST") {
+      const hit = state.waitlist.find((w) => w.id === Number(m[1]));
+      const arr = (hit && hit.arrived_at) || new Date().toISOString();
+      if (hit) { hit.status = "arrived"; hit.arrived_at = arr; hit.wait_min = 0; }
+      return jsonResp({ ok: true, id: Number(m[1]), status: "arrived", arrived_at: arr, wait_min: 0 });
+    }
+    if ((m = path.match(/^\/app\/api\/waitlist\/(\d+)\/call$/)) && method === "POST") {
+      state.waitlist = state.waitlist.filter((w) => w.id !== Number(m[1]));
+      return jsonResp({ ok: true, id: Number(m[1]), status: "in_chair", chair: body.chair || "1", called_at: new Date().toISOString() });
+    }
+    if ((m = path.match(/^\/app\/api\/waitlist\/(\d+)\/priority$/)) && method === "POST") {
+      const hit = state.waitlist.find((w) => w.id === Number(m[1]));
+      if (hit && body.priority) hit.priority = body.priority;
+      return jsonResp({ ok: true, id: Number(m[1]), priority: body.priority || "normal" });
+    }
     if ((m = path.match(/^\/app\/api\/waitlist\/(\d+)\/remove$/)) && method === "POST") {
       state.waitlist = state.waitlist.filter((w) => w.id !== Number(m[1]));
       return jsonResp({ ok: true });
