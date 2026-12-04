@@ -3297,7 +3297,7 @@ cursor: pointer;
 .v7-cl-tab, .v7-p360-tab {flex:1 1 auto;justify-content:center;padding-inline:var(--space-1)}
 .v7-odo-side-tag, .v7-pat-top-l .btn, .v7-cl-who .btn {white-space:nowrap;flex:none}
 .v7-odo-arch-hdr {font-size:0.6875rem;flex-wrap:wrap}
-.odo-scroll {border-inline-end:4px solid var(--teal-bar)}
+.odo-scroll {scrollbar-color:var(--teal-bar) var(--bg-subtle);scrollbar-width:thin}
 .v9-seat-card .ck-meta {flex-wrap:wrap;white-space:normal}
 }
 
