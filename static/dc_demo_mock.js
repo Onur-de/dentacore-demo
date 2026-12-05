@@ -1,4 +1,4 @@
-/* DentaCore v9.0 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
+/* DentaCore v11.8 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
 (() => {
   "use strict";
   try { localStorage.setItem("dc_has_session", "1"); } catch {}
@@ -44,7 +44,7 @@
       return map[ch] || " ";
     });
     const lines = [
-      "DentaCore v9.0 — Ornek Klinik Belge (Demo)",
+      "DentaCore v11 — Ornek Klinik Belge (Demo)",
       `Belge: ${clean(title)}`,
       `Hasta: ${clean(patientName)}`,
       `Tarih: ${todayYmd}`,
@@ -366,6 +366,224 @@
     };
   }
 
+  // ---- V11 Klinik Anamnez, 16-Kural Etkilesim Motoru ve 8 TDB Dijital Onam Demo Verisi ----
+  const demoBaseUrl = (() => {
+    try {
+      const u = new URL(".", window.location.href);
+      return u.href.endsWith("/") ? u.href : `${u.href}/`;
+    } catch {
+      return `${window.location.origin}/`;
+    }
+  })();
+
+  const V11_TDB_TEMPLATES = [
+    { code: "genel_muayene", title: "Genel Muayene & Radyografi Onamı" },
+    { code: "implant", title: "Dental İmplant Cerrahisi Onamı" },
+    { code: "endodonti_kanal", title: "Endodonti (Kanal Tedavisi) Onamı" },
+    { code: "cerrahi_cekim", title: "Diş Çekimi & 20 Yaş Cerrahisi Onamı" },
+    { code: "ortodonti", title: "Ortodontik Tedavi Onamı" },
+    { code: "protez_kuron", title: "Protez, Kuron & Köprü Onamı" },
+    { code: "periodontoloji", title: "Periodontal Tedavi Onamı" },
+    { code: "estetik_beyazlatma", title: "Estetik & Beyazlatma Onamı" },
+  ];
+
+  const V11_QUICK_FLAGS = {
+    ANTICOAGULANT_BLEEDING: { target: "meds", entry: { name: "Kan Sulandırıcı / Antikoagülan (Bildirilen)", rule_code: "ANTICOAGULANT_BLEEDING" } },
+    PENICILLIN_ALLERGY: { target: "algs", entry: { substance: "Penisilin / Antibiyotik Alerjisi", severity: "severe", rule_code: "PENICILLIN_ALLERGY" } },
+    MRONJ_RISK: { target: "meds", entry: { name: "Bifosfonat / Prolia (Kemik İlacı)", rule_code: "MRONJ_RISK" } },
+    SYSTEMIC_HEALING_BLEEDING: { target: "conds", entry: { name: "Diyabet / Sistemik Hastalık", rule_code: "SYSTEMIC_HEALING_BLEEDING" } },
+    IE_PROPHYLAXIS_RISK: { target: "conds", entry: { name: "Yapay Kalp Kapağı / Kalp Pili / Stent", rule_code: "IE_PROPHYLAXIS_RISK", rule_codes: ["IE_PROPHYLAXIS_RISK", "CARDIAC_DEVICE_CORONARY_RISK"] } },
+    PREGNANCY_PRECAUTION: { target: "sf", entry: { pregnant: true } },
+    GLP1_SEDATION_RISK: { target: "meds", entry: { name: "GLP-1 / Ozempic / Mounjaro", rule_code: "GLP1_SEDATION_RISK" } },
+  };
+
+  const V11_RULES = [
+    { code: "ANTICOAGULANT_BLEEDING", severity: "critical", corpora: ["meds", "raw"], kw: ["eliquis", "coumadin", "warfarin", "xarelto", "plavix", "coraspin", "aspirin", "kan sulandirici", "antikoagulan"], title: "Kan Sulandırıcı / Kanama Riski", guidance: "İşlem öncesi INR <=4.0 kontrolü; hekim onayı olmadan ilacı kesmeyin; lokal hemostaz (sütür, traneksamik asit) hazırlayın." },
+    { code: "MRONJ_RISK", severity: "critical", corpora: ["meds", "raw"], kw: ["prolia", "fosamax", "zometa", "denosumab", "bifosfonat", "bisfosfonat", "kemik ilaci"], title: "MRONJ (Çene Kemiği Nekrozu) Riski", guidance: "AAOMS 2022 protokolü: cerrahi/çekim öncesi reçete eden hekimle konsültasyon ve ilaç tatili/zamanlama değerlendirmesi yapın." },
+    { code: "PENICILLIN_ALLERGY", severity: "critical", corpora: ["algs", "raw"], kw: ["penisilin", "amoksisilin", "augmentin"], title: "Penisilin / Beta-Laktam Alerjisi", guidance: "Penisilin ve amoksisilin grubu KONTRAENDİKEDİR; güvenli alternatif antibiyotik protokolü seçin." },
+    { code: "NSAID_ALLERGY", severity: "high", corpora: ["algs"], kw: ["aspirin", "ibuprofen", "naproksen", "diklofenak", "nsaid", "agri kesici"], title: "NSAID / Ağrı Kesici Alerjisi", guidance: "NSAID analjeziklerden kaçının; alternatif ağrı kontrolü (parasetamol vb.) planlayın." },
+    { code: "LATEX_ALLERGY", severity: "critical", corpora: ["algs", "raw"], kw: ["lateks", "latex"], title: "Lateks Alerjisi (Anafilaksi Riski)", guidance: "Nitril eldiven, lateks-free rubber dam ve lateks içermeyen anestezi kartuşu hazırlayın." },
+    { code: "LOCAL_ANESTHETIC_ALLERGY", severity: "critical", corpora: ["algs", "raw"], kw: ["lokal anestezi", "lidokain", "artikain", "ultracain"], title: "Lokal Anestezik Alerjisi", guidance: "İşlem öncesi allerji testi ve koruyucusuz/farklı grup anestezik seçimi yapın." },
+    { code: "IODINE_CLINDAMYCIN_ALLERGY", severity: "high", corpora: ["algs", "raw"], kw: ["iyot", "batikon", "klindamisin"], title: "İyot / Klindamisin Alerjisi", guidance: "İyotlu antiseptik (povidon iyot) veya klindamisin kullanmayın; klorheksidin tercih edin." },
+    { code: "IE_PROPHYLAXIS_RISK", severity: "critical", corpora: ["conds", "raw"], kw: ["yapay kalp kapagi", "protez kapak", "endokardit", "kapak hastaligi"], title: "Enfektif Endokardit Profilaksisi Riski", guidance: "AHA/ESC kılavuzuna göre invaziv işlem öncesi antibiyotik profilaksisi ve kardiyoloji onayı değerlendirin." },
+    { code: "CARDIAC_DEVICE_CORONARY_RISK", severity: "high", corpora: ["conds", "raw"], kw: ["kalp pili", "pacemaker", "stent", "koroner", "bypass"], title: "Kalp Pili / Koroner Stent Riski", guidance: "Ultrasonik kavitron / elektrocerrahi kullanımında cihaz etkileşimini ve ikili antiplatelet rejimini değerlendirin." },
+    { code: "SYSTEMIC_HEALING_BLEEDING", severity: "high", corpora: ["conds", "raw"], kw: ["diyabet", "seker hastaligi", "hipertansiyon", "astim", "epilepsi", "kanama bozuklugu", "hemofili"], title: "Sistemik Hastalık / İyileşme Riski", guidance: "Güncel HbA1c, kan basıncı ve stres azaltma protokolü ile sabah randevusu planlayın." },
+    { code: "GLP1_SEDATION_RISK", severity: "high", corpora: ["meds", "raw"], kw: ["ozempic", "mounjaro", "wegovy", "semaglutid", "glp-1", "glp1"], title: "GLP-1 Agonisti / Sedasyon Aspirasyon Riski", guidance: "ASA 2023-2024: sedasyon/genel anestezi öncesi gecikmiş mide boşalması ve açlık süresi protokolünü uygulayın." },
+    { code: "HEAD_NECK_RADIATION_ORN", severity: "critical", corpora: ["conds", "raw"], kw: ["radyoterapi", "isin tedavisi", "bas boyun"], title: "Baş-Boyun Radyoterapisi (ORN Riski)", guidance: "Osteoradyonekroz riski: atravmatik yaklaşım ve radyasyon onkolojisi konsültasyonu zorunludur." },
+    { code: "IMMUNOSUPPRESSION_CHEMO_RISK", severity: "critical", corpora: ["conds", "meds", "raw"], kw: ["kemoterapi", "immunsupres", "kortizon", "steroid"], title: "İmmünsüpresyon / Kemoterapi Riski", guidance: "Mutlak nötrofil ve trombosit sayımı ile onkoloji onayı olmadan invaziv işlem yapmayın." },
+    { code: "EPINEPHRINE_INTERACTION", severity: "high", corpora: ["meds", "raw"], kw: ["dideral", "propranolol", "beta bloker", "beta-bloker"], title: "Non-Selektif Beta-Bloker / Epinefrin Etkileşimi", guidance: "Adrenalinli lokal anestezik dozunu kısıtlayın (<=0.04 mg) veya adrenalinsiz kartuş tercih edin." },
+    { code: "SEROTONIN_TRAMADOL_RISK", severity: "moderate", corpora: ["meds", "raw"], kw: ["cipralex", "prozac", "lustral", "ssri", "antidepresan"], title: "SSRI / Tramadol & Kanama Etkileşimi", guidance: "Tramadol reçete etmeyin (serotonin sendromu riski); NSAID + SSRI kanama riskini izleyin." },
+    { code: "PREGNANCY_PRECAUTION", severity: "high", corpora: ["conds", "raw"], kw: ["hamile", "gebe", "emzir"], title: "Gebelik / Emzirme Önlemi", guidance: "Elektif radyografi ve cerrahiyi 2. trimestere erteleyin; gebelikte güvenli anestezik ve analjezik seçin." },
+  ];
+
+  function trFoldDemo(s) {
+    return String(s || "")
+      .replace(/[Çç]/g, "c").replace(/[Ğğ]/g, "g").replace(/[İIı]/g, "i")
+      .replace(/[Öö]/g, "o").replace(/[Şş]/g, "s").replace(/[Üü]/g, "u")
+      .toLowerCase().trim();
+  }
+
+  function detectDemoInteractions(prof) {
+    const explicit = new Set();
+    const collect = (arr) => {
+      const out = [];
+      (arr || []).forEach((it) => {
+        if (typeof it === "string") { out.push(trFoldDemo(it)); return; }
+        if (it && it.rule_code) explicit.add(it.rule_code);
+        if (it && Array.isArray(it.rule_codes)) it.rule_codes.forEach((c) => explicit.add(c));
+        const txt = trFoldDemo((it && (it.name || it.substance || it.label)) || "");
+        if (txt && txt !== "yok") out.push(txt);
+      });
+      return out.join(" , ");
+    };
+    const medsTxt = collect(prof.medications);
+    const condsTxt = collect(prof.conditions);
+    const algsTxt = collect(prof.allergies);
+    const rawTxt = trFoldDemo(prof.clinical_notes || "");
+    if (prof.special_flags && prof.special_flags.pregnant) explicit.add("PREGNANCY_PRECAUTION");
+
+    const hits = [];
+    V11_RULES.forEach((r) => {
+      let matched = explicit.has(r.code);
+      if (!matched) {
+        const hay = [
+          r.corpora.includes("meds") ? medsTxt : "",
+          r.corpora.includes("conds") ? condsTxt : "",
+          r.corpora.includes("algs") ? algsTxt : "",
+          r.corpora.includes("raw") ? rawTxt : "",
+        ].join(" ");
+        matched = r.kw.some((k) => hay.includes(k));
+      }
+      if (matched) {
+        hits.push({ code: r.code, severity: r.severity, title: r.title, guidance: r.guidance });
+      }
+    });
+    return hits;
+  }
+
+  function inferDemoConsentCode(hint) {
+    const t = trFoldDemo(hint);
+    if (!t) return "genel_muayene";
+    if (/rontgen|film|panoramik|tomografi/.test(t)) return null;
+    if (/implant|all-on|sinus/.test(t)) return "implant";
+    if (/kanal|endodonti/.test(t)) return "endodonti_kanal";
+    if (/cekim|20 yas|gomulu|cerrahi/.test(t)) return "cerrahi_cekim";
+    if (/ortodonti|tel|plak/.test(t)) return "ortodonti";
+    if (/kuron|zirkonyum|protez|kopru/.test(t)) return "protez_kuron";
+    if (/dis tasi|periodon|kuretaj|dis eti/.test(t)) return "periodontoloji";
+    if (/beyazlatma|estetik|lamina|bonding/.test(t)) return "estetik_beyazlatma";
+    return "genel_muayene";
+  }
+
+  state.medicalProfiles = {
+    1: {
+      exists: true, version: 3, asa_class: "ASA_II",
+      conditions: [{ name: "Diyabet Tip 2", rule_code: "SYSTEMIC_HEALING_BLEEDING" }],
+      medications: [
+        { name: "Eliquis", dose: "5mg 2x1", rule_code: "ANTICOAGULANT_BLEEDING" },
+        { name: "Prolia", dose: "60mg / 6 ay", rule_code: "MRONJ_RISK" },
+      ],
+      allergies: [{ substance: "Penisilin", severity: "severe", rule_code: "PENICILLIN_ALLERGY" }],
+      special_flags: { pregnant: false, smoking: false },
+      clinical_notes: "HbA1c %6.8 (2026-11). Son Prolia dozu 4 ay önce; kardiyoloji konsültasyonu mevcut.",
+      verified_by: 1, verified_at: atDay(-2, 10, 15), updated_at: atDay(-2, 10, 15),
+    },
+    2: {
+      exists: true, version: 1, asa_class: "ASA_II",
+      conditions: [{ name: "Hipertansiyon", rule_code: "SYSTEMIC_HEALING_BLEEDING" }],
+      medications: [{ name: "Dideral", dose: "40mg 1x1", rule_code: "EPINEPHRINE_INTERACTION" }],
+      allergies: [],
+      special_flags: { pregnant: false, smoking: false },
+      clinical_notes: "Tansiyon 130/80 mmHg kontrol altında. Adrenalinsiz lokal anestezik tercih edilir.",
+      verified_by: 1, verified_at: atDay(-5, 14, 0), updated_at: atDay(-5, 14, 0),
+    },
+    3: {
+      exists: true, version: 1, asa_class: "ASA_I",
+      conditions: [], medications: [], allergies: [],
+      special_flags: { pregnant: false, smoking: false },
+      clinical_notes: "Bilinen kronik hastalık veya ilaç kullanımı yok.",
+      verified_by: 1, verified_at: atDay(-7, 11, 30), updated_at: atDay(-7, 11, 30),
+    },
+  };
+
+  state.intakeProposals = {
+    1: [
+      {
+        id: 901,
+        source: "whatsapp_ai",
+        status: "pending",
+        detected_flags: ["GLP1_SEDATION_RISK"],
+        payload: { notes: "İmplant üst yapı kontrolü öncesi Ozempic 1mg kullanmaya başladım.", raw_text: "Ozempic 1mg kullanıyorum" },
+        created_at: atDay(0, 8, 40),
+      },
+    ],
+  };
+
+  state.anamnesisHistory = {
+    1: [
+      { id: 401, signer_name: "Ayşe Demir", signed_at: atDay(-12, 9, 15), medications_text: "Eliquis 5mg, Prolia 60mg", red_flags: ["ANTICOAGULANT_BLEEDING", "MRONJ_RISK", "PENICILLIN_ALLERGY", "SYSTEMIC_HEALING_BLEEDING"] },
+    ],
+  };
+
+  state.v11Consents = {
+    1: [
+      {
+        id: 701,
+        procedure_code: "implant",
+        procedure_title: "Dental İmplant Cerrahisi Onamı",
+        status: "signed",
+        signer_name: "Ayşe Demir",
+        signed_at: atDay(-10, 14, 20),
+        created_at: atDay(-11, 16, 0),
+        content_sha256: "9f84c2e1b7a304d8e2c1f6a9b30488e1",
+        signed_pdf_url: makeDemoPdfBlobUrl("TDB Dental Implant Cerrahisi Imzali Onam", "Ayse Demir", "Hekim Dogrulamali | SHA-256 Muhurlu"),
+      },
+    ],
+  };
+
+  function buildMedProfilePayload(pid) {
+    const raw = state.medicalProfiles[pid] || {
+      exists: false, version: 0, asa_class: "UNKNOWN",
+      conditions: [], medications: [], allergies: [],
+      special_flags: { pregnant: false, smoking: false },
+      clinical_notes: "", verified_by: null, verified_at: null, updated_at: null,
+    };
+    const interactions = detectDemoInteractions(raw);
+    const red_flags = interactions.map((x) => x.code);
+    const pat = state.patients.find((p) => p.id === pid);
+    if (pat) pat.red_flag = red_flags.length > 0;
+    return {
+      ok: true,
+      profile: { ...raw, red_flags, interactions, is_stale: false },
+      anamnesis_history: state.anamnesisHistory[pid] || [],
+      consents: state.v11Consents[pid] || [],
+      templates: V11_TDB_TEMPLATES,
+      intake_proposals: (state.intakeProposals[pid] || []).filter((pr) => pr.status === "pending"),
+    };
+  }
+
+  function createDemoConsent(pid, procCode) {
+    const pat = state.patients.find((p) => p.id === pid) || state.patients[0];
+    const tpl = V11_TDB_TEMPLATES.find((t) => t.code === procCode) || V11_TDB_TEMPLATES[0];
+    const id = ++state.nextId;
+    const sign_url = `${demoBaseUrl}consent-demo.html?tpl=${encodeURIComponent(tpl.code)}&patient=${encodeURIComponent(pat.name)}&id=${id}`;
+    const rec = {
+      id,
+      procedure_code: tpl.code,
+      procedure_title: tpl.title,
+      status: "pending",
+      signer_name: null,
+      signed_at: null,
+      created_at: new Date().toISOString(),
+      content_sha256: `v11demo${id}a9b8c7d6e5`,
+      sign_url,
+      signed_pdf_url: null,
+    };
+    const list = state.v11Consents[pid] || (state.v11Consents[pid] = []);
+    list.unshift(rec);
+    return rec;
+  }
+
   function route(path, searchParams, method, body) {
     let m;
     if (path === "/auth/me") return jsonResp({ csrf: "demo-csrf-token", user: state.user, scope: "full", clinic: state.settings.name, clinic_id: 1, home_clinic_id: 1, idle_seconds: 3600 });
@@ -375,6 +593,103 @@
     if (path === "/auth/totp/enable") return jsonResp({ ok: true, recovery_codes: ["DEMO-0001", "DEMO-0002", "DEMO-0003"] });
     if (path.startsWith("/auth/webauthn/")) return jsonResp({ ok: false, detail: "Passkey / WebAuthn yalnızca canlı HTTPS sunucuda etkindir (demo önizleme)." }, 400);
     if (path === "/lead" || path === "/api/campaigns/track") return jsonResp({ ok: true, status: "DEMO_PREVIEW", message: "Demo modunda önizleme kaydedildi." });
+
+    // ---- V11 Klinik Anamnez, Tibbi Profil, Oneri Kuyrugu & 8 TDB Dijital Onam Rotalari ----
+    if (path === "/app/api/consent-templates" && method === "GET") {
+      return jsonResp({ ok: true, templates: V11_TDB_TEMPLATES, quick_intake_flags: Object.keys(V11_QUICK_FLAGS) });
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/medical-profile$/))) {
+      const pid = Number(m[1]);
+      if (method === "PUT") {
+        const cur = state.medicalProfiles[pid] || { exists: false, version: 0, asa_class: "UNKNOWN", conditions: [], medications: [], allergies: [], special_flags: {}, clinical_notes: "" };
+        if (Number.isInteger(body.expected_version) && cur.exists && Number(body.expected_version) !== Number(cur.version)) {
+          return jsonResp({ detail: `Tıbbi profil başka bir oturumda güncellendi (beklenen=${body.expected_version}, güncel=${cur.version})` }, 409);
+        }
+        const next = {
+          exists: true,
+          version: Number(cur.version || 0) + 1,
+          asa_class: body.asa_class || cur.asa_class || "UNKNOWN",
+          conditions: Array.isArray(body.conditions) ? body.conditions : (cur.conditions || []),
+          medications: Array.isArray(body.medications) ? body.medications : (cur.medications || []),
+          allergies: Array.isArray(body.allergies) ? body.allergies : (cur.allergies || []),
+          special_flags: body.special_flags ? { ...(cur.special_flags || {}), ...body.special_flags } : (cur.special_flags || {}),
+          clinical_notes: typeof body.clinical_notes === "string" ? body.clinical_notes : (cur.clinical_notes || ""),
+          verified_by: null,
+          verified_at: null,
+          updated_at: new Date().toISOString(),
+        };
+        state.medicalProfiles[pid] = next;
+        return jsonResp(buildMedProfilePayload(pid));
+      }
+      return jsonResp(buildMedProfilePayload(pid));
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/medical-profile\/verify$/)) && method === "POST") {
+      const pid = Number(m[1]);
+      const cur = state.medicalProfiles[pid];
+      if (!cur || !cur.exists) return jsonResp({ detail: "Doğrulanacak tıbbi profil henüz oluşturulmadı" }, 404);
+      if (Number.isInteger(body.expected_version) && Number(body.expected_version) !== Number(cur.version)) {
+        return jsonResp({ detail: "Profil sürümü değişti; güncel veriyi inceleyin" }, 409);
+      }
+      cur.verified_by = 1;
+      cur.verified_at = new Date().toISOString();
+      return jsonResp(buildMedProfilePayload(pid));
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/intake-proposals\/(\d+)\/(apply|dismiss)$/))) {
+      const pid = Number(m[1]);
+      const propId = Number(m[2]);
+      const action = m[3];
+      const list = state.intakeProposals[pid] || [];
+      const prop = list.find((x) => x.id === propId);
+      if (!prop) return jsonResp({ detail: "Öneri bulunamadı" }, 404);
+      if (prop.status !== "pending") return jsonResp({ detail: "Bu öneri zaten işlendi" }, 409);
+      if (action === "dismiss") {
+        prop.status = "dismissed";
+        return jsonResp({ ok: true, status: "dismissed" });
+      }
+      prop.status = "applied";
+      const cur = state.medicalProfiles[pid] || { exists: true, version: 0, asa_class: "UNKNOWN", conditions: [], medications: [], allergies: [], special_flags: {}, clinical_notes: "" };
+      const noteText = String((prop.payload && (prop.payload.notes || prop.payload.raw_text)) || "").trim();
+      cur.exists = true;
+      cur.version = Number(cur.version || 0) + 1;
+      cur.verified_by = null;
+      cur.verified_at = null;
+      if (noteText) {
+        cur.clinical_notes = cur.clinical_notes ? `${cur.clinical_notes}\n[whatsapp_ai] ${noteText}` : `[whatsapp_ai] ${noteText}`;
+        if (/ozempic|mounjaro|glp/i.test(noteText)) {
+          cur.medications = [...(cur.medications || []), { name: "Ozempic 1mg (AI Bildirimi)", rule_code: "GLP1_SEDATION_RISK" }];
+        } else if (/eliquis|coumadin|xarelto/i.test(noteText)) {
+          cur.medications = [...(cur.medications || []), { name: "Eliquis (AI Bildirimi)", rule_code: "ANTICOAGULANT_BLEEDING" }];
+        }
+      }
+      cur.updated_at = new Date().toISOString();
+      state.medicalProfiles[pid] = cur;
+      return jsonResp(buildMedProfilePayload(pid));
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/consents$/))) {
+      const pid = Number(m[1]);
+      if (method === "POST") {
+        const code = body.procedure_code || inferDemoConsentCode(body.treatment_hint);
+        if (!code) return jsonResp({ detail: "İşlem türü net değil; lütfen listeden seçin." }, 422);
+        const rec = createDemoConsent(pid, code);
+        return jsonResp({ ok: true, ...rec });
+      }
+      return jsonResp({ ok: true, consents: state.v11Consents[pid] || [] });
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/consents\/(\d+)\/revoke$/)) && method === "POST") {
+      const pid = Number(m[1]);
+      const cid = Number(m[2]);
+      const list = state.v11Consents[pid] || [];
+      const hit = list.find((c) => c.id === cid);
+      if (!hit) return jsonResp({ detail: "Onam bulunamadı" }, 404);
+      hit.status = "revoked";
+      return jsonResp({ ok: true, id: cid, status: "revoked" });
+    }
+    if ((m = path.match(/^\/app\/api\/patients\/(\d+)\/anamnesis$/)) && method === "POST") {
+      const pid = Number(m[1]);
+      const pat = state.patients.find((p) => p.id === pid) || state.patients[0];
+      const link = `${demoBaseUrl}anamnesis-demo.html?patient=${encodeURIComponent(pat.name)}&pid=${pid}`;
+      return jsonResp({ ok: true, link, url: link });
+    }
 
     // v7.0 Entegrasyon Merkezi
     if (path === "/api/v1/integrations/diagnostics" && method === "GET") {
@@ -577,17 +892,32 @@
     if (path === "/api/v1/voice/calls" && method === "GET") return jsonResp({ calls: state.integrations.voiceCalls });
 
     if (path === "/api/v1/ai/conversational/turn" && method === "POST") {
-      const qTxt = String(body.text || "").toLowerCase();
+      const rawTxt = String(body.text || "").trim();
+      const qTxt = rawTxt.toLowerCase();
       const slots = ["Yarın 10:30 (Koltuk 1)", "Yarın 14:00 (Koltuk 2)", "Yarın 16:30 (Koltuk 1)"];
       const urgent = /nefes|bayıl|kanama|şiddetli\s*ağrı/.test(qTxt);
+      const hits = urgent ? [] : detectDemoInteractions({ clinical_notes: rawTxt });
+      const flags = hits.map((x) => x.code);
+      let propId = null;
+      const targetPid = Number(body.patient_id || 1);
+      if (flags.length && !urgent) {
+        propId = ++state.nextId;
+        const arr = state.intakeProposals[targetPid] || (state.intakeProposals[targetPid] = []);
+        arr.unshift({ id: propId, source: "whatsapp_ai", status: "pending", detected_flags: flags, payload: { notes: rawTxt, raw_text: rawTxt }, created_at: new Date().toISOString() });
+      }
       return jsonResp({
         reply: urgent
           ? "Yapay zeka asistanıyım; acil bir durum belirtiyorsunuz. Lütfen 112'yi arayın, aynı anda klinik ekibimize acil bildirim ilettim."
-          : `Merhaba, yapay zeka klinik asistanınızım. Örnek Diş Polikliniği canlı takviminde müsait saatlerimiz: ${slots.join(", ")}. Hangisi sizin için uygunsa randevunuzu hemen oluşturabilirim.`,
+          : (flags.length
+            ? `Merhaba, yapay zeka klinik asistanınızım. Paylaştığınız sağlık/ilaç bilgisini hekiminizin onayı için ön değerlendirme kuyruğuna ilettik. Müsait saatlerimiz: ${slots.join(", ")}.`
+            : `Merhaba, yapay zeka klinik asistanınızım. Örnek Diş Polikliniği canlı takviminde müsait saatlerimiz: ${slots.join(", ")}. Hangisi sizin için uygunsa randevunuzu hemen oluşturabilirim.`),
         mode: "deterministic_grounded",
         used_template: false,
         handoff_required: urgent,
         slots_offered: urgent ? [] : slots,
+        detected_clinical_flags: flags,
+        intake_proposal_id: propId,
+        anamnesis_url: flags.length ? `${demoBaseUrl}anamnesis-demo.html?pid=${targetPid}` : null,
       });
     }
     if (path === "/api/v1/ai/conversational/config" && method === "PUT") {
@@ -848,7 +1178,69 @@
       }
       if (!pat) pat = state.patients[0];
       const doc = body.doctor_id ? state.staff.find((s) => s.id === Number(body.doctor_id)) : null;
-      const ap = { id: ++state.nextId, starts_at: body.starts_at || atDay(0, 17, 0), duration_min: Number(body.duration_min || 30), treatment: body.treatment || "Kontrol", chair: String(body.chair || "1"), status: "confirmed", fsm_state: "CONFIRMED", seat_readiness: "NOT_READY", source: body.source || "panel", patient_id: pat.id, patient: pat.name, doctor: doc ? doc.full_name : "Dt. Ahmet Yılmaz", red_flag: pat.red_flag };
+      let intakeSaved = false;
+      let intakeFlags = [];
+      const partialWarnings = [];
+      if (body.medical_intake && typeof body.medical_intake === "object") {
+        const cur = state.medicalProfiles[pat.id] || { exists: true, version: 0, asa_class: "UNKNOWN", conditions: [], medications: [], allergies: [], special_flags: {}, clinical_notes: "" };
+        cur.exists = true;
+        cur.version = Number(cur.version || 0) + 1;
+        cur.verified_by = null;
+        cur.verified_at = null;
+        const qFlags = Array.isArray(body.medical_intake.quick_flags) ? body.medical_intake.quick_flags : [];
+        qFlags.forEach((code) => {
+          const spec = V11_QUICK_FLAGS[code];
+          if (!spec) return;
+          if (spec.target === "meds") cur.medications = [...(cur.medications || []), { ...spec.entry }];
+          else if (spec.target === "conds") cur.conditions = [...(cur.conditions || []), { ...spec.entry }];
+          else if (spec.target === "algs") cur.allergies = [...(cur.allergies || []), { ...spec.entry }];
+          else if (spec.target === "sf") cur.special_flags = { ...(cur.special_flags || {}), ...spec.entry };
+        });
+        const mNote = String(body.medical_intake.notes || body.medical_intake.raw_text || "").trim();
+        if (mNote) cur.clinical_notes = cur.clinical_notes ? `${cur.clinical_notes}\n[panel_booking] ${mNote}` : mNote;
+        cur.updated_at = new Date().toISOString();
+        state.medicalProfiles[pat.id] = cur;
+        const built = buildMedProfilePayload(pat.id);
+        intakeFlags = built.profile.red_flags;
+        intakeSaved = true;
+      }
+      let anamnesisUrl = null;
+      if (body.send_anamnesis_link) {
+        anamnesisUrl = `${demoBaseUrl}anamnesis-demo.html?patient=${encodeURIComponent(pat.name)}&pid=${pat.id}`;
+      }
+      let consentUrl = null;
+      let consentId = null;
+      if (body.create_consent_link) {
+        const procCode = inferDemoConsentCode(body.treatment);
+        if (!procCode) {
+          partialWarnings.push("consent_procedure_ambiguous");
+        } else {
+          const cRec = createDemoConsent(pat.id, procCode);
+          consentId = cRec.id;
+          consentUrl = cRec.sign_url;
+        }
+      }
+      const ap = {
+        id: ++state.nextId,
+        starts_at: body.starts_at || atDay(0, 17, 0),
+        duration_min: Number(body.duration_min || 30),
+        treatment: body.treatment || "Kontrol",
+        chair: String(body.chair || "1"),
+        status: "confirmed",
+        fsm_state: "CONFIRMED",
+        seat_readiness: "NOT_READY",
+        source: body.source || "panel",
+        patient_id: pat.id,
+        patient: pat.name,
+        doctor: doc ? doc.full_name : "Dt. Ahmet Yılmaz",
+        red_flag: pat.red_flag,
+        intake_saved: intakeSaved,
+        intake_red_flags: intakeFlags,
+        anamnesis_url: anamnesisUrl,
+        consent_url: consentUrl,
+        consent_id: consentId,
+        partial_warnings: partialWarnings,
+      };
       state.appointments.push(ap);
       return jsonResp(ap);
     }

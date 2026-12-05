@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DentaCore randevu öncesi 16 soruluk sağlık taraması ve ilaç etkileşim önizleme formu.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A2540">
+<title>DentaCore · 16 Soruluk Sağlık &amp; Anamnez Formu (Demo)</title>
+<link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
+<style>/* Hallmark · theme: custom · posture: restrained · shape: app screen · DentaCore v11 */
+:root {
+  --dc-bg: #F5F9FA;
+  --dc-surface: #FCFEFD;
+  --dc-navy: #0A2540;
+  --dc-teal: #0B5E56;
+  --dc-teal-dark: #084842;
+  --dc-ink: oklch(26% 0.03 242);
+  --dc-muted: oklch(44% 0.03 242);
+  --dc-border: #D8E4EB;
+  --dc-meta-bg: #F0F6F9;
+  --dc-risk-bg: #FEF2F2;
+  --dc-risk-border: #FECACA;
+  --dc-risk-ink: #991B1B;
+  --dc-ok-bg: #ECFDF5;
+  --dc-ok-border: #A7F3D0;
+  --dc-ok-ink: #065F46;
+}
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: var(--dc-bg);
+  color: var(--dc-navy);
+  line-height: 1.5;
+  padding: 16px;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--dc-surface);
+  border: 1px solid var(--dc-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--dc-border);
+}
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--dc-meta-bg);
+  color: var(--dc-teal);
+  border: 1px solid var(--dc-border);
+}
+.back-link {
+  color: var(--dc-teal);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.back-link:active { transform: translateY(1px); }
+h1 { font-size: 20px; margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--dc-muted); font-size: 14px; margin: 0 0 16px; }
+.q-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.q-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  background: var(--dc-meta-bg);
+  min-height: 48px;
+}
+.q-card label { font-size: 14px; font-weight: 500; color: var(--dc-ink); }
+.q-card select {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  color: var(--dc-navy);
+  font: inherit;
+}
+.q-card select:disabled { opacity: 0.5; cursor: not-allowed; }
+.fld { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 4px; }
+input[type=text] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--dc-border);
+  border-radius: 8px;
+  font: inherit;
+  min-height: 48px;
+  background: var(--dc-surface);
+  color: var(--dc-navy);
+}
+input[type=text]:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-submit {
+  width: 100%;
+  background: var(--dc-teal);
+  color: var(--dc-surface);
+  border: 0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 20px;
+  min-height: 48px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-submit:hover { background: var(--dc-teal-dark); }
+.btn-submit:active { transform: translateY(1px); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.ok-box {
+  background: var(--dc-ok-bg);
+  border: 1px solid var(--dc-ok-border);
+  color: var(--dc-ok-ink);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+}
+.risk-note {
+  background: var(--dc-risk-bg);
+  border: 1px solid var(--dc-risk-border);
+  color: var(--dc-risk-ink);
+  border-radius: 8px;
+  padding: 12px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.dc-hide { display: none; }
+:focus-visible { outline: 2px solid var(--dc-teal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top-bar">
+    <div class="brand-row">
+      <img src="./static/favicon.svg" alt="" width="28" height="28">
+      <span class="badge">DentaCore v11 Klinik Anamnez</span>
+    </div>
+    <a class="back-link" href="./app.html#/patients?pid=1&amp;tab=tibbi">Panele Dön</a>
+  </div>
+
+  <h1>Randevu Öncesi Sağlık ve İlaç Bildirim Formu</h1>
+  <p class="lead">Hasta: <strong id="a-patient">Ayşe Demir</strong>. Bildirimler hekimin koltuk başı güvenlik ekranında 16 diş hekimliği etkileşim kuralıyla taranır.</p>
+
+  <form id="anam-form">
+    <div id="q-list" class="q-grid"></div>
+    <label class="fld" for="a-meds">15. Düzenli Kullandığınız İlaçlar ve Dozları</label>
+    <input id="a-meds" type="text" placeholder="Örn. Eliquis 5mg, Prolia 60mg, Ozempic 1mg, Dideral 40mg">
+    <label class="fld" for="a-algs">16. Bilinen İlaç / Madde Alerjileriniz</label>
+    <input id="a-algs" type="text" placeholder="Örn. Penisilin, Lateks, Lokal Anestezi">
+    <button type="submit" class="btn-submit">Sağlık Formunu İlet</button>
+  </form>
+
+  <div id="a-ok" class="ok-box dc-hide" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const qs = new URLSearchParams(window.location.search);
+  const pat = qs.get("patient") || "Ayşe Demir";
+  document.getElementById("a-patient").textContent = pat;
+
+  const QUESTIONS = [
+    ["kan_sulandirici", "1. Kan sulandırıcı ilaç (Eliquis, Coumadin, Aspirin, Plavix) kullanıyor musunuz?"],
+    ["bifosfonat", "2. Kemik erimesi / kanser için bifosfonat veya Prolia (denosumab) aldınız mı?"],
+    ["penisilin_alerji", "3. Penisilin veya başka bir antibiyotiğe karşı alerjiniz var mı?"],
+    ["lokal_anestezi_alerji", "4. Lokal anestezi, lateks veya iyot alerjiniz var mı?"],
+    ["kalp_kapak", "5. Yapay kalp kapağı, kalp pili, stent veya endokardit öykünüz var mı?"],
+    ["diyabet", "6. Diyabet (şeker hastalığı) tanınız var mı?"],
+    ["hipertansiyon", "7. Hipertansiyon veya kalp-damar hastalığınız var mı?"],
+    ["kanama_bozuklugu", "8. Kanama veya pıhtılaşma bozukluğunuz var mı?"],
+    ["glp1", "9. Ozempic, Mounjaro veya Wegovy (GLP-1) kullanıyor musunuz?"],
+    ["radyoterapi_kemo", "10. Baş-boyun radyoterapisi, kemoterapi veya immünsüpresif tedavi aldınız mı?"],
+    ["beta_bloker_psikiyatri", "11. Beta-bloker (Dideral vb.) veya antidepresan (SSRI) kullanıyor musunuz?"],
+    ["astim_epilepsi", "12. Astım, KOAH veya epilepsi öykünüz var mı?"],
+    ["gebelik_emzirme", "13. Gebelik veya emzirme durumunuz var mı?"],
+    ["sigara", "14. Düzenli sigara / tütün ürünü kullanıyor musunuz?"],
+  ];
+
+  const list = document.getElementById("q-list");
+  QUESTIONS.forEach(([key, label]) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const lbl = document.createElement("label");
+    lbl.htmlFor = `q-${key}`;
+    lbl.textContent = label;
+    const sel = document.createElement("select");
+    sel.id = `q-${key}`;
+    sel.name = key;
+    [["hayir", "Hayır"], ["evet", "Evet"]].forEach(([v, t]) => {
+      const o = document.createElement("option");
+      o.value = v;
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+    card.append(lbl, sel);
+    list.appendChild(card);
+  });
+
+  document.getElementById("anam-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const evetler = QUESTIONS.filter(([k]) => document.getElementById(`q-${k}`).value === "evet").map(([, l]) => l);
+    const meds = document.getElementById("a-meds").value.trim();
+    const algs = document.getElementById("a-algs").value.trim();
+    const box = document.getElementById("a-ok");
+    box.replaceChildren();
+    const title = document.createElement("strong");
+    title.textContent = "Sağlık Formunuz Hekiminize İletildi (Demo Önizleme)";
+    const info = document.createElement("p");
+    info.textContent = `${pat} için ${evetler.length} risk işareti tarandı. Canlı sistemde veriler şifreli hasta profiline ve DR-3 tıbbi uyarı ekranına otomatik işlenir.`;
+    box.append(title, info);
+    if (evetler.length || meds || algs) {
+      const rn = document.createElement("div");
+      rn.className = "risk-note";
+      rn.textContent = `Koltuk Başı Güvenlik Özeti: ${[...evetler.slice(0, 3), meds ? `İlaçlar: ${meds}` : "", algs ? `Alerjiler: ${algs}` : ""].filter(Boolean).join(" | ")}`;
+      box.appendChild(rn);
+    }
+    document.getElementById("anam-form").classList.add("dc-hide");
+    box.classList.remove("dc-hide");
+  });
+})();
+</script>
+</body>
+</html>
