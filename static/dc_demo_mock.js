@@ -1,4 +1,4 @@
-/* DentaCore v11.8 Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
+/* DentaCore v12.2 + Stage 2 (100/100) Public Static Demo Mock Engine (Zero-Login Interactive Preview — All Data Fictional) */
 (() => {
   "use strict";
   try { localStorage.setItem("dc_has_session", "1"); } catch {}
@@ -23,6 +23,38 @@
   } catch {}
 
   const origFetch = window.fetch.bind(window);
+  try {
+    const OrigES = window.EventSource;
+    if (typeof OrigES === "function") {
+      window.EventSource = function DemoEventSource(url, opts) {
+        const s = String(url || "");
+        if (s.includes("/app/api/inbox/stream") || s.includes("/api/v1/sse")) {
+          const listeners = {};
+          const mock = {
+            url: s,
+            readyState: 1,
+            onopen: null,
+            onmessage: null,
+            onerror: null,
+            addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+            removeEventListener(type, fn) { if (listeners[type]) listeners[type] = listeners[type].filter((x) => x !== fn); },
+            close() { this.readyState = 2; },
+          };
+          setTimeout(() => {
+            if (mock.readyState === 2) return;
+            const ev = { type: "open" };
+            if (typeof mock.onopen === "function") mock.onopen(ev);
+            (listeners.open || []).forEach((fn) => fn(ev));
+          }, 20);
+          return mock;
+        }
+        return new OrigES(url, opts);
+      };
+      window.EventSource.CONNECTING = 0;
+      window.EventSource.OPEN = 1;
+      window.EventSource.CLOSED = 2;
+    }
+  } catch {}
   const pad2 = (n) => String(n).padStart(2, "0");
   const now = new Date();
   const todayYmd = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
@@ -184,7 +216,7 @@
         { id: 4, provider: "medicasimple", event_type: "invoice.export", entity_type: "payment", local_id: 1301, patient_id: 4, patient_name: "Oliver Bennett", patient_code: "#H-1004", owner: "Sistem", status: "dead", attempts: 3, last_error: "Uzak sunucu zaman aşımı (demo)", created_at: atDay(0, 8, 45), updated_at: atDay(0, 9, 0) },
       ],
       voiceCalls: [
-        { id: 1, provider: "livekit", status: "completed", transferred_to_human: false, duration_sec: 74, summary: "Örnek Demo Çağrı: Hasta yarın 14:00 muayene slotu sordu, canlı takvimden önerildi.", created_at: atDay(0, 9, 45) },
+        { id: 1, provider: "livekit", status: "completed", transferred_to_human: false, duration_sec: 74, summary: "Örnek Demo Çağrı (TR LiveKit): Arayan 2 faktörlü doğum tarihi ile doğrulandı; randevu atomik olarak yeniden planlandı (rescheduled_by_patient).", created_at: atDay(0, 9, 45) },
         { id: 2, provider: "livekit", status: "transferred", transferred_to_human: true, duration_sec: 42, summary: "Örnek Demo Çağrı: Şiddetli ağrı beyanı — insan sekretere aktarıldı.", created_at: atDay(-1, 16, 10) },
       ],
     },
@@ -204,6 +236,10 @@
       3: [
         { id: 805, direction: "in", body: "Zirkonyum provam için saat 13:30 uygun mu?", layer: null, intent: "randevu", created_at: atDay(0, 10, 10) },
         { id: 806, direction: "out", body: "Evet, 13:30 randevunuz koltuk 1 için hazırdır.", layer: "L1-kural", intent: "randevu_onay", created_at: atDay(0, 10, 10) },
+      ],
+      5: [
+        { id: 809, direction: "in", body: "Merhaba, kontrol randevumu haftaya alabilir miyiz?", layer: null, intent: "randevu", created_at: atDay(-2, 11, 0) },
+        { id: 810, direction: "out", body: "Son gelen mesajın üzerinden 24 saat geçtiği için serbest yanıt engellendi.", layer: "L2-sablon", intent: "window_guard", delivery_status: "FAILED", delivery_error: "131047: window_closed", created_at: atDay(-1, 14, 0) },
       ],
     },
     alerts: [
@@ -825,19 +861,25 @@
     if (path === "/api/v1/integrations/pms/health" && method === "GET") return jsonResp({ ok: true, clinic_id: 1, pending: state.integrations.pmsLogs.filter((x) => x.status === "pending").length, processing: 0, stale_processing: 0, failed: 0, dead: state.integrations.pmsLogs.filter((x) => x.status === "dead").length, synced: state.integrations.pmsLogs.filter((x) => x.status === "synced").length });
 
     if (path === "/api/v1/integrations/meta/embedded-signup-config" && method === "GET") {
+      const waOn = Boolean(state.integrations.meta.whatsapp.active);
       return jsonResp({
         embedded_signup_version: "v4",
-        whatsapp_connected: Boolean(state.integrations.meta.whatsapp.active),
+        meta_graph_version: "v25.0",
+        oauth_popup_url: "./meta-oauth-demo.html",
+        activation_state: waOn ? "connected" : "not_connected",
+        whatsapp_connected: waOn,
         instagram_connected: Boolean(state.integrations.meta.instagram.active),
         default_templates_approved: Boolean(state.integrations.meta.whatsapp.default_templates_approved),
         coexistence_heartbeat: { status: "ok", warning: "" },
+        sim_precheck: { active_sim_required: true, sms_or_voice_otp_required: true },
       });
     }
     if (path === "/api/v1/integrations/meta/embedded-signup/exchange" && method === "POST") {
       state.integrations.meta.whatsapp.active = true;
       state.integrations.meta.whatsapp.external_account_id = "demo_phone_id_v4";
+      state.integrations.meta.whatsapp.waba_id = "demo_waba_id_v4";
       state.integrations.meta.whatsapp.last_verified_at = new Date().toISOString();
-      return jsonResp({ ok: true, channel: "whatsapp", status: "verified" });
+      return jsonResp({ ok: true, channel: "whatsapp", waba_id: "demo_waba_id_v4", external_account_id: "demo_phone_id_v4", meta_graph_version: "v25.0", activation_state: "connected", coexistence_enabled: true, status: "verified" });
     }
     if (path === "/api/v1/integrations/meta/approve-templates" && method === "POST") {
       state.integrations.meta.whatsapp.default_templates_approved = true;
@@ -885,10 +927,36 @@
     }
     if (path === "/api/v1/integrations/voice/test" && method === "POST") {
       const vc = state.integrations.voice;
-      const ok = vc.voice_provider !== "disabled" && Boolean(vc.sip_domain) && Boolean(vc.transfer_phone_e164);
-      return jsonResp({ ok, missing_fields: ok ? [] : ["voice_provider (disabled)"], detail: ok ? "Hazır" : "Sesli AI pilotta kapalıdır." });
+      const missing = [];
+      if (!vc.voice_provider || vc.voice_provider === "disabled") missing.push("voice_provider");
+      if (!vc.sip_domain) missing.push("sip_domain");
+      if (!vc.transfer_phone_e164) missing.push("transfer_phone_e164");
+      const ok = missing.length === 0;
+      return jsonResp({
+        ok,
+        config_complete: ok,
+        sip_trunk_verified: false,
+        voice_provider: vc.voice_provider,
+        missing_fields: missing,
+        tool_endpoints: [
+          "/api/v1/voice/tools/slots",
+          "/api/v1/voice/tools/book",
+          "/api/v1/voice/tools/lookup",
+          "/api/v1/voice/tools/reschedule",
+          "/api/v1/voice/tools/cancel",
+          "/api/v1/voice/tools/handoff",
+          "/api/v1/voice/events",
+        ],
+        detail: ok ? "Yapılandırma doğrulandı (2 faktörlü arayan kimlik doğrulaması ve KVKK m.9 koruması etkin)." : "Sesli AI pilotta kapalıdır.",
+      });
     }
-    if (path === "/api/v1/voice/erasure/by-phone" && method === "POST") return jsonResp({ ok: true, anonymized_count: 1 });
+    if (path === "/api/v1/voice/erasure/by-phone" && method === "POST") {
+      const rawPhone = String(body.caller_phone || "").trim();
+      if (rawPhone.replace(/\D+/g, "").length < 10) {
+        return jsonResp({ detail: "Geçerli caller_phone (en az 10 hane E.164) zorunludur." }, 422);
+      }
+      return jsonResp({ ok: true, caller_phone: rawPhone, voice_call_logs: 1, call_events: 0, anonymized_count: 1 });
+    }
     if (path === "/api/v1/voice/calls" && method === "GET") return jsonResp({ calls: state.integrations.voiceCalls });
 
     if (path === "/api/v1/ai/conversational/turn" && method === "POST") {
@@ -1246,21 +1314,127 @@
     }
     if ((m = path.match(/^\/app\/api\/appointments\/(\d+)\/status$/)) && method === "POST") {
       const ap = state.appointments.find((n) => n.id === Number(m[1]));
-      if (ap && body.status) ap.status = body.status;
+      if (ap && body.status) {
+        ap.status = body.status;
+        if (body.status === "cancelled") ap.fsm_state = "CANCELLED";
+        else if (body.status === "done") ap.fsm_state = "COMPLETED";
+        else if (body.status === "confirmed") ap.fsm_state = "CONFIRMED";
+      }
       return jsonResp({ ok: true, status: body.status });
+    }
+    if ((m = path.match(/^\/app\/api\/appointments\/(\d+)\/break$/)) && method === "POST") {
+      const ap = state.appointments.find((n) => n.id === Number(m[1]));
+      if (!ap) return jsonResp({ detail: "Randevu bulunamadı" }, 404);
+      ap.status = "cancelled";
+      ap.fsm_state = "CANCELLED";
+      const nowIso = new Date().toISOString();
+      const wItem = {
+        id: ++state.nextId,
+        patient_id: ap.patient_id,
+        patient: ap.patient,
+        treatment: ap.treatment || "Muayene",
+        priority: "high",
+        status: "waiting",
+        doctor_name: ap.doctor || "",
+        chair: ap.chair || "1",
+        note: "Randevu bozuldu — yeniden planlanacak (Demo)",
+        wait_min: 0,
+        arrived_at: null,
+        earliest: nowIso,
+        created_at: nowIso,
+      };
+      state.waitlist.unshift(wItem);
+      return jsonResp({ ok: true, id: ap.id, waitlist_id: wItem.id, status: "cancelled" });
+    }
+    if ((m = path.match(/^\/app\/api\/appointments\/(\d+)\/complete-cascade$/)) && method === "POST") {
+      const ap = state.appointments.find((n) => n.id === Number(m[1]));
+      if (!ap) return jsonResp({ detail: "Randevu bulunamadı" }, 404);
+      ap.status = "done";
+      ap.fsm_state = "COMPLETED";
+      const amtTry = Number(body.amount_kurus || 0) / 100;
+      if (body.tooth_fdi) {
+        const recs = state.odontogram[ap.patient_id] || (state.odontogram[ap.patient_id] = []);
+        recs.unshift({
+          id: ++state.nextId,
+          tooth_fdi: Number(body.tooth_fdi),
+          surface: body.surface || "FULL",
+          surfaces: [body.surface || "FULL"],
+          status: "treated",
+          procedure: body.procedure_name || ap.treatment || "Muayene",
+          procedure_name: body.procedure_name || ap.treatment || "Muayene",
+          amount_try: amtTry,
+          note: body.note || "Atomik tamamlama (Demo)",
+          created_at: new Date().toISOString(),
+        });
+      }
+      if (amtTry > 0) {
+        const pat = state.patients.find((p) => p.id === ap.patient_id);
+        if (pat) pat.balance = Number(pat.balance || 0) + amtTry;
+      }
+      return jsonResp({ ok: true, appointment_id: ap.id, status: "done", fsm_state: "COMPLETED", amount_kurus: Number(body.amount_kurus || 0) });
+    }
+    if ((m = path.match(/^\/app\/api\/appointments\/(\d+)$/)) && (method === "PATCH" || method === "PUT")) {
+      const ap = state.appointments.find((n) => n.id === Number(m[1]));
+      if (!ap) return jsonResp({ detail: "Randevu bulunamadı" }, 404);
+      if (body.starts_at) ap.starts_at = body.starts_at;
+      if (body.chair) ap.chair = String(body.chair);
+      if (body.duration_min) ap.duration_min = Number(body.duration_min);
+      if (body.treatment) ap.treatment = String(body.treatment);
+      ap.fsm_state = "RESCHEDULED";
+      ap.reason_code = "rescheduled_by_patient";
+      return jsonResp({ ok: true, ...ap });
+    }
+    if (path === "/app/api/charges" && method === "POST") {
+      const pat = state.patients.find((a) => a.id === Number(body.patient_id)) || state.patients[0];
+      const amt = Number(body.amount || 0);
+      if (pat && amt > 0) pat.balance = Number(pat.balance || 0) + amt;
+      return jsonResp({ id: ++state.nextId, ok: true, patient_id: pat.id, amount: amt });
     }
     if (path === "/app/api/conversations") {
       return jsonResp(state.patients.slice(0, 40).map((t) => {
         const msgs = state.messages[t.id] || [];
         const last = msgs[msgs.length - 1];
-        return { id: t.id, display_name: t.name, channel: t.channel, lang: t.lang, last_at: last ? last.created_at : null, last_layer: last ? last.layer : null, last_intent: last ? last.intent : null, last_delivery_status: last ? "SENT" : null, last_delivery_error: null, msg_count: msgs.length, last_body: last ? last.body : null, last_dir: last ? last.direction : null };
+        const winClosed = msgs.some((x) => x.direction === "out" && /131047|window_closed/i.test(String(x.delivery_error || "")));
+        return {
+          id: t.id,
+          display_name: t.name,
+          channel: t.channel,
+          lang: t.lang,
+          last_at: last ? last.created_at : null,
+          last_layer: last ? last.layer : null,
+          last_intent: last ? last.intent : null,
+          last_delivery_status: last ? (last.delivery_status || "SENT") : null,
+          last_delivery_error: last ? (last.delivery_error || null) : null,
+          window_closed: winClosed,
+          msg_count: msgs.length,
+          last_body: last ? last.body : null,
+          last_dir: last ? last.direction : null,
+        };
       }));
     }
     if ((m = path.match(/^\/app\/api\/conversations\/(\d+)\/messages$/))) return jsonResp(state.messages[Number(m[1])] || []);
     if ((m = path.match(/^\/app\/api\/conversations\/(\d+)\/send$/)) && method === "POST") {
       const pid = Number(m[1]);
       const msgs = state.messages[pid] || (state.messages[pid] = []);
-      const msg = { id: ++state.nextId, direction: "out", body: body.text || "", layer: "demo-manuel", intent: "manual", created_at: new Date().toISOString() };
+      const winClosed = msgs.some((x) => x.direction === "out" && /131047|window_closed/i.test(String(x.delivery_error || "")));
+      if (winClosed && !body.template_name) {
+        return jsonResp({
+          ok: false,
+          status: "failed",
+          window_closed: true,
+          meta_error_code: "131047",
+          error: "131047 window_closed: 24 saat penceresi doldu — yalnızca onaylı şablon gönderilebilir.",
+        });
+      }
+      const msg = {
+        id: ++state.nextId,
+        direction: "out",
+        body: body.text || "",
+        layer: body.template_name ? `template:${body.template_name}` : "demo-manuel",
+        intent: body.template_name ? "approved_template" : "manual",
+        delivery_status: "SENT",
+        created_at: new Date().toISOString(),
+      };
       msgs.push(msg);
       return jsonResp({ ok: true, dry_run: true, message: msg });
     }

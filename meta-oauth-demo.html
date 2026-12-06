@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Meta Embedded Signup v4 (Demo) · DentaCore</title>
+<link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0A2540;--teal:#0B5E56;--bg:#F5F9FA;--ink:#0F172A;--muted:#475569;--bd:#CBD5E1;}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;box-sizing:border-box;}
+.card{max-width:520px;width:100%;background:#FFFFFF;border:1px solid var(--bd);border-radius:14px;padding:28px;box-shadow:0 12px 32px rgba(10,37,64,.08);}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#E6F4F1;color:var(--teal);font-size:12px;font-weight:700;margin-bottom:12px;}
+h1{margin:0 0 10px;font-size:22px;color:var(--navy);}
+p{margin:0 0 16px;line-height:1.55;color:var(--muted);font-size:14px;}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--bd);border-radius:10px;background:#F8FAFC;margin-bottom:16px;font-size:14px;cursor:pointer;}
+.chk input{margin-top:3px;width:18px;height:18px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.btn{padding:12px 18px;border-radius:10px;border:0;background:var(--teal);color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;min-height:45px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-sec{background:#E2E8F0;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;}
+.meta{margin-top:14px;padding:10px 12px;border-radius:8px;background:#F1F5F9;font-size:13px;color:var(--navy);}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="pill">DentaCore Stage 2 · Demo Önizleme</span>
+  <h1>WhatsApp Business Bağlantısı (v4)</h1>
+  <p>İzole OAuth penceresi: oturuma bağlı tek kullanımlık kriptografik <code>state</code> nonce aktif, sabit Meta Graph sürümü <strong>v25.0</strong>. Bu sayfa etkileşimli demo önizlemesidir; gerçek Meta hesabınıza bağlanmaz.</p>
+  <label class="chk">
+    <input id="simChk" type="checkbox">
+    <span>Bağlanacak telefon hattının aktif SIM kartta olduğunu ve SMS/sesli OTP alabildiğini onaylıyorum.</span>
+  </label>
+  <div class="actions">
+    <button id="goBtn" class="btn" type="button" disabled>Meta ile Bağlan (Demo)</button>
+    <a class="btn btn-sec" href="./app.html#/integrations">Entegrasyon Merkezine Dön</a>
+  </div>
+  <p id="st" class="meta" role="status">Durum: Aktif SIM onayı bekleniyor (Pending → Connected).</p>
+</main>
+<script>
+"use strict";
+(() => {
+  const chk = document.getElementById("simChk");
+  const btn = document.getElementById("goBtn");
+  const st = document.getElementById("st");
+  chk.addEventListener("change", () => {
+    btn.disabled = !chk.checked;
+    st.textContent = chk.checked
+      ? "Durum: Aktif SIM teyit edildi. Meta Embedded Signup v4 (v25.0) başlatılmaya hazır."
+      : "Durum: Aktif SIM onayı bekleniyor (Pending → Connected).";
+  });
+  btn.addEventListener("click", () => {
+    btn.disabled = true;
+    st.textContent = "Durum: Connected (Demo) · WABA & smb_message_echoes doğrulandı (Graph v25.0, tek kullanımlık state tüketildi).";
+  });
+})();
+</script>
+</body>
+</html>
