@@ -1609,8 +1609,85 @@
       if (hit) hit.status = "REVOKED";
       return jsonResp({ ok: true, status: "REVOKED" });
     }
+    if (path === "/auth/step-up" && method === "POST") {
+      return jsonResp({ ok: true, valid_for_seconds: 900, totp_checked: Boolean(body && body.totp) });
+    }
+    if (path === "/api/v1/compliance/profile") {
+      if (method === "PUT" && body && body.compliance_profile) {
+        state.complianceProfile = String(body.compliance_profile);
+        return jsonResp({ ok: true, clinic_id: 1, compliance_profile: state.complianceProfile });
+      }
+      return jsonResp({
+        clinic_id: 1,
+        compliance_profile: state.complianceProfile || "TR_DOMESTIC",
+        available_profiles: ["TR_DOMESTIC", "TR_HEALTH_TOURISM", "INTL_EXPORT"],
+        profile_options: [
+          { value: "TR_DOMESTIC", label: "TR Yurt İçi (RG 33075 Tam Yasak / Anti-Gating)" },
+          { value: "TR_HEALTH_TOURISM", label: "Sağlık Turizmi Yetki Belgesi (Yabancı Dil)" },
+          { value: "INTL_EXPORT", label: "Uluslararası İhracat Profili" },
+        ],
+        updated_at: new Date().toISOString(),
+      });
+    }
+    if (path === "/api/v1/satisfaction/summary") {
+      return jsonResp({
+        window_days: 30,
+        total_surveys: 42,
+        total_responses: 42,
+        avg_score: 9.4,
+        promoters_8_10: 38,
+        passives_5_7: 3,
+        detractors_1_4: 1,
+        nps_score: 88,
+        nps: 88,
+        sla_15m_breached_count: 0,
+        open_recovery_count: 1,
+        open_recovery_queue: [
+          { id: 901, patient_id: 103, score: 4, band: "recovery_1_4", closure_status: "OPEN", created_at: atDay(0, 9, 15) },
+        ],
+      });
+    }
+    if (path === "/api/v1/satisfaction/reply-draft" && method === "POST") {
+      const lang = String((body && body.language) || "tr").toLowerCase();
+      const rating = Number((body && body.rating) || 5);
+      const drafts = {
+        tr: rating >= 4
+          ? "Değerli geri bildiriminiz için kliniğimiz adına teşekkür ederiz. Hastalarımızın konforu ve sağlıklı iletişimi bizim için her zaman önceliklidir. Sağlıklı günler dileriz."
+          : "Geri bildiriminiz için teşekkür ederiz. Beklentilerinizi daha iyi karşılayabilmek adına konuyu klinik yönetimimizle değerlendiriyoruz; dilerseniz kliniğimizin resmi iletişim hattından bize doğrudan ulaşabilirsiniz.",
+        en: rating >= 4
+          ? "Thank you for sharing your kind feedback with our dental team. Patient comfort and clear communication are always our top priorities. We wish you a healthy smile."
+          : "Thank you for your feedback. We take every comment seriously to improve our patient experience; please feel free to reach our clinic reception directly so we can assist you.",
+        de: rating >= 4
+          ? "Vielen Dank für Ihr freundliches Feedback an unser Praxisteam. Ihr Wohlbefinden und eine transparente Kommunikation stehen für uns an erster Stelle."
+          : "Vielen Dank für Ihre Rückmeldung. Wir nehmen Ihren Hinweis sehr ernst und stehen Ihnen über unsere Rezeption jederzeit direkt zur Verfügung.",
+      };
+      const txt = drafts[lang] || drafts.tr;
+      return jsonResp({
+        ok: true,
+        language: lang,
+        rating,
+        phi_free: true,
+        rg33075_compliant: true,
+        draft_reply: txt,
+        draft: txt,
+      });
+    }
     return null;
   }
+
+  const origOpen = window.open.bind(window);
+  window.open = function (url, target, features) {
+    try {
+      const s = String(url || "");
+      if (s.includes("/api/v1/satisfaction/qr-card")) {
+        return origOpen("./qr-card-demo.html", target || "_blank", features);
+      }
+      if (s.includes("/integrations/meta/oauth-popup")) {
+        return origOpen("./meta-oauth-demo.html", target || "_blank", features);
+      }
+    } catch {}
+    return origOpen(url, target, features);
+  };
 
   window.fetch = async function (input, init) {
     try {

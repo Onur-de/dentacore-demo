@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DentaCore v13 RG 33075 ve Anti-Gating uyumlu yazdırılabilir resepsiyon ISO/IEC 18004 QR değerlendirme kartı önizlemesi.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Resepsiyon ISO QR Değerlendirme Kartı · DentaCore v13</title>
+<link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
+<style>/* Hallmark sloplint target: DentaCore RG 33075 Resepsiyon QR Karti */
+:root{
+  --navy:#0A2540;
+  --teal:#0B5E56;
+  --bg:#F5F9FA;
+  --card:#FCFEFD;
+  --ink:#102235;
+  --muted:#47586B;
+  --bd:#C8D6E0;
+  --badge-bg:#E4F3EF;
+  --legal-bg:#F2F7F9;
+  --sec-bg:#E1EBF0;
+  --on-teal:#F8FCFB;
+  --print-bd:#8FA3B5;
+}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;box-sizing:border-box;}
+.sheet{max-width:460px;width:100%;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:32px 28px;text-align:center;}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--badge-bg);color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:16px;}
+h1{margin:0 0 8px;font-size:24px;color:var(--navy);line-height:1.25;text-wrap:balance;}
+.sub{margin:0 0 20px;font-size:14px;color:var(--muted);line-height:1.55;}
+.qr-wrap{display:inline-flex;align-items:center;justify-content:center;padding:16px;border:2px solid var(--navy);border-radius:16px;background:var(--card);margin-bottom:20px;}
+.legal{margin:0 0 20px;padding:12px 16px;border-radius:12px;background:var(--legal-bg);border:1px solid var(--bd);font-size:13px;color:var(--muted);line-height:1.5;text-align:left;}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:12px 20px;border-radius:12px;border:0;background:var(--teal);color:var(--on-teal);font-weight:700;font-size:14px;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;}
+.btn:active{transform:translateY(1px);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-sec{background:var(--sec-bg);color:var(--navy);}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none;}}
+@media print{.actions{display:none;}body{background:var(--card);padding:0;}.sheet{border:1px solid var(--print-bd);}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <span class="badge">RG 33075 Uyumlu · Anti-Gating QR Kartı</span>
+  <h1>Deneyiminizi Paylaşın</h1>
+  <p class="sub">Kliniğimizdeki hizmet kalitesini geliştirmek için görüşleriniz bizim için değerlidir. Telefon kameranızla QR kodu okutarak geri bildiriminizi iletebilirsiniz.</p>
+  <div class="qr-wrap" aria-label="Örnek ISO/IEC 18004 QR Kod Önizlemesi">
+    <svg width="176" height="176" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Klinik Değerlendirme QR Kodu">
+      <rect width="29" height="29" fill="#FCFEFD"/>
+      <path fill="#0A2540" d="M2,2h7v7h-7zM3,3v5h5v-5zM4,4h3v3h-3zM20,2h7v7h-7zM21,3v5h5v-5zM22,4h3v3h-3zM2,20h7v7h-7zM3,21v5h5v-5zM4,22h3v3h-3zM11,2h2v2h-2zM15,2h2v2h-2zM12,5h3v2h-3zM17,5h1v3h-1zM11,8h2v2h-2zM14,9h4v2h-4zM2,11h3v2h-3zM7,11h3v2h-3zM12,12h5v5h-5zM13,13v3h3v-3zM19,11h3v2h-3zM24,11h3v2h-3zM3,15h4v2h-4zM9,15h2v3h-2zM19,15h2v4h-2zM23,15h4v2h-4zM2,18h2v1h-2zM6,18h2v1h-2zM11,19h4v2h-4zM16,19h2v3h-2zM22,19h5v2h-5zM11,22h2v5h-2zM14,23h3v2h-3zM19,23h3v4h-3zM24,22h3v2h-3zM24,25h3v2h-3zM15,26h3v1h-3z"/>
+    </svg>
+  </div>
+  <div class="legal">
+    <strong>Şeffaflık Notu (RG 33075 &amp; KVKK):</strong> Bu bağlantı tüm hastalara eşit ve koşulsuz sunulur; ödül, indirim veya puan şartı içermez. Canlı kurulumda DentaCore sunucusu her klinik için kendi Google yorum adresine özel gerçek ReportLab ISO/IEC 18004 vektörel PDF üretir.
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="printBtn">Kartı Yazdır</button>
+    <a class="btn btn-sec" href="./app.html#/integrations">Panele Dön</a>
+  </div>
+</main>
+<script>
+"use strict";
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
