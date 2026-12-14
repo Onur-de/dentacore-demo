@@ -1672,6 +1672,54 @@
         draft: txt,
       });
     }
+
+    // ---- F4 Klinik Bot Modu, Tercih Formu & Gunluk Pilot Raporu ----
+    if (path === "/api/v1/bot/mode") {
+      if (!state.botMode) {
+        state.botMode = {
+          effective_mode: "SHADOW_7D",
+          mode: "SHADOW_7D",
+          full_auto_gate: { passed: false, blockers: ["SHADOW_DAYS_LT_7", "POLICY_NOT_SIGNED"] },
+          updated_at: new Date().toISOString(),
+        };
+      }
+      if (method === "PUT" && body && body.mode) {
+        const next = String(body.mode).toUpperCase();
+        state.botMode.effective_mode = next;
+        state.botMode.mode = next;
+        state.botMode.updated_at = new Date().toISOString();
+      }
+      return jsonResp({ ok: true, ...state.botMode });
+    }
+    if (path === "/api/v1/bot/policy") {
+      if (!state.botPolicy) {
+        state.botPolicy = {
+          current: { version: 1, source_channel: "web_form", status: "active", signed_at: new Date().toISOString() },
+          pending: [],
+        };
+      }
+      if (method === "POST") {
+        const v = ((state.botPolicy.current && state.botPolicy.current.version) || 0) + 1;
+        state.botPolicy.current = { version: v, source_channel: (body && body.source_channel) || "web_form", status: "active", signed_at: new Date().toISOString() };
+        return jsonResp({ ok: true, version: v, status: "active" });
+      }
+      return jsonResp({ ok: true, ...state.botPolicy });
+    }
+    if ((m = path.match(/^\/api\/v1\/bot\/policy\/(\d+)\/approve$/)) && method === "POST") {
+      return jsonResp({ ok: true, version: Number(m[1]), status: "active" });
+    }
+    if (path === "/api/v1/bot/pilot-report") {
+      const day = searchParams.get("day") || new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      return jsonResp({
+        ok: true,
+        day,
+        day_verdict: { day_passed: true, no_activity: false },
+        metrics: { wrong_slot: 0, missed_call_rate: 0.012, handoff_p95_s: 2.4, draft_approval_rate: 0.96 },
+      });
+    }
+    if ((m = path.match(/^\/app\/api\/conversations\/(\d+)\/drafts\/(\d+)\/review$/)) && method === "POST") {
+      return jsonResp({ ok: true, patient_id: Number(m[1]), message_id: Number(m[2]), status: (body && body.decision) || "approved" });
+    }
     return null;
   }
 

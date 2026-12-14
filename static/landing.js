@@ -134,181 +134,21 @@
     });
   });
 
-  // Etkilesimli Hero iPad Pro sekme motoru
-  const ipadTitle = $("ipad-title");
-  const ipadSub = $("ipad-sub");
-  const ipadDeck = $("ipad-deck");
-  const ipadTabs = Array.from(document.querySelectorAll("[data-ipad-tab]"));
-  const initialDeckHtml = ipadDeck ? Array.from(ipadDeck.children).map((c) => c.cloneNode(true)) : [];
-  let activeIpadTab = "kokpit";
-
-  function renderIpadTab(key) {
-    if (!ipadDeck || !ipadTitle || !ipadSub) return;
-    const changed = activeIpadTab !== key;
-    activeIpadTab = key;
-    ipadTabs.forEach((b) => {
-      const on = b.dataset.ipadTab === key;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    if (key === "kokpit") {
-      ipadTitle.textContent = "Kokpit";
-      ipadSub.textContent = "Örnek klinik";
-      ipadDeck.replaceChildren(...initialDeckHtml.map((n) => n.cloneNode(true)));
-      if (changed) animateSwap(ipadDeck);
-      return;
-    }
-    if (key === "randevular") {
-      ipadTitle.textContent = "Randevular";
-      ipadSub.textContent = "3 Koltuk · Örnek";
-      const left = el("div", "tb-card tb-appts");
-      left.appendChild(el("div", "tb-ch", "Koltuk Zaman Çizelgesi"));
-      [
-        ["09:00", "AD", "is-sky", "Ayşe Demir", "K1 · İmplant Kontrol"],
-        ["10:00", "MY", "is-teal", "Mehmet Yılmaz", "K2 · Kompozit Dolgu"],
-        ["11:30", "EK", "is-warn", "Elif Kara", "K3 · Kanal 2. Seans"],
-      ].forEach(([tm, av, tone, nm, sub]) => {
-        const r = el("div", "tb-row");
-        r.append(el("span", "tb-tm", tm), el("span", "tb-av " + tone, av));
-        const w = el("div", "tb-who");
-        w.append(el("b", "", nm), el("span", "", sub));
-        r.appendChild(w);
-        left.appendChild(r);
+  // İlk ekran sahnesi: taslak -> sekreter onayı -> gönderildi. Oynatma CSS'te; düğme yeniden başlatır.
+  const scene = $("scene");
+  const sceneReplay = $("scene-replay");
+  if (scene && sceneReplay) {
+    if (reducedMotion) {
+      scene.classList.remove("is-play");
+    } else {
+      sceneReplay.hidden = false;
+      sceneReplay.addEventListener("click", () => {
+        scene.classList.remove("is-play");
+        void scene.offsetWidth;
+        scene.classList.add("is-play");
       });
-      const right = el("div", "tb-card");
-      right.appendChild(el("div", "tb-ch", "Bekleme Listesi"));
-      const grid = el("div", "tb-chairs");
-      [["Boş Slot", "14:00 · K2", "is-sky"], ["Otomatik Teklif", "3 Hasta", "is-teal"], ["Onay Oranı", "%94", "is-ice"], ["Gelmeme", "%2.7", "is-warn"]].forEach(([a, b, t]) => {
-        const c = el("div", "tb-chair " + t);
-        c.append(el("b", "", a), el("span", "", b));
-        grid.appendChild(c);
-      });
-      right.appendChild(grid);
-      ipadDeck.replaceChildren(left, right);
-      if (changed) animateSwap(ipadDeck);
-      return;
-    }
-    if (key === "klinik") {
-      ipadTitle.textContent = "Odontogram";
-      ipadSub.textContent = "Ayşe Demir · FDI";
-      const left = el("div", "tb-card tb-appts");
-      left.appendChild(el("div", "tb-ch", "Aktif Diş Kayıtları"));
-      [
-        ["Diş 45", "45", "is-teal", "Titanyum İmplant", "Tamamlandı"],
-        ["Diş 14", "14", "is-sky", "Zirkonyum Kuron", "Renk A1"],
-        ["Diş 25", "25", "is-warn", "Kanal Tedavisi", "Endodonti"],
-      ].forEach(([tm, av, tone, nm, sub]) => {
-        const r = el("div", "tb-row");
-        r.append(el("span", "tb-av " + tone, av));
-        const w = el("div", "tb-who");
-        w.append(el("b", "", tm + " · " + nm), el("span", "", sub));
-        r.appendChild(w);
-        left.appendChild(r);
-      });
-      const right = el("div", "tb-card");
-      right.appendChild(el("div", "tb-ch", "Periodontal (6 Nokta)"));
-      const grid = el("div", "tb-chairs");
-      [["Ort. PD", "2.2 mm", "is-teal"], ["Maks. Cep", "3.0 mm", "is-sky"], ["Kanama", "%0", "is-ice"], ["Plak", "%8", "is-warn"]].forEach(([a, b, t]) => {
-        const c = el("div", "tb-chair " + t);
-        c.append(el("b", "", b), el("span", "", a));
-        grid.appendChild(c);
-      });
-      right.appendChild(grid);
-      ipadDeck.replaceChildren(left, right);
-      if (changed) animateSwap(ipadDeck);
-      return;
-    }
-    if (key === "finans") {
-      ipadTitle.textContent = "Finans & Kasa";
-      ipadSub.textContent = "Son 7 Gün · Örnek";
-      const left = el("div", "tb-card");
-      left.appendChild(el("div", "tb-ch", "Haftalık Tahsilat Trendi"));
-      const bars = el("div", "tb-bars");
-      [["Pzt", "is-h40"], ["Sal", "is-h55"], ["Çar", "is-h65"], ["Per", "is-h75"], ["Cum", "is-h85"], ["Cmt", "is-peak"]].forEach(([d, h]) => {
-        const col = el("div", "tb-bar-col");
-        col.append(el("div", "tb-bar-fill " + h), el("span", "", d));
-        bars.appendChild(col);
-      });
-      left.appendChild(bars);
-      const right = el("div", "tb-card");
-      right.appendChild(el("div", "tb-ch", "Ödeme Dağılımı"));
-      const grid = el("div", "tb-chairs");
-      [["POS", "₺84.200", "is-teal"], ["IBAN", "₺42.550", "is-sky"], ["Nakit", "₺20.000", "is-ice"], ["Hekim Payı", "Otomatik", "is-warn"]].forEach(([a, b, t]) => {
-        const c = el("div", "tb-chair " + t);
-        c.append(el("b", "", b), el("span", "", a));
-        grid.appendChild(c);
-      });
-      right.appendChild(grid);
-      ipadDeck.replaceChildren(left, right);
-      if (changed) animateSwap(ipadDeck);
-      return;
-    }
-    if (key === "stoklab") {
-      ipadTitle.textContent = "Stok & Laboratuvar";
-      ipadSub.textContent = "Örnek takip";
-      const left = el("div", "tb-card tb-appts");
-      left.appendChild(el("div", "tb-ch", "Kritik Stok Uyarıları"));
-      [
-        ["2 Kutu", "AN", "is-warn", "Lokal Anestezik", "Eşik: 5 kutu · Sipariş"],
-        ["6 Adet", "IM", "is-sky", "Titanyum Abutment", "Lot takip aktif"],
-        ["14 Adet", "KD", "is-teal", "Kompozit A1 Şırınga", "Stok yeterli"],
-      ].forEach(([tm, av, tone, nm, sub]) => {
-        const r = el("div", "tb-row");
-        r.append(el("span", "tb-tm", tm), el("span", "tb-av " + tone, av));
-        const w = el("div", "tb-who");
-        w.append(el("b", "", nm), el("span", "", sub));
-        r.appendChild(w);
-        left.appendChild(r);
-      });
-      const right = el("div", "tb-card");
-      right.appendChild(el("div", "tb-ch", "Laboratuvar İşleri"));
-      const grid = el("div", "tb-chairs");
-      [["Zirkonyum A1", "Prova · 04 Ara", "is-teal"], ["Gece Plağı", "Teslim Hazır", "is-sky"], ["İmplant Üst", "Üretimde", "is-warn"], ["Toplam İş", "3 Aktif", "is-ice"]].forEach(([a, b, t]) => {
-        const c = el("div", "tb-chair " + t);
-        c.append(el("b", "", a), el("span", "", b));
-        grid.appendChild(c);
-      });
-      right.appendChild(grid);
-      ipadDeck.replaceChildren(left, right);
-      if (changed) animateSwap(ipadDeck);
-      return;
-    }
-    if (key === "mesajlar") {
-      ipadTitle.textContent = "Mesajlar & YZ";
-      ipadSub.textContent = "WhatsApp · 16 Dil";
-      const left = el("div", "tb-card tb-appts");
-      left.appendChild(el("div", "tb-ch", "Son Konuşmalar"));
-      [
-        ["08:15", "AD", "is-teal", "Ayşe Demir", "WhatsApp · TR"],
-        ["09:40", "OB", "is-sky", "Oliver Bennett", "WhatsApp · EN"],
-        ["10:10", "ZA", "is-warn", "Zeynep Arslan", "Instagram · TR"],
-      ].forEach(([tm, av, tone, nm, sub]) => {
-        const r = el("div", "tb-row");
-        r.append(el("span", "tb-tm", tm), el("span", "tb-av " + tone, av));
-        const w = el("div", "tb-who");
-        w.append(el("b", "", nm), el("span", "", sub));
-        r.appendChild(w);
-        left.appendChild(r);
-      });
-      const right = el("div", "tb-card");
-      right.appendChild(el("div", "tb-ch", "Güvenli YZ Triyajı"));
-      right.append(
-        el("div", "tb-chat-b", "Dişim ağrıyor, antibiyotik önerir misiniz?"),
-        el("div", "tb-chat-b is-out", "İlaç veya teşhis öneremeyiz. Bugün 14:00 muayene slotu açabilirim.")
-      );
-      ipadDeck.replaceChildren(left, right);
-      if (changed) animateSwap(ipadDeck);
     }
   }
-  ipadTabs.forEach((b) => b.addEventListener("click", () => {
-    const t = b.dataset.ipadTab;
-    renderIpadTab(t);
-    if (t === "kokpit" || t === "randevular") setStoryStage("kokpit", { syncIpad: false, syncCardTab: true, manual: true });
-    else if (t === "klinik") setStoryStage("odontogram", { syncIpad: false, syncCardTab: false, manual: true });
-    else if (t === "finans" || t === "stoklab") setStoryStage("finans", { syncIpad: false, syncCardTab: true, manual: true });
-    else if (t === "mesajlar") setStoryStage("hasta360", { syncIpad: false, syncCardTab: false, manual: true });
-  }));
-  bindArrowNav(ipadTabs);
 
   // Etkileşimli Hasta 360 sekmeleri
   const p360Body = $("p360-body");
@@ -338,7 +178,7 @@
     } else if (k === "radyoloji") {
       const box = el("div", "p360-xray");
       const im = document.createElement("img");
-      im.src = document.querySelector("#rad-main-img")?.getAttribute("src") || "/static/landing-panoramic.webp";
+      im.src = document.querySelector("#rad-main-img")?.getAttribute("src") || "./static/landing-panoramic.webp";
       im.alt = "Ayşe Demir panoramik röntgen";
       box.appendChild(im);
       const cap = el("div", "p360-li");
@@ -361,42 +201,37 @@
   p360Tabs.forEach((btn) => btn.addEventListener("click", () => renderP360Tab(btn.dataset.p360, false)));
   bindArrowNav(p360Tabs);
 
-  // 5 Aşamalı Ürün Hikayesi (Kokpit -> Hasta 360 -> Odontogram -> Radyoloji -> Finans & Stok)
+  // 4 aşamalı ürün hikayesi (Hasta 360 -> Odontogram -> Radyoloji -> Finans). Her sekme yalnız ekranda gerçekten gösterdiğini anlatır
+  // (F5-G3: ayrı görünümü olmayan "Kokpit" sekmesi Hasta 360 kartını tekrar ediyordu, "Finans & Stok" stok göstermiyordu).
   const STORY_STAGES = {
-    kokpit: {
-      caption: "Örnek akış: Günlük koltuk durumu, bekleyen hastalar ve randevu yoğunluğu tek kokpitte.",
-      card: "sc-p360",
-      ipad: "kokpit",
-      p360: "genel",
-    },
     hasta360: {
       caption: "Örnek akış: Alerji uyarısı, ziyaret özeti ve tedavi adımları aynı hasta kartında.",
       card: "sc-p360",
-      ipad: "randevular",
       p360: "genel",
     },
     odontogram: {
       caption: "Örnek akış: Dişe tıklayarak işlem geçmişini ve FDI tedavi durumunu inceleyin.",
       card: "sc-odo",
-      ipad: "klinik",
     },
     radyoloji: {
       caption: "Örnek akış: Panoramik OPG görüntüsünü kesit ve kontrast araçlarıyla karşılaştırın.",
       card: "sc-rad",
-      ipad: "klinik",
     },
     finans: {
-      caption: "Örnek akış: Hasta bakiyesi, kasa tahsilatı, kritik stok uyarıları ve laboratuvar süreçleri tek akışta izlenir.",
+      caption: "Örnek akış: Hastanın toplam hizmeti, POS ödemesi, kalan bakiyesi ve sonraki vadesi aynı kartta.",
       card: "sc-p360",
-      ipad: "finans",
       p360: "finans",
     },
   };
 
   const storyBtns = Array.from(document.querySelectorAll("[data-story].story-step"));
   const storyCaption = $("story-caption");
-  const rbItems = Array.from(document.querySelectorAll(".rb-item"));
   const scCards = Array.from(document.querySelectorAll(".sc-card"));
+  // Dar ekranda kartlar alt alta biniyordu (koyu bant 2.200 px+); sekmeli görünüm yalnız seçili kartı gösterir.
+  // Sınıf betikle eklenir: betik kapalıyken üç kart da görünür kalır.
+  const stackedMq = window.matchMedia ? window.matchMedia("(max-width: 1120px)") : null;
+  const showcaseGrid = document.querySelector(".showcase-grid");
+  if (showcaseGrid) showcaseGrid.classList.add("is-tabbed");
   let activeStory = "odontogram";
   let manualStoryUntil = 0;
 
@@ -419,46 +254,22 @@
     }
     if (cfg.card && scCards.length) {
       scCards.forEach((c) => c.classList.toggle("is-hi", c.id === cfg.card));
-    }
-    if (o.syncIpad !== false && cfg.ipad) {
-      renderIpadTab(cfg.ipad);
+      if (changed && stackedMq && stackedMq.matches) animateSwap($(cfg.card));
     }
     if (o.syncCardTab !== false && cfg.p360) {
       renderP360Tab(cfg.p360, true);
     }
-    if (o.syncRibbon !== false && rbItems.length) {
-      const match = rbItems.find((x) => x.dataset.story === key);
-      if (match) rbItems.forEach((x) => x.classList.toggle("is-focus", x === match));
-    }
   }
 
   storyBtns.forEach((btn) => {
+    const cfg = STORY_STAGES[btn.dataset.story];
+    if (cfg && cfg.card) btn.setAttribute("aria-controls", cfg.card);
     btn.addEventListener("click", () => {
       const key = btn.dataset.story;
       setStoryStage(key, { manual: true });
-      if (key === "kokpit") {
-        const ipad = $("ipad-stage");
-        if (ipad && window.innerWidth <= 1120) {
-          ipad.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
-        }
-      }
     });
   });
   bindArrowNav(storyBtns);
-
-  // 10 modüllü şerit etkileşimi (hem hikaye akışını hem kartı hem üst iPad görünümünü günceller)
-  rbItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      rbItems.forEach((x) => x.classList.toggle("is-focus", x === item));
-      const st = item.dataset.story;
-      if (st) {
-        setStoryStage(st, { syncRibbon: false, syncIpad: false, manual: true });
-      } else if (item.dataset.card && scCards.length) {
-        scCards.forEach((c) => c.classList.toggle("is-hi", c.id === item.dataset.card));
-      }
-      if (item.dataset.ipad) renderIpadTab(item.dataset.ipad);
-    });
-  });
 
   // Etkileşimli 3D Odontogram diş seçici (pinler + alt çipler senkron)
   const TOOTH_DATA = {
@@ -575,7 +386,6 @@
 
     // Scroll hikayesi: kullanıcı manuel seçim yapmadıysa görünümdeki modüle göre hikaye çubuğunu günceller
     const scrollTargets = [
-      { node: $("kokpit"), stage: "kokpit" },
       { node: $("sc-p360"), stage: "hasta360" },
       { node: $("sc-odo"), stage: "odontogram" },
       { node: $("sc-rad"), stage: "radyoloji" },
@@ -585,6 +395,7 @@
     let scrollStoryArmed = false;
     const storyIo = new IntersectionObserver((entries) => {
       if (Date.now() < manualStoryUntil) return;
+      if (stackedMq && stackedMq.matches) return;
       let best = null;
       entries.forEach((entry) => {
         if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
