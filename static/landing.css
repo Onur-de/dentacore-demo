@@ -175,14 +175,15 @@ a { color: inherit; text-decoration: none; }
   inset-inline-start: -9999px;
   inset-block-start: var(--space-1);
   z-index: 100;
-  background: var(--cyan);
-  color: var(--on-cta);
+  background: var(--c-murekkep);
+  color: var(--c-sir);
   padding-block: 12px;
   padding-inline: 20px;
   border-radius: var(--radius-sm);
   font-weight: 800;
 }
 .skip-link:focus { inset-inline-start: var(--space-2); }
+.skip-link:focus-visible { outline-color: var(--c-firuze-derin); }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
 .wrap { max-width: 1280px; margin-inline: auto; padding-inline: var(--space-3); }
@@ -950,7 +951,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.9375rem;
 }
 .lead-form input::placeholder { color: var(--muted); }
-.lead-form input:focus { border-color: var(--cyan); box-shadow: var(--shadow-focus); outline: none; }
+.lead-form input:focus { border-color: var(--cyan); box-shadow: var(--shadow-focus); outline: 2px solid var(--cyan); outline-offset: 2px; }
 .lead-form input.is-invalid { border-color: var(--coral-rim); box-shadow: var(--shadow-err); }
 .field-err { font-size: 0.78125rem; font-weight: 600; color: var(--coral); min-height: 0; }
 .field-err:empty { display: none; }
@@ -1158,6 +1159,11 @@ a { color: inherit; text-decoration: none; }
   .p360-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p360-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); background-image: none; }
   .odo-pin { min-width: 30px; min-height: 30px; }
+}
+
+/* Parmakla kullanımda vitrin pimleri de 44px dokunma alanı alır (WCAG 2.5.8 üstü, panel kuralı) */
+@media (pointer: coarse) {
+  .odo-pin { min-width: 44px; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
